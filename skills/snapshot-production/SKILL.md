@@ -9,7 +9,7 @@ description: >
   "run the Snapshot workflow", "produce [name]'s Snapshot", or hands over a
   Snapshot Riverside recording.
 ---
-<!-- v0.7, 2026-10-16: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
+<!-- v0.8, 2026-10-16: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
 
 # Snapshot production
 
@@ -64,9 +64,13 @@ Neil's face and voice appear nowhere, at any moment, in any deliverable. Check e
 - Excellent: use them, interviewee-only layout or cut to their track. Any clip that cannot be made Neil-free is dropped and replaced.
 - Weak: say so and choose clips from the transcript instead.
 - Every clip gets a title card (the question, or the story they respond to) and a matching end card. Both fade in and out.
-- Name: `[Interviewee] - Clip 01 - [short slug].mp4`.
-- **Cards (house style, v0.7 draft for Neil's review)**: cream `#f6efe1`, charcoal `#2d2926`, rust `#bf5700`. Kicker "SNAPSHOT" (DM Sans SemiBold, tracked, rust), short rust rule, headline in Lora (the question), "Interviewee name" in Lora Italic, "RECORDED [MONTH YEAR]" in DM Sans. End card = same layout with the name as headline and the title card line ("2026: The Year of Limbo") as subtitle. Fonts in `~/Library/Fonts/MMOM/`. `scripts/cards.py` renders them.
+- Name each file with exactly the title card question, nothing else: `Who has been in your corner this year?.mp4`. Photo clip: `Photo of the year.mp4`. Testimonial: `Snapshot Testimonial - 16x9.mp4`.
+- **Cards (house style, v0.7 draft for Neil's review)**: cream `#f6efe1`, charcoal `#2d2926`, rust `#bf5700`. Kicker "SNAPSHOT" (DM Sans SemiBold, tracked, rust), short rust rule, headline in Lora (the question), "Interviewee name" in Lora Italic, "RECORDED [MONTH YEAR]" in DM Sans. End card = same layout, name as headline, "RECORDED [MONTH YEAR]" only. The year title ("2026: The Year of Limbo") never goes on short clips; it is saved for the title and end cards of the full audio edit. Fonts in `~/Library/Fonts/MMOM/`. `scripts/cards.py` renders them.
 - **Build**: `scripts/clip.py` = title card 3.5s, fade in, crossfade 0.6s into the cut, 0.25s dissolves between segments, crossfade into the 4s end card, fade out; audio -16 LUFS. 9:16 crop is 405x720 from the guest's 1280x720 track, x≈470 for Emma (check a frame per clip, x=430 when a child is on her lap). `scripts/probe.sh` checks the words at each cut.
+- **File size**: every clip at 10MB or under (Neil found the 30 to 60MB files slow to open in QuickTime). Render 9:16 at 720x1280 (the 405px crop has no more detail than that), bitrate sized to the duration, AAC 128k.
+- **Title card questions are Neil's to set.** Draft them from the question actually asked, but expect Neil to rewrite them (Emma: "How do you feel about this year?", "Who would you like to hear do this at your age?", "Why is doing this important to you?").
+- **Never cut the context a line depends on.** The testimonial lost "Chris is recording his songs to leave something for his children", which is what "it makes me panic" responds to. Keep the set-up with the punchline.
+- **Whole answers over single anecdotes.** For the "who's been in your corner" answer, cover every friend named (Emma: Rachel, Petra, Julia, Jess), the best line from each, about 2 minutes.
 - **Clip length**: Emma's clips came out 50 to 80 seconds. Expect each to need 2 to 3 internal cuts.
 
 - Swearing stays in. It is their real voice (Neil, Emma run).
