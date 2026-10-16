@@ -9,7 +9,7 @@ description: >
   "run the Snapshot workflow", "produce [name]'s Snapshot", or hands over a
   Snapshot Riverside recording.
 ---
-<!-- v0.9, 2026-10-16: QA lessons. v0.8: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
+<!-- v0.10, 2026-10-16: internal vs client folders, approval gate. v0.9: QA lessons. v0.8: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
 
 # Snapshot production
 
@@ -19,7 +19,7 @@ description: >
 
 Neil supplies:
 
-1. Interviewee name (must match their sub-folder in `03 Clients`).
+1. Interviewee name (must match their sub-folder in `03 Clients - Internal`).
 2. Riverside recording link. If not given, find the recording in Neil's Riverside dashboard via Chrome.
 3. Any extra notes.
 
@@ -38,7 +38,14 @@ Derived, not asked for:
 
 ## Where things go
 
-Drive `03 Clients/[Interviewee name]/` (parent folder https://drive.google.com/drive/folders/1Jk3Udf0ojnKAY3j-htCXF1qL9cYoeES5). Create the sub-folder if missing. Every file is new, never an overwrite.
+Two folders per interviewee in the Snapshot Shared drive, `01 Founding Five/` (local sync: `~/Library/CloudStorage/GoogleDrive-neil@meandmyoldman.co.uk/Shared drives/Snapshot/01 Founding Five/`):
+
+1. **Internal**: `03 Clients - Internal/[Full Name]/`. Neil's working folder: the photo of the year, the music track, the prep sheet, the form responses, the raw transcript, the review copies (`Clips (for review)/`, `Audio (for review)/`), superseded versions and the landing-page testimonial. Everything Claude makes lands here first.
+2. **Client**: `Clients/[Full Name] | Snapshot [Year]/` (Emma: `Clients/Emma Fletcher | Snapshot 2026/`). This is the deliverable. Neil shares this folder's Drive link with the client. Only approved files go in, copied from Internal, never edited in place. Client-facing filenames only: clips named by their title card question, `Photo of the year.mp4`, the audio edit, album cover and final transcript named cleanly. Nothing internal ever goes here: no raw transcript, no testimonial, no "v1", "for review" or "superseded" files.
+
+**Approval gate (for now):** Neil reviews in Internal. Copy to the client folder only after he says yes to that exact set. Once a full run passes without changes, Neil plans to drop the gate and have Claude deliver straight to brief. Until he says so, the gate stays.
+
+Create either folder if it is missing. Every file is new, never an overwrite: move superseded review copies into a `v1 superseded/` subfolder.
 
 ## Tools
 
@@ -118,7 +125,7 @@ Corrections from each run go here as rules, newest first.
 
 ### Emma Fletcher, 16 Oct 2026 (step 1)
 - **Where the files live.** Riverside workspace "Snapshot", project "Emma Fletcher Snapshot" holds every Snapshot recording (Emma, Sam Ulph, Ed Finley), named `[Name] Snapshot [YYYYMMDD]`. Pick the recording by name, not by project.
-- **Drive folder** is the Shared drive `Snapshot/01 Founding Five/03 Clients/[Name]/`, synced locally at `~/Library/CloudStorage/GoogleDrive-neil@meandmyoldman.co.uk/Shared drives/Snapshot/01 Founding Five/03 Clients/[Name]/`. Copy files there with `cp -n` (never overwrite). The folder already holds the photo of the year (jpg), the music track (m4a), the prep sheet and the form responses.
+- **Drive folder** (renamed 16 Oct to `03 Clients - Internal/[Name]/`). Copy files there with `cp -n` (never overwrite). The folder already holds the photo of the year (jpg), the music track (m4a), the prep sheet and the form responses.
 - **Guest track name may not be the interviewee's.** Emma's track was labelled "Gill". Ask Neil to confirm, then relabel the speaker in the transcript.
 - **Transcript download**: recording card, Transcript row, Download, Transcript. Lands in `~/Downloads` as `[name]-snapshot-[date].txt`. The card says "Transcribing..." in page text even when it is Ready, so check the button, not the label.
 - **Google Doc route that works**: build HTML, convert to `.docx` with `textutil -convert docx`, copy into the synced folder, open `docs.google.com/document/d/[id]/edit`, File, Save as Google Docs. Then delete the temp `.docx`. Drive's "Open with Google Docs" is not offered for `.html`.
@@ -126,5 +133,5 @@ Corrections from each run go here as rules, newest first.
 - **Magic Clips vs Hooks (step 2)**: Riverside's Made for You tab lists Magic Episodes, Magic Clips and Hooks for the whole project. For Emma it made only Hooks (6, 10s to 68s, titled "Gill ..."), no Magic Clips; Ed got the Magic Clips. Hooks open as 9:16 with the guest's video only, but the audio lane is the mixed "Neil and Gill" track, so check for Neil's voice before using any. Clips under ~20s are fragments, drop them.
 - **Riverside picks themes, not moments.** Its hooks favoured house-move logistics and missed the strongest lines. Always build the shortlist from the transcript first, then see which hooks happen to match.
 - **Cutting (Emma clips)**: whisper-cli word times drift by up to ~1s on a long extract, and silence-snapping can land inside a neighbouring word. Re-transcribe a 3-second window at each candidate cut to confirm the first and last words, then re-transcribe the finished file as the final check (it also proves no Neil lines). Cuts on the guest's own track carried no Neil audio. Photo is 4:3 landscape, so the 9:16 frame is the photo full-width over a blurred, darkened copy of itself. Loudness -16 LUFS. Magic Audio not applied to local cuts yet.
-- **Output folder**: clips for review go in `[Name]/Clips (for review)/`.
+- **Output folder**: clips for review go in `03 Clients - Internal/[Name]/Clips (for review)/`; approved clips are copied to the client folder.
 - **Photo-of-the-year answer** sits around the "photo of the year" prompt (Emma: raw lines 428 to 475). Use it for step 3.
