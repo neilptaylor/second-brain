@@ -45,7 +45,7 @@
 | CHILD_GUIDE_LINK | `[Surname]/02 Guides/01 Children/Child Reflection Guide.pdf` |
 | FORM_LINK | This family's homework form (ask Neil if there isn't one on file) |
 | PARENT_FOLDER_LINK | `[Surname]/02 Guides/02 Parents` |
-| GETTING_READY_LINK | `[Surname]/02 Guides/00 Getting Ready for Your Sessions.pdf` |
+| GETTING_READY_LINK | `[Surname]/02 Guides/Getting Ready for Your Sessions.pdf` |
 | TREES_LINK | `[Surname]/01 Trees` |
 | PHOTOS_LINK | `[Surname]/03 Photos` |
 

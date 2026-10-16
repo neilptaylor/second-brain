@@ -3,7 +3,8 @@ name: "onboarding-complete"
 description: "Runs the wrap-up after a family's 1hr Family Onboarding Call at Me & My Old Man. Drafts the \"everything you need to know\" welcome email (Gmail draft, never sent), builds the family's Google Drive folder structure, and logs their confirmed sessions in Airtable with real dates. Trigger when Neil says \"onboarding complete for [family]\", \"send the everything you need to know email for [family]\", \"wrap up onboarding for [family]\", or names a family that just had their onboarding call and wants the welcome email/folder/pipeline set up. Distinct from the `new-client` skill, which builds the *editor* folder tree before a client has even booked — this skill runs after the client-facing onboarding call, builds the *family's own* Drive folder (trees/guides/photos/stories/mementos), and produces the welcome email, not an editor briefing."
 ---
 
-<![CDATA[<!-- v1.6.1 (2026-10-16): merged back the v1.5 family tree and photos detail (30 per parent, daylight, number in order; tree voice-note option dropped at Neil's request) alongside the artwork and file-naming line.
+<![CDATA[<!-- v1.7 (2026-10-16): Airtable base is now apprk3RUXdvZNJ8TF (was app077Z4RXX1PShzN). For a client abroad, show their first sessions in their own timezone and say so in the Sessions line. Step 1 still names a Full CRM table and Won - Recent view, confirm they exist in the new base before relying on them.
+     v1.6.1 (2026-10-16): merged back the v1.5 family tree and photos detail (30 per parent, daylight, number in order; tree voice-note option dropped at Neil's request) alongside the artwork and file-naming line.
      v1.6 (2026-10-16): Step 3 email replaced with the template Neil approved (no timing lines, Getting Ready section, family-folder link table, photos explained as chapter artwork with names and year in the file name). This supersedes the v1.5 section 3 wording below.
      v1.5 (2026-10-16): email section 3 now calls out the family tree and photos as things Neil needs uploaded, wording taken from the Marsh and Pinkham kick-off emails (photos count per parent, snap in daylight, number and title, tree can be a voice note). Step 4 reuses the folder new-client builds.
      v1.4 (2026-10-16): guides rebuilt as A4 portrait PDFs from assets/guides, plus a new Getting Ready guide and two reassurance clips. See "The guides" section.
@@ -35,7 +36,7 @@ just onboarded.
 
 ## Step 1: Identify the family and their emails (Airtable is canonical)
 
-Search the Airtable base **M&MOM Database** (`app077Z4RXX1PShzN`), table
+Search the Airtable base **M&MOM Database** (`apprk3RUXdvZNJ8TF`), table
 **Full CRM**, view **Won - Recent**, for rows matching the family surname.
 This is the fastest and most reliable source for names and emails — trust it
 over Calendly invitee names, which can be stale (e.g. a daughter's maiden
@@ -96,7 +97,7 @@ take each link from the family's copy.
 | CHILD_GUIDE_LINK | `[Surname]/02 Guides/01 Children/Child Reflection Guide.pdf` |
 | FORM_LINK | This family's homework form. Ask Neil if there isn't one on file. Never reuse another family's form |
 | PARENT_FOLDER_LINK | `[Surname]/02 Guides/02 Parents` |
-| GETTING_READY_LINK | `[Surname]/02 Guides/00 Getting Ready for Your Sessions.pdf` |
+| GETTING_READY_LINK | `[Surname]/02 Guides/Getting Ready for Your Sessions.pdf` |
 | TREES_LINK | `[Surname]/01 Trees` |
 | PHOTOS_LINK | `[Surname]/03 Photos` |
 
@@ -197,7 +198,7 @@ Inside it, create exactly these five subfolders:
 - `01 Trees` — empty
 - `02 Guides` — copied from the Master folder (`Master I Family Project
   Folder/02 Guides`, see "The guides" below), never from an older family:
-  - `00 Getting Ready for Your Sessions.pdf` at the top of `02 Guides`
+  - `Getting Ready for Your Sessions.pdf` at the top of `02 Guides`
   - `01 Children` — **one single shared "Child Reflection Guide.pdf", used
     by ALL children in the family.** Never a copy per child, never a name
     prefix.
@@ -239,7 +240,7 @@ The guides are built as HTML in `assets/guides/` and rendered to A4 portrait PDF
 
 | File in Master `02 Guides` | Source | Who it's for |
 |---|---|---|
-| `00 Getting Ready for Your Sessions.pdf` | `getting-ready.html` | Everyone. Riverside step by step, headphones and mic, six things for a good session |
+| `Getting Ready for Your Sessions.pdf` | `getting-ready.html` | Everyone. Riverside step by step, headphones and mic, six things for a good session |
 | `01 Children/Child Reflection Guide.pdf` | `child-guide.html` | The children. Includes the set-up job: Chrome, a test run the day before, someone on hand |
 | `02 Parents/01 Parent Reflection Guide.pdf` | `parent-guide.html` | The parent. Print-first, 13pt body, private and "I'll always have a prompt" on page 3 |
 | `02 Parents/03 Parent Life Chart.pdf` | `life-chart.html` | The parent. A4 landscape, five years per page, one row per year |
@@ -255,7 +256,7 @@ Rules:
 
 ## Step 5: Log confirmed sessions in Airtable
 
-Base **M&MOM Database** (`app077Z4RXX1PShzN`), table **Editor Pipeline**
+Base **M&MOM Database** (`apprk3RUXdvZNJ8TF`), table **Editor Pipeline**
 (`tblWkRNY5rcvthBMs`). Find the existing rows for this family (created
 earlier by the `new-client` skill, likely still showing `TBC` dates) and
 update the **Session Date** field with the real, confirmed date/time from
