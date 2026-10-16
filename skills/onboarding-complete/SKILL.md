@@ -3,7 +3,8 @@ name: "onboarding-complete"
 description: "Runs the wrap-up after a family's 1hr Family Onboarding Call at Me & My Old Man. Drafts the \"everything you need to know\" welcome email (Gmail draft, never sent), builds the family's Google Drive folder structure, and logs their confirmed sessions in Airtable with real dates. Trigger when Neil says \"onboarding complete for [family]\", \"send the everything you need to know email for [family]\", \"wrap up onboarding for [family]\", or names a family that just had their onboarding call and wants the welcome email/folder/pipeline set up. Distinct from the `new-client` skill, which builds the *editor* folder tree before a client has even booked — this skill runs after the client-facing onboarding call, builds the *family's own* Drive folder (trees/guides/photos/stories/mementos), and produces the welcome email, not an editor briefing."
 ---
 
-<![CDATA[<!-- v1.6 (2026-10-16): Step 3 email replaced with the template Neil approved (no timing lines, Getting Ready section, family-folder link table, photos explained as chapter artwork with names and year in the file name). This supersedes the v1.5 section 3 wording below.
+<![CDATA[<!-- v1.6.1 (2026-10-16): merged back the v1.5 family tree and photos detail (30 per parent, daylight, number in order, tree as a voice note) alongside the artwork and file-naming line.
+     v1.6 (2026-10-16): Step 3 email replaced with the template Neil approved (no timing lines, Getting Ready section, family-folder link table, photos explained as chapter artwork with names and year in the file name). This supersedes the v1.5 section 3 wording below.
      v1.5 (2026-10-16): email section 3 now calls out the family tree and photos as things Neil needs uploaded, wording taken from the Marsh and Pinkham kick-off emails (photos count per parent, snap in daylight, number and title, tree can be a voice note). Step 4 reuses the folder new-client builds.
      v1.4 (2026-10-16): guides rebuilt as A4 portrait PDFs from assets/guides, plus a new Getting Ready guide and two reassurance clips. See "The guides" section.
      v1.3 — 2026-08-13: fixed family folder location — must go directly in the Shared Drive root (0ALiqx6MMMJj3Uk9PVA), not a My Drive "Families" folder; added mandatory Content Manager / sharing-permissions flag to Step 6 since the Drive tool can't set permissions itself -->
@@ -120,9 +121,9 @@ Everything you need is in your [Family Project Folder](FOLDER_LINK).
 
 **4. Grandchildren** (optional, only if agreed on the call). Kids and grandkids, please send voice notes before [Parent]'s first session on [date]. One voice note per question works best. Send them to me on WhatsApp: +34 628 02 21 26.
 
-**5. Simple family tree.** Siblings, parents and grandparents with rough dates. A scribble on paper, a photo, an email, whatever's easiest. Drop it [here](TREES_LINK) before [Parent]'s first session.
+**5. Simple family tree.** This helps me understand relationships and ask better questions in the sessions. Nothing fancy: [Parent], their parents and grandparents (names, even just first names if that's all you know), and anyone who shaped their story. Jot it in an email, sketch it and send a photo, or record a quick voice note walking me through it. Whatever's easiest. Drop it [here](TREES_LINK) before [Parent]'s first session.
 
-**6. Photos.** Dust off those old albums, take a photo of each one and [upload it here](PHOTOS_LINK). I use them for the artwork on each chapter of the audio documentary, so please name each file with who's in it, and the year if you know it. "Dad and Uncle John, Cornwall 1965"… "Mum, first car, 1970ish". It's a huge help.
+**6. Photos.** I'll need around [30 per parent, so 60 if both parents are recording] family photos. I use them for the artwork on each chapter of the audio documentary. Old printed photos? Snap them with your phone, in natural daylight by a window. Digital ones? Send them as they are. Please number them roughly in order, childhood to today, and name each file with who's in it, and the year if you know it. "Dad and Uncle John, Cornwall 1965"… "Mum, first car, 1970ish". That saves us hours. [Upload them here](PHOTOS_LINK).
 
 Other than that, come as you are. Share what matters. That's it.
 
