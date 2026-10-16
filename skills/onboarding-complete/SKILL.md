@@ -3,7 +3,8 @@ name: "onboarding-complete"
 description: "Runs the wrap-up after a family's 1hr Family Onboarding Call at Me & My Old Man. Drafts the \"everything you need to know\" welcome email (Gmail draft, never sent), builds the family's Google Drive folder structure, and logs their confirmed sessions in Airtable with real dates. Trigger when Neil says \"onboarding complete for [family]\", \"send the everything you need to know email for [family]\", \"wrap up onboarding for [family]\", or names a family that just had their onboarding call and wants the welcome email/folder/pipeline set up. Distinct from the `new-client` skill, which builds the *editor* folder tree before a client has even booked — this skill runs after the client-facing onboarding call, builds the *family's own* Drive folder (trees/guides/photos/stories/mementos), and produces the welcome email, not an editor briefing."
 ---
 
-<![CDATA[<!-- v1.3 — 2026-08-13: fixed family folder location — must go directly in the Shared Drive root (0ALiqx6MMMJj3Uk9PVA), not a My Drive "Families" folder; added mandatory Content Manager / sharing-permissions flag to Step 6 since the Drive tool can't set permissions itself -->
+<![CDATA[<!-- v1.4 (2026-10-16): guides rebuilt as A4 portrait PDFs from assets/guides, plus a new Getting Ready guide and two reassurance clips. See "The guides" section.
+     v1.3 — 2026-08-13: fixed family folder location — must go directly in the Shared Drive root (0ALiqx6MMMJj3Uk9PVA), not a My Drive "Families" folder; added mandatory Content Manager / sharing-permissions flag to Step 6 since the Drive tool can't set permissions itself -->
 
 ---
 name: "onboarding-complete"
@@ -229,6 +230,24 @@ treat it as a required checklist item every single run.
 
 Copy the shareable link to the top-level folder — this is what goes in the
 email's "Family Project Folder" hyperlink (Step 3).
+
+## The guides (v2, 16 Oct 2026)
+
+The guides are built as HTML in `assets/guides/` and rendered to A4 portrait PDFs with `assets/guides/render-all.sh <out_dir>`. The look matches the That's A Wrap ebook (Lora, DM Sans, terracotta), on white pages because parents print them.
+
+| File in Master `02 Guides` | Source | Who it's for |
+|---|---|---|
+| `00 Getting Ready for Your Sessions.pdf` | `getting-ready.html` | Everyone. Riverside step by step, headphones and mic, six things for a good session |
+| `01 Children/Child Reflection Guide v2.pdf` | `child-guide.html` | The children. Includes the set-up job: Chrome, a test run the day before, someone on hand |
+| `02 Parents/01 Parent Reflection Guide v2.pdf` | `parent-guide.html` | The parent. Print-first, 13pt body, private and "I'll always have a prompt" on page 3 |
+| `02 Parents/03 Parent Life Chart v2.pdf` | `life-chart.html` | The parent |
+| `00 Clips/` | Richard Beard (prompts) and Jane Frith (reassuring) | Linked from both reflection guides |
+
+Rules:
+- The Child Guide's form link is the master form. If a family has its own form, swap the link in `child-guide.html`, render, and put that PDF in the family's folder.
+- No QR codes. Parents of 70 won't scan them. Clips are clickable thumbnails in the Child Guide, and the Parent Guide prints the words of the quote and says their children can play the clip.
+- The Riverside screens in Getting Ready are drawings based on Riverside's own help article, not screenshots. If Riverside changes its join screen, update the drawing.
+- `02 Parent Reflection Guide_Audio.mp3` was recorded against the old wording. Same questions, lighter edits. Re-record if Neil wants it word for word.
 
 ## Step 5: Log confirmed sessions in Airtable
 

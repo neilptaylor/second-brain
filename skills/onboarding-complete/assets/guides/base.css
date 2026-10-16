@@ -1,0 +1,101 @@
+/* Me & My Old Man onboarding guides. A4 portrait, print first.
+   Tokens match the That's A Wrap ebook (skills/ebook/assets/template.html).
+   Pages are white, not cream, so a home printer isn't soaking the page in ink.
+   Terracotta is kept to accents, except the cover band. */
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&display=swap");
+
+:root{
+  --paper:#ffffff; --cream:#f9f5f0; --tint:#f3e9e1; --ink:#1c1612; --body:#3a302a; --muted:#6e635b;
+  --tc:#b8624a; --tc-deep:#9c4f3a; --hair:rgba(28,22,18,.14); --line:rgba(28,22,18,.22);
+  --serif:"Lora",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif;
+}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#e9e4de}
+body{font-family:var(--sans);color:var(--body);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{html,body{background:var(--paper)}}
+a{color:var(--tc-deep);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--paper);
+  page-break-after:always;break-after:page;display:flex;flex-direction:column;padding:20mm 20mm 16mm;margin:0 auto 8mm}
+@media print{.page{margin:0}}
+.page:last-child{page-break-after:auto;break-after:auto}
+
+/* running header and footer */
+.mark{font-size:9.5pt;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12mm}
+.mark b{color:var(--tc);font-weight:600}
+.foot{margin-top:auto;padding-top:6mm;display:flex;justify-content:space-between;font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* type. Body at 13pt so it reads comfortably on paper at arm's length. */
+.kicker{font-size:10.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--tc);margin-bottom:4mm}
+h1{font-family:var(--serif);font-weight:400;font-size:34pt;line-height:1.12;color:var(--ink);letter-spacing:-.01em}
+h1 em,h2 em{color:var(--tc)}
+h2{font-family:var(--serif);font-weight:400;font-size:22pt;line-height:1.2;color:var(--ink)}
+h3{font-family:var(--serif);font-weight:500;font-size:15pt;line-height:1.3;color:var(--ink);margin-bottom:2mm}
+.rule{width:18mm;height:2px;background:var(--tc);margin:7mm 0}
+p{font-size:13pt;line-height:1.6}
+p+p{margin-top:4mm}
+.lead{font-family:var(--serif);font-style:italic;font-size:15pt;line-height:1.5;color:var(--ink)}
+.small{font-size:11pt;color:var(--muted)}
+.sign{font-family:var(--serif);font-style:italic;font-size:16pt;color:var(--ink);margin-top:6mm}
+
+/* photo with real caption */
+figure{display:flex;flex-direction:column;gap:2.5mm}
+figure img{width:100%;height:100%;object-fit:cover;display:block}
+figcaption{font-size:9.5pt;line-height:1.4;color:var(--muted);font-style:italic;font-family:var(--serif)}
+
+/* cover */
+.cover{padding:0}
+.cover .photo{height:58%;background-size:cover;background-position:50% 40%}
+.cover .band{flex:1;background:var(--tc);color:var(--cream);padding:14mm 20mm 14mm;display:flex;flex-direction:column}
+.cover .band .mark,.cover .band .mark b{color:rgba(249,245,240,.85);margin-bottom:auto}
+.cover .band .kicker{color:rgba(249,245,240,.9)}
+.cover .band h1{color:var(--cream);font-size:38pt}
+.cover .band .lead{color:var(--cream)}
+.cover .band .rule{background:var(--cream)}
+
+/* boxes */
+.note{background:var(--cream);border-left:3px solid var(--tc);padding:5mm 6mm;font-size:12.5pt;line-height:1.55;color:var(--ink)}
+.note p{font-size:12.5pt}
+.box{border:1px solid var(--hair);border-radius:3mm;padding:6mm}
+
+/* question lists: one per line, generous leading, room to tick or scribble */
+ul.q{list-style:none;margin-top:2mm}
+ul.q li{font-size:13pt;line-height:1.45;padding:2.6mm 0 2.6mm 7mm;border-bottom:1px solid var(--hair);position:relative;color:var(--ink)}
+ul.q li::before{content:"";position:absolute;left:0;top:4.6mm;width:2.4mm;height:2.4mm;border-radius:50%;background:var(--tc)}
+ul.q.two{columns:2;column-gap:10mm}
+ul.q.two li{break-inside:avoid}
+
+ul.t,ol.t{padding-left:6mm;font-size:13pt;line-height:1.55}
+ul.t li,ol.t li{margin:1.6mm 0;padding-left:1mm}
+ul.t li::marker,ol.t li::marker{color:var(--tc);font-weight:600}
+
+/* lines to write on */
+.lines{margin-top:5mm}
+.lines i{display:block;height:9.5mm;border-bottom:1px solid var(--line)}
+.lines .lab{font-size:9.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:1mm}
+
+/* quotes */
+blockquote{font-family:var(--serif);font-size:14pt;line-height:1.5;color:var(--ink)}
+blockquote cite{display:block;margin-top:2.5mm;font-family:var(--sans);font-style:normal;font-size:9.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* video tile: thumbnail with play button, clickable on screen */
+.clip{display:flex;gap:5mm;align-items:center;text-decoration:none;color:var(--ink)}
+.clip .thumb{position:relative;flex:none;width:34mm;height:34mm;border-radius:2.5mm;overflow:hidden;background:#ddd}
+.clip .thumb img{width:100%;height:100%;object-fit:cover}
+.clip .thumb::after{content:"";position:absolute;left:50%;top:50%;width:11mm;height:11mm;margin:-5.5mm 0 0 -5.5mm;border-radius:50%;background:rgba(184,98,74,.92)}
+.clip .thumb::before{content:"";position:absolute;z-index:2;left:50%;top:50%;margin:-2.6mm 0 0 -1.2mm;border-left:4mm solid #fff;border-top:2.6mm solid transparent;border-bottom:2.6mm solid transparent}
+
+/* numbered steps */
+.step{display:flex;gap:6mm;padding:4mm 0;border-bottom:1px solid var(--hair)}
+.step .n{flex:none;width:11mm;height:11mm;border-radius:50%;background:var(--tc);color:#fff;font-family:var(--serif);font-size:15pt;display:flex;align-items:center;justify-content:center}
+.step p{font-size:13pt}
+.step b{color:var(--ink)}
+
+/* the timeline of life stages */
+.stages{display:grid;grid-template-columns:1fr;gap:0;margin-top:2mm}
+.stages div{display:flex;gap:6mm;align-items:baseline;padding:2.8mm 0;border-bottom:1px solid var(--hair);font-family:var(--serif);font-size:14pt;color:var(--ink)}
+.stages span{font-family:var(--sans);font-size:9.5pt;font-weight:600;letter-spacing:.12em;color:var(--tc);width:8mm;flex:none}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:10mm;align-items:start}
