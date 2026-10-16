@@ -37,11 +37,23 @@
 
 ## Corrected template
 
+**Links.** Every link goes to this family's own folder at the Shared Drive root (`[Surname]/...`), never to the Master folder. The guides are copied in from Master when the folder is built.
+
+| Placeholder | Points to |
+|---|---|
+| FOLDER_LINK | `[Surname]` |
+| CHILD_GUIDE_LINK | `[Surname]/02 Guides/01 Children/Child Reflection Guide.pdf` |
+| FORM_LINK | This family's homework form (ask Neil if there isn't one on file) |
+| PARENT_FOLDER_LINK | `[Surname]/02 Guides/02 Parents` |
+| GETTING_READY_LINK | `[Surname]/02 Guides/00 Getting Ready for Your Sessions.pdf` |
+| TREES_LINK | `[Surname]/01 Trees` |
+| PHOTOS_LINK | `[Surname]/03 Photos` |
+
 Subject: The "everything you need to know" email
 
 Hi [first names, e.g. Sam, Tania & Laila],
 
-Great to meet you all the other day. I'm so excited to be making this happen!
+I'm so excited to be making this happen!
 
 Everything you need is in your [Family Project Folder](FOLDER_LINK).
 
@@ -58,7 +70,7 @@ Everything you need is in your [Family Project Folder](FOLDER_LINK).
 
 **5. Simple family tree.** Siblings, parents and grandparents with rough dates. A scribble on paper, a photo, an email, whatever's easiest. Drop it [here](TREES_LINK) before [Parent]'s first session.
 
-**6. Photos.** Please start to dust off those old albums, take a photo and [upload it here](PHOTOS_LINK) with a clear label. "Cornwall 1965"… "and Uncle John 1970ish".
+**6. Photos.** Dust off those old albums, take a photo and [upload it here](PHOTOS_LINK) with a clear label. "Cornwall 1965"… "and Uncle John 1970ish".
 
 Other than that, come as you are. Share what matters. That's it.
 
@@ -73,5 +85,5 @@ Neil
 
 **Alternative opening hooks**
 
-1. "Great to meet you all the other day. I came off that call buzzing."
-2. "Great to meet you all the other day. [Parent], thank you for saying yes. I know it's not nothing."
+1. "[Parent], thank you for saying yes. I know it's not nothing."
+2. "This is the bit where it starts to feel real. I'm so excited to be making this happen!"
