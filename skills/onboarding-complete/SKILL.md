@@ -240,11 +240,13 @@ The guides are built as HTML in `assets/guides/` and rendered to A4 portrait PDF
 | `00 Getting Ready for Your Sessions.pdf` | `getting-ready.html` | Everyone. Riverside step by step, headphones and mic, six things for a good session |
 | `01 Children/Child Reflection Guide v2.pdf` | `child-guide.html` | The children. Includes the set-up job: Chrome, a test run the day before, someone on hand |
 | `02 Parents/01 Parent Reflection Guide v2.pdf` | `parent-guide.html` | The parent. Print-first, 13pt body, private and "I'll always have a prompt" on page 3 |
-| `02 Parents/03 Parent Life Chart v2.pdf` | `life-chart.html` | The parent |
+| `02 Parents/03 Parent Life Chart v2.pdf` | `life-chart.html` | The parent. A4 landscape, five years per page, one row per year |
 | `00 Clips/` | Richard Beard (prompts) and Jane Frith (reassuring) | Linked from both reflection guides |
 
 Rules:
 - The Child Guide's form link is the master form. If a family has its own form, swap the link in `child-guide.html`, render, and put that PDF in the family's folder.
+- Parent Guide: one page per life stage with three note lines, questions drawn from Neil's "107 Questions to Ask Your Parents" doc (Drive `1n43KnTuq4MNEpehtj4O4Rn1jwUs6VPhps9TEC1kZ8F0`). No negative prompts ("what did your parents argue about" was cut). Links to the life chart.
+- Child Guide: more questions per stage, no note lines, a siblings benefit (Axel Dumont quote), and a "make it a family project" page (talk to siblings, albums out on the next visit, a project WhatsApp group, Neil's Michael Bolton story).
 - No QR codes. Parents of 70 won't scan them. Clips are clickable thumbnails in the Child Guide, and the Parent Guide prints the words of the quote and says their children can play the clip.
 - The Riverside screens in Getting Ready are drawings based on Riverside's own help article, not screenshots. If Riverside changes its join screen, update the drawing.
 - `02 Parent Reflection Guide_Audio.mp3` was recorded against the old wording. Same questions, lighter edits. Re-record if Neil wants it word for word.
