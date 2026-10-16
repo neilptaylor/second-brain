@@ -7,6 +7,7 @@
 | Identity | `README.md` | Who Neil is, beliefs, customer, voice |
 | Voice | `knowledge/voice/VOICE_PROFILE_Neil_Taylor.md` | Master voice profile and brand rules |
 | Voice of customer | `knowledge/voice/VOC_Intelligence_System.md` | VoC intelligence system |
+| Voice of customer, Snapshot | `knowledge/voice/VOC_Snapshot.md` | Why Snapshot interviewees want it captured, verbatim, added to every run |
 | Offer | `knowledge/offer/pricing.md` | Confirmed per-parent ladder, Sept 2026 |
 | Lessons | `knowledge/lessons.md` | Every correction Neil has made, logged as rules |
 | Systems | `knowledge/systems-map.md` | Which tool connects to what |
