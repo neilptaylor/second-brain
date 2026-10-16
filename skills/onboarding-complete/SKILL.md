@@ -121,7 +121,7 @@ Everything you need is in your [Family Project Folder](FOLDER_LINK).
 
 **5. Simple family tree.** Siblings, parents and grandparents with rough dates. A scribble on paper, a photo, an email, whatever's easiest. Drop it [here](TREES_LINK) before [Parent]'s first session.
 
-**6. Photos.** Dust off those old albums, take a photo and [upload it here](PHOTOS_LINK) with a clear label. "Cornwall 1965"… "and Uncle John 1970ish".
+**6. Photos.** Dust off those old albums, take a photo of each one and [upload it here](PHOTOS_LINK). I use them for the artwork on each chapter of the audio documentary, so please name each file with who's in it, and the year if you know it. "Dad and Uncle John, Cornwall 1965"… "Mum, first car, 1970ish". It's a huge help.
 
 Other than that, come as you are. Share what matters. That's it.
 
@@ -172,10 +172,11 @@ exists with the five numbered folders, the guides copied into `02 Guides`, and
 link sharing set, reuse it and just take its link. Only build from scratch
 below if it doesn't exist. Never create a second `[Surname]` folder. The
 email must not go out until `00 Clips`, `01 Children` and `02 Parents` hold
-the Master's files. By now you have every family member's email (Step 1):
-give each of them Editor (`share_file`, role `writer`) on `01 Trees` and
-`03 Photos` only, so they can upload. The top-level folder stays Anyone with
-the link, Viewer. Confirm in Step 6 who was given upload access.
+the Master's files. Upload access: `01 Trees` and `03 Photos` are set
+to Anyone with the link, Contributor (everything else Viewer), as `new-client`
+does it. If they aren't, set them in the browser (select the row, Share icon,
+role dropdown > Contributor). The email should say to open the folder while
+signed in to Google. Confirm both settings in Step 6.
 
 **Location: directly at the root of the Shared Drive with ID
 `0ALiqx6MMMJj3Uk9PVA`.** This Shared Drive holds every family folder flat at
