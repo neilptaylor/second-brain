@@ -3,7 +3,8 @@ name: "onboarding-complete"
 description: "Runs the wrap-up after a family's 1hr Family Onboarding Call at Me & My Old Man. Drafts the \"everything you need to know\" welcome email (Gmail draft, never sent), builds the family's Google Drive folder structure, and logs their confirmed sessions in Airtable with real dates. Trigger when Neil says \"onboarding complete for [family]\", \"send the everything you need to know email for [family]\", \"wrap up onboarding for [family]\", or names a family that just had their onboarding call and wants the welcome email/folder/pipeline set up. Distinct from the `new-client` skill, which builds the *editor* folder tree before a client has even booked — this skill runs after the client-facing onboarding call, builds the *family's own* Drive folder (trees/guides/photos/stories/mementos), and produces the welcome email, not an editor briefing."
 ---
 
-<![CDATA[<!-- v1.4 (2026-10-16): guides rebuilt as A4 portrait PDFs from assets/guides, plus a new Getting Ready guide and two reassurance clips. See "The guides" section.
+<![CDATA[<!-- v1.5 (2026-10-16): email section 3 now calls out the family tree and photos as things Neil needs uploaded, wording taken from the Marsh and Pinkham kick-off emails (photos count per parent, snap in daylight, number and title, tree can be a voice note). Step 4 reuses the folder new-client builds.
+     v1.4 (2026-10-16): guides rebuilt as A4 portrait PDFs from assets/guides, plus a new Getting Ready guide and two reassurance clips. See "The guides" section.
      v1.3 — 2026-08-13: fixed family folder location — must go directly in the Shared Drive root (0ALiqx6MMMJj3Uk9PVA), not a My Drive "Families" folder; added mandatory Content Manager / sharing-permissions flag to Step 6 since the Drive tool can't set permissions itself -->
 
 ---
@@ -78,42 +79,53 @@ isn't booked yet, list it as TBC rather than omitting it.
 
 ## Step 3: Draft the welcome email (Gmail draft only — never send)
 
-Find a previous "everything you need to know" email in Gmail (search
-`everything you need to know`) to copy the structure from — don't redesign
-the layout. Create a **Gmail draft, addressed to all family members**,
-following this exact shape. This is the corrected template (v1.3) — use it
-verbatim, adapting only the bracketed placeholders. Pay close attention to
-the exact wording around the homework links and "sit with them" line below —
-these phrasings were proofread and corrected by Neil, don't paraphrase them:
+Create a **Gmail draft, addressed to all family members**, using this
+template (v1.5, approved by Neil 16 Oct 2026). Use it verbatim, adapting only
+the bracketed placeholders. Don't paraphrase it and don't redesign the layout.
+
+**Links.** Every link goes to this family's own folder at the Shared Drive
+root (`[Surname]/...`), never to the Master folder. The guides are copied in
+from Master when the folder is built (Step 4), so build the folder first and
+take each link from the family's copy.
+
+| Placeholder | Points to |
+|---|---|
+| FOLDER_LINK | `[Surname]` |
+| CHILD_GUIDE_LINK | `[Surname]/02 Guides/01 Children/Child Reflection Guide.pdf` |
+| FORM_LINK | This family's homework form. Ask Neil if there isn't one on file. Never reuse another family's form |
+| PARENT_FOLDER_LINK | `[Surname]/02 Guides/02 Parents` |
+| GETTING_READY_LINK | `[Surname]/02 Guides/00 Getting Ready for Your Sessions.pdf` |
+| TREES_LINK | `[Surname]/01 Trees` |
+| PHOTOS_LINK | `[Surname]/03 Photos` |
 
 ```
-Subject: The 'everything you need to know' email
+Subject: The "everything you need to know" email
 
-Hi [First names, comma separated — e.g. "Colin, Liz & Dave"],
+Hi [first names, e.g. Sam, Tania & Laila],
 
-Great to meet you all the other day. I'm so excited to be making this happen!
+I'm so excited to be making this happen!
 
-Everything you need is in your Family Project Folder - [here](DRIVE_FOLDER_LINK)
+Everything you need is in your [Family Project Folder](FOLDER_LINK).
 
-1. Sessions. All UK times
+**1. Sessions.** All UK times
+- [Day DD Mon], [HH:MM-HH:MM] UK | [Session type] | [Name]
+  (one line per session from Step 2, in date order)
 
-- [Day DD Mon] [HH:MM–HH:MM] [Session type] | [Attendee name]
-  (repeat per session from Step 2, one per line, chronological order)
+**2. Reflection Guides**
+- **[Children's names]**, your guide is [here](CHILD_GUIDE_LINK). As you look through it you'll see a link to your homework. I'm popping it [here](FORM_LINK) too for easy access. I need this 24hrs before we talk. You'll see reminders.
+- **[Parent's name]**, your folder is [here](PARENT_FOLDER_LINK). Print off your Guide, grab a pen, and take your time. Some people write pages. Some make a few scribbles. Some keep it all in their head. Whatever works. There's also a life chart and an audio version of the prompts. Dig out the old photo albums, and ring round brothers, sisters and old friends to piece the stories together. That's all part of the experience!
 
-2. Reflection Guides
+**3. Getting ready.** The practical bits are all in [this short guide](GETTING_READY_LINK): joining Riverside step by step, headphones and microphones, and six things for a good session. **[Children's names]**, if technology isn't [Parent]'s favourite thing, please check they have Google Chrome, try a test run the day before, and have someone on hand (you, a grandchild, a neighbour) for the first ten minutes of the first session.
 
-- **[Child name(s), comma-separated if more than one]** look [here](CHILDREN_GUIDE_LINK). As you look through it you'll see a link to your homework - 10 questions. I'm popping this [here](GOOGLE_FORM_LINK) too for easy access. I need this 24hrs before we talk. You'll see reminders.
-- **[Parent name]** - your folder is [here](PARENTS_GUIDE_LINK). Print off your Guides, sit with them, and take your time. Some people write pages. Some make a few scribbles. Some keep it all in their head. Whatever works. There is also a life chart and an audio version of the prompts. I also encourage you to get out the old photo albums and reach out to siblings and friends to piece together stories and memories—that's all part of the experience!
+**4. Grandchildren** (optional, only if agreed on the call). Kids and grandkids, please send voice notes before [Parent]'s first session on [date]. One voice note per question works best. Send them to me on WhatsApp: +34 628 02 21 26.
 
-3. Simple Family tree—siblings, parents and grandparents with rough dates. A scribble on paper, a photo, an email — whatever's easiest. Drop it [here](TREES_FOLDER_LINK) before [first parent/interviewee name]'s first session.
+**5. Simple family tree.** Siblings, parents and grandparents with rough dates. A scribble on paper, a photo, an email, whatever's easiest. Drop it [here](TREES_LINK) before [Parent]'s first session.
 
-4. Photos - as mentioned, please start to dust off those old albums, take a photo and upload it into the folder with clear labelling. "[Example] Cornwall 1965"..."[Example] and sister [name] 1970ish". [Upload here](PHOTOS_FOLDER_LINK).
-
-5. Tech - wired headphones are the best basic option (not AirPods), so a heads-up to start digging them out of the drawer. If you want to step up the richness of the audio, you can pick up a decent USB microphone like [this Tonor one](TONOR_MIC_LINK) for £25. If you have a bit more budget, this is also [a trusted brand and decent choice](SENNHEISER_MIC_LINK).
+**6. Photos.** Dust off those old albums, take a photo and [upload it here](PHOTOS_LINK) with a clear label. "Cornwall 1965"… "and Uncle John 1970ish".
 
 Other than that, come as you are. Share what matters. That's it.
 
-I'm your single point of contact for everything. For questions, excitement, or random memories that pop up at 11pm — my inbox is always open.
+I'm your single point of contact for everything. For questions, excitement, or random memories that pop up at 11pm, my inbox is always open.
 
 Can't wait to get started!
 
@@ -121,59 +133,49 @@ Thanks,
 Neil
 ```
 
-**Wording notes (from Neil's proofread, don't drift from these):**
+**Rules for this email:**
 
-- "As you look through it you'll see **a** link to your homework" — not
-  "you'll see link to your homework."
-- "I'm popping **this** here too for easy access" — not "I'm popping here
-  too" (needs the object "this").
-- "Print off your Guides, sit with them, **and** take your time" — not "sit
-  with them, take your time" (needs the conjunction).
-- "I need this 24hrs before we talk. **You'll see reminders.**" — not
-  "You'll be reminders."
+- **Nothing tied to timing.** No "great to meet you the other day", no "as
+  mentioned", no "I hope your holiday...". The email has to read right
+  whenever it goes out.
+- **No "sit with them".** It's on the banned list. The line is "Print off
+  your Guide, grab a pen, and take your time."
+- **No em dashes.** Full stops and commas.
+- **Bold** each numbered section header, and each family member's name where
+  they're addressed directly.
+- **Every link sits on a short word or phrase** ("here", "upload it here",
+  "this short guide"). Never a bare URL, and never Gmail's
+  `google.com/url?q=` wrapper as the visible text (lessons.md, 13 Aug 2026).
+- **Mic and headphone advice lives in the Getting Ready guide**, not in the
+  email. Don't add a separate Tech section.
+- **Section 4 only if grandchildren voice notes were agreed** on the call.
+  Renumber the rest if it's dropped.
+- **Sign-off is "Thanks, Neil".** Never the "Tayls / Neil / Teil / Nails"
+  variant unless Neil asks for it.
+- **Session times** come from each invitee's own timezone in Calendly. Check
+  every line against the invite before drafting. The Tilletts email went out
+  with the wrong times and needed a correction.
+- Drop any placeholder that doesn't apply (one child means no plural
+  "children"). Never leave a link pointing at nothing.
 
-**Formatting rules for this email — non-negotiable:**
-
-- **Bold the numbered section headers** ("1. Sessions.", "2. Reflection
-  Guides", "3. Simple Family tree", "4. Photos", "5. Tech" — or at minimum
-  bold each family member's name inline where they're addressed directly,
-  e.g. "**Liz & Dave** look here", "**Colin** - your folder is here").
-- **Every single link must be hyperlinked to a short word or phrase** — never
-  paste a bare/raw URL as visible text, and never let Gmail's link-wrapping
-  (`https://www.google.com/url?q=...`) show as the display text either. Link
-  words like "here", "Upload here", "this Tonor one". This is a hard rule —
-  it applies to Gmail exactly as it does to Google Docs (see cross-cutting
-  hyperlink rule in `Lessons/lessons.md`, 2026-08-13).
-- **Always include the "5. Tech" section** with the two mic links below,
-  unless Neil says to drop it for a specific family:
-  - Tonor USB mic (~£25): https://amazon.co.uk/TONOR-Microphone-Condenser-Recording-Podcasting/dp/B07W6ZZZWK
-  - Sennheiser Profile USB mic (higher budget option): https://www.amazon.co.uk/Sennheiser-Profile-Microphone-Table-Stand/dp/B0BTPYCD86
-  (Strip tracking params from Amazon URLs before inserting if you have a
-  clean version to hand; otherwise the full link is fine since it's hidden
-  behind hyperlinked text anyway.)
-- **Google Form link for homework questions** — ask Neil for the current
-  family's form link if you don't already have one on file; don't reuse a
-  different family's form link.
-
-Do not include Neil's old "Tayls / Neil / Teil / Nails" sign-off variant
-unless Neil explicitly asks for it — that was a personal in-joke with one
-specific family, not a standard sign-off. Default to "Thanks, Neil."
-
-Remove any placeholder family-specific names/session labels that don't
-apply (e.g. if there's only one child, don't leave a plural "children"
-reference). Never leave a hyperlink pointing at nothing — if a guide/folder
-doesn't exist yet, build it first (Step 4) before drafting the email so
-every link resolves.
-
-**Always save as a Gmail draft. Never send it yourself** — Neil reviews,
-checks names/times, and sends it himself. Proofread the draft for small
-grammar gaps before handing it back as final — missing articles ("a link"
-not "link"), missing objects after verbs ("popping this here" not "popping
-here"), missing conjunctions in short comma-joined clauses ("sit with them,
-and take your time"), and verb mismatches (see/be) are the kind of slip that
-slips through if you only check tone and not grammar.
+**Always save as a Gmail draft. Never send it yourself.** Neil reviews,
+checks names and times, and sends it himself. Proofread for small grammar
+gaps before handing it back: missing articles ("a link"), missing objects
+("popping it here"), missing conjunctions ("grab a pen, and take your
+time"), and verb slips ("You'll see reminders").
 
 ## Step 4: Build the family's Drive folder
+
+**First check whether `new-client` (v1.6 onward) already built it.** Search
+`parentId = '0ALiqx6MMMJj3Uk9PVA' and title contains '[Surname]'`. If the folder
+exists with the five numbered folders, the guides copied into `02 Guides`, and
+link sharing set, reuse it and just take its link. Only build from scratch
+below if it doesn't exist. Never create a second `[Surname]` folder. The
+email must not go out until `00 Clips`, `01 Children` and `02 Parents` hold
+the Master's files. By now you have every family member's email (Step 1):
+give each of them Editor (`share_file`, role `writer`) on `01 Trees` and
+`03 Photos` only, so they can upload. The top-level folder stays Anyone with
+the link, Viewer. Confirm in Step 6 who was given upload access.
 
 **Location: directly at the root of the Shared Drive with ID
 `0ALiqx6MMMJj3Uk9PVA`.** This Shared Drive holds every family folder flat at
@@ -190,21 +192,16 @@ confirm you're building in the same place as every other family, named
 Inside it, create exactly these five subfolders:
 
 - `01 Trees` — empty
-- `02 Guides` — contains two subfolders:
-  - `01 Children` — **one single shared "Child Reflection Guide" file, used
-    by ALL children in the family.** Do NOT duplicate or rename a copy per
-    child (e.g. never create "Elisabeth - Child Reflection Guide" and
-    "David - Child Reflection Guide" as separate files) — there is exactly
-    one file here, titled "Child Reflection Guide" with no name prefix, and
-    every child reads from it.
-  - `02 Parents` — the parent reflection guide doc, the audio version of the
-    prompts, and the life chart
-  (Find these as a standard template set — search Drive for an existing
-  family's `02 Guides` folder, e.g. Griffiths, to copy the subfolder
-  structure and file set from. Don't invent the file list — match exactly
-  what's in an existing family's `01 Children` and `02 Parents` subfolders.
-  If none can be found, ask Neil where the master template set lives rather
-  than guessing.)
+- `02 Guides` — copied from the Master folder (`Master I Family Project
+  Folder/02 Guides`, see "The guides" below), never from an older family:
+  - `00 Getting Ready for Your Sessions.pdf` at the top of `02 Guides`
+  - `01 Children` — **one single shared "Child Reflection Guide.pdf", used
+    by ALL children in the family.** Never a copy per child, never a name
+    prefix.
+  - `02 Parents` — `01 Parent Reflection Guide.pdf`,
+    `02 Parent Reflection Guide_Audio.mp3`, `03 Parent Life Chart.pdf`
+  Don't copy `00 Clips` or `99 Archive`. The clips are linked from the
+  guides straight to Master.
 - `03 Photos` — empty
 - `04 Stories` — empty
 - `05 Mementos` — empty
