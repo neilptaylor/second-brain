@@ -9,7 +9,7 @@ description: >
   "run the Snapshot workflow", "produce [name]'s Snapshot", or hands over a
   Snapshot Riverside recording.
 ---
-<!-- v0.2, 2026-10-16: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
+<!-- v0.3, 2026-10-16: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
 
 # Snapshot production
 
@@ -103,4 +103,6 @@ Corrections from each run go here as rules, newest first.
 - **Transcript download**: recording card, Transcript row, Download, Transcript. Lands in `~/Downloads` as `[name]-snapshot-[date].txt`. The card says "Transcribing..." in page text even when it is Ready, so check the button, not the label.
 - **Google Doc route that works**: build HTML, convert to `.docx` with `textutil -convert docx`, copy into the synced folder, open `docs.google.com/document/d/[id]/edit`, File, Save as Google Docs. Then delete the temp `.docx`. Drive's "Open with Google Docs" is not offered for `.html`.
 - **Title card question**: Neil asks "how would you describe the year". Emma's answer: "year of limbo" (raw transcript line ~299). Search for "year of", "sitcom", "call it" if the exact phrase moves.
+- **Magic Clips vs Hooks (step 2)**: Riverside's Made for You tab lists Magic Episodes, Magic Clips and Hooks for the whole project. For Emma it made only Hooks (6, 10s to 68s, titled "Gill ..."), no Magic Clips; Ed got the Magic Clips. Hooks open as 9:16 with the guest's video only, but the audio lane is the mixed "Neil and Gill" track, so check for Neil's voice before using any. Clips under ~20s are fragments, drop them.
+- **Riverside picks themes, not moments.** Its hooks favoured house-move logistics and missed the strongest lines. Always build the shortlist from the transcript first, then see which hooks happen to match.
 - **Photo-of-the-year answer** sits around the "photo of the year" prompt (Emma: raw lines 428 to 475). Use it for step 3.

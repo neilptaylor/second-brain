@@ -734,3 +734,57 @@ Geoff posted unprompted on LinkedIn about doing the experience with his dad Vaug
 | Source | Date | Type | Key themes |
 |---|---|---|---|
 | Geoff Griffiths LinkedIn post | 13 Oct 2026 | Public post-delivery testimonial | Process as value, four decades vs 12 weeks, "because we wanted to", anti-AI, mum next |
+
+## NEW SECTION U: SNAPSHOT INTERVIEWEE, EMMA FLETCHER (recorded 14 October 2026)
+
+**Customer type: Snapshot interviewee, not a life-story client.** First recording of the Snapshot Founding Five pilot. Emma is in her forties, three children (Kiki, Miri, Baron, the youngest under two), mid house move from Nutley to Tonbridge. She has already done Me & My Old Man for her parents, and grew up the older sister of Neil ("Neil used to do this"), so weigh her as warm, not cold. She thinks exactly like the ICP: nostalgic, reflective, in the messy middle, aware the years are going in a flash. Source: Riverside transcript, Drive `Snapshot/01 Founding Five/03 Clients/Emma Fletcher/`. Verbatim, filler trimmed only with "...".
+
+### Why she said yes (the motive, in her words)
+- "when I had Kiki... she was so wanted and longed for that I was like, I will never forget a single day of her childhood. And I find myself being like, God."
+- "I don't make things up, but I definitely try and fill gaps of like, did I? What funny things did I say, Mummy?"
+- "I've written it down in your baby book... it's slipped out of the... off the radar"
+- "why wait till you're 70 when you're like, you remember things, but you don't remember the actual finite details of living it in the moment"
+- "when they're 40 they might be like god but I'm just about to move my... children... from one school to another how did how was it when mum did it how does she feel"
+- "I don't know when I have time but then I was like well actually that's exactly why I need to do it now because I'm so in the moment and everything's so overwhelming"
+- "unless you record it... you're not gonna have... When that person goes, goes."
+- "if I can give that to my children and they can see me doing all my gesticulation and my stupid noises"
+
+### The messy middle (pain language)
+- "year of limbo I think if I would name this year that's what I would call it" (her title card)
+- "I feel like I haven't been present so I want that to stop"
+- "I'm just riding the adrenaline wave"
+- "I'm so tired I'm so tired I'm sorry I'm sorry I'm so stressed"
+- "there's been a lot of I'm sorrys, I'm sorry for shouting, I'm sorry for getting cross"
+- "I'm worried that this year has been a bit pants for them"
+- "they don't remember me being a shouty, stressy... running around, not having time to do anything, mum"
+- "It felt like we were on pause for quite a long time"
+- "where's this year gone? It's just gone in, in a flash"
+- "a boring, admin-y kind of year"
+- "No one's here to tell me that it's the right decision."
+- "You don't want to talk about money in front of them... So hopefully when they listen back they'll be like, I didn't even notice."
+
+### What she hopes the recording does (transformation language)
+- "I kind of wanted selfishly this recording to be so that I could say, look, I tried my best, I'm really sorry if it was shit for you, it was pretty shit for me"
+- "this house is going to give me the gift of time"
+- "in the stress there was, you know, moments of sunlight"
+- "it was really nice to have this opportunity to almost bookend it"
+- "I can't leave a beautiful sketch or play a song or write a song... But I can do this, I can tell a story."
+- "even if you have the quietest year ever... You've still grown, you've still changed... let's get it down, record it so that you leave something behind"
+- "I'd love to have known how mum felt when she had three kids" (the Snapshot-to-Me & My Old Man bridge, unprompted)
+- "snapshot, which is a good term, I really like it"
+- "I've set my alarm for this first weekend of October for ever more."
+
+### Pilot feedback on the format (use to shape Snapshot)
+- The opening brief worked: "I think you should definitely say that at the beginning of every recording."
+- Seeing Neil react matters: "you want to see people responding to what you're saying."
+- Re-read the form first: "I'd forgotten what I'd wrote. And it was only a week ago... Have a read before we start."
+- Quickfire round: "I think that's quite fun." Wants questions whose answers "would change yearly".
+- Camera: "I want to talk to you... But then I kind of look back at myself". Tell people to shrink their own window.
+- Timing: January is "probably quite a good time" ("people have no money... they're not going out").
+- Word of mouth already: she voice-noted Julia about it ("she might do that with my dad").
+
+*NEIL INSIGHT: the Snapshot buyer's fear is not a parent running out of time, it is themselves forgetting their own children's childhood, and their kids never knowing how it felt "when mum did it". "Year of limbo" and "I tried my best" are the emotional core. The bridge to Me & My Old Man came from her, not Neil.*
+
+| Source | Date | Type | Key themes |
+|---|---|---|---|
+| Emma Fletcher Snapshot recording | 14 Oct 2026 | Snapshot interview (Founding Five pilot) | Forgetting the kids' childhood, year of limbo, not present, I tried my best, legacy without a talent, annual ritual, format feedback |
