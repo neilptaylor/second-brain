@@ -6,12 +6,12 @@ The business runs in stages in `Shared drives/Systems`. This maps each stage to 
 
 | Stage | Drive folder | Skills | Automations | State |
 |---|---|---|---|---|
-| Strategy | 00 Strategy | mmom-weekly-action-plan, morning | none | Thin. Campaigns, Core, Grief, Book all sit as folders with no skill behind them |
-| Awareness | 01 Awareness | linkedin-post, linkedin-engagement, instagram, newsletter, lead-magnet, mmom-carousel, mmom-visual, mmom-podcast-pr, alex-hormozi-youtube | journorequest-watch, 3 advisor YouTube syncs | Strongest stage by far |
+| Strategy | 00 Strategy | weekly-action-plan, morning | none | Thin. Campaigns, Core, Grief, Book all sit as folders with no skill behind them |
+| Awareness | 01 Awareness | linkedin-post, linkedin-engagement, instagram, newsletter, lead-magnet, carousel, visual, podcast-pr, alex-hormozi-youtube | journorequest-watch, 3 advisor YouTube syncs | Strongest stage by far |
 | Enquiry | 02 Enquiry | none | discovery-session-crm-logger, questions-lead-crm-logger | **Weakest stage.** Four files and no skill |
-| Sale | 03 Sale | proposal, mmom-sales-strategist, mmom-voice-check, mmom-follow-up | 8 named follow-up tasks, onboarding-call-followup-scheduler | Covered around the call. The call itself runs off master scripts in Drive, see `knowledge/offer/sales-call-scripts.md`. Follow-ups are hardcoded per person |
+| Sale | 03 Sale | proposal, sales-strategist, voice-check, follow-up | 8 named follow-up tasks, onboarding-call-followup-scheduler | Covered around the call. The call itself runs off master scripts in Drive, see `knowledge/offer/sales-call-scripts.md`. Follow-ups are hardcoded per person |
 | Collections | 04 Collections | none | none | **Empty folder. No system at all** |
-| Onboarding | 05 Onboarding | onboarding-complete, client-onboarding-complete, new-client, client-folder-setup, mmom-onboarding | editor-pipeline-session-logger | Covered, but four overlapping skills doing adjacent jobs |
+| Onboarding | 05 Onboarding | onboarding-complete, new-client, client-folder-setup, onboarding | editor-pipeline-session-logger | Covered, but four overlapping skills doing adjacent jobs |
 | Production | 06 Production | editor-briefing | interview-briefing-watcher, fathom-transcript-filer | Covered |
 | Post production | 07 Post Production | none | none | **Two docs from January 2025. No skill** |
 | Delivery and referrals | 08 Delivery & Referrals | client-handover | wrapup-date-watcher, wrapup-brief-check | Covered |
@@ -29,7 +29,7 @@ The business runs in stages in `Shared drives/Systems`. This maps each stage to 
 ## Structural problems, not stage gaps
 
 - **Follow-ups are hardcoded per person.** There are eight scheduled tasks named after individual prospects. That is a symptom of a missing pattern: one follow-up engine reading the CRM, not one task per human.
-- **Onboarding has four overlapping skills.** onboarding-complete, client-onboarding-complete, mmom-onboarding and new-client plus client-folder-setup. Some are duplicates from different homes, some are genuinely different jobs. Needs untangling before anything is built on top.
+- **Onboarding has overlapping skills.** (client-onboarding-complete retired 16 Oct 2026, it was a stale email-only duplicate of onboarding-complete.) Still to untangle: onboarding-complete, onboarding, new-client, client-folder-setup. Some are duplicates from different homes, some are genuinely different jobs. Needs untangling before anything is built on top.
 - **Tier language is stale everywhere outside this repo.** The Onboarding folder still has Bronze, Silver and Gold SOPs. Pricing is now options A to D. Every SOP referencing a tier name is wrong. The repo's own skills were swept clean on 22 Sep 2026, see `docs/drive-skill-sync-2026-09-22.md`, but the Drive SOPs have not been touched.
 
 ## Lead source tracking (added 6 Oct 2026)

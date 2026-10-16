@@ -16,13 +16,13 @@
 
 ## Skills by job
 
-**Content** — linkedin-post, linkedin-engagement, instagram, newsletter, lead-magnet, mmom-carousel, mmom-visual, alex-hormozi-youtube
+**Content** — linkedin-post, linkedin-engagement, instagram, newsletter, lead-magnet, carousel, visual, alex-hormozi-youtube
 
-**Sales** — mmom-sales-strategist, mmom-sales-hustle, mmom-voice-check, proposal, mmom-follow-up, mmom-podcast-pr
+**Sales** — sales-strategist, sales-hustle, voice-check, proposal, follow-up, podcast-pr
 
-**Delivery** — new-client, client-folder-setup, onboarding-complete, client-onboarding-complete, mmom-onboarding, editor-briefing
+**Delivery** — new-client, client-folder-setup, onboarding-complete, onboarding, editor-briefing
 
-**Ops** — morning, mmom-weekly-action-plan, mmom-voice-profile-refresh, form-response-to-doc
+**Ops** — morning, weekly-action-plan, voice-profile-refresh, form-response-to-doc
 
 ## Still living outside the brain
 

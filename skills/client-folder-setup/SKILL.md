@@ -5,7 +5,7 @@ description: >
   Folder immediately after the new-client skill runs. Creates: 01 Plans,
   02 Guides (with children & parent reflection guides linked), 03 Trees,
   04 Photos, 05 Stories. Sets share permissions to Content manager so
-  families can upload files. Pairs with client-onboarding-complete (which
+  families can upload files. Pairs with onboarding-complete (which
   drafts the welcome email after the onboarding call).
 ---
 
@@ -16,7 +16,7 @@ for them to start uploading guides, photos, and stories.
 
 **Timing:** Run this immediately after `new-client` (which sets up the editing
 folders). This creates the folders the family will see and use. Pair it with
-`client-onboarding-complete` (which drafts and sends the welcome email once
+`onboarding-complete` (which drafts and sends the welcome email once
 dates are locked in).
 
 ## Before you start: gather these details
@@ -101,7 +101,7 @@ After creating all folders:
    upload and organize files)
 4. Copy the shareable link
 
-This link goes into the welcome email that `client-onboarding-complete` will
+This link goes into the welcome email that `onboarding-complete` will
 draft later.
 
 ## After building
@@ -122,10 +122,10 @@ mismatches before you draft the email.
 
 ---
 
-## Next step: client-onboarding-complete
+## Next step: onboarding-complete
 
 Once Neil confirms the session times (after the onboarding call with the
-family), run `client-onboarding-complete` to draft the welcome email. That
+family), run `onboarding-complete` to draft the welcome email. That
 skill will:
 
 - Address the family by name

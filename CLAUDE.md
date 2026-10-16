@@ -71,9 +71,9 @@ Every Hormozi review names the sources it used and the ones it couldn't reach. T
 
 ## Skills do the work
 
-`skills/` holds the repeatable jobs. Before writing anything from scratch, check whether a skill already covers it: content (linkedin-post, linkedin-engagement, instagram, newsletter, lead-magnet, mmom-carousel, mmom-visual), sales (mmom-sales-strategist, mmom-sales-hustle, mmom-voice-check, proposal, mmom-follow-up, mmom-podcast-pr), delivery (new-client, client-folder-setup, onboarding-complete, client-onboarding-complete, mmom-onboarding, editor-briefing), ops (morning, mmom-weekly-action-plan, mmom-voice-profile-refresh, form-response-to-doc).
+`skills/` holds the repeatable jobs. Before writing anything from scratch, check whether a skill already covers it: content (linkedin-post, linkedin-engagement, instagram, newsletter, lead-magnet, carousel, visual), sales (sales-strategist, sales-hustle, voice-check, proposal, follow-up, podcast-pr), delivery (new-client, client-folder-setup, onboarding-complete, onboarding, editor-briefing), ops (morning, weekly-action-plan, voice-profile-refresh, form-response-to-doc).
 
-For any sales or prospect task, load `mmom-voice-check` before `mmom-sales-strategist`.
+For any sales or prospect task, load `voice-check` before `sales-strategist`.
 
 `skills/` is symlinked into `~/.claude/skills/`, so edits here are live in Claude Code. The Claude.ai web app runs its own copies and will drift until re-uploaded by hand.
 
