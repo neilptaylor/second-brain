@@ -9,7 +9,7 @@ description: >
   "run the Snapshot workflow", "produce [name]'s Snapshot", or hands over a
   Snapshot Riverside recording.
 ---
-<!-- v0.4, 2026-10-16: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
+<!-- v0.6, 2026-10-16: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
 
 # Snapshot production
 
@@ -44,6 +44,9 @@ Drive `03 Clients/[Interviewee name]/` (parent folder https://drive.google.com/d
 
 Work in Riverside through Chrome (Neil is on Pro: editor, Magic Clips, Magic Audio, multitrack, media library). If a step genuinely cannot be done in Riverside, name it and stop before falling back to anything else.
 
+## Build route for clips (agreed with Neil, 16 Oct 2026)
+Download the guest's own track from Riverside (Gill row, Download, Aligned video; it takes a few minutes to generate) plus Transcript, Subtitles - SRT. Cut locally with ffmpeg, snapping cut points to word timings from whisper-cli (`~/whisper_models/ggml-small.en.bin`). The guest's own track means no Neil, by construction. Riverside's own clip editor stays for review only.
+
 ## Hard rule
 
 Neil's face and voice appear nowhere, at any moment, in any deliverable. Check each one against the speaker labels and report "checked, clean" or the exact timestamp of any bleed.
@@ -63,9 +66,17 @@ Neil's face and voice appear nowhere, at any moment, in any deliverable. Check e
 - Every clip gets a title card (the question, or the story they respond to) and a matching end card. Both fade in and out.
 - Name: `[Interviewee] - Clip 01 - [short slug].mp4`.
 
+- Swearing stays in. It is their real voice (Neil, Emma run).
+
+### 2b. Landing-page testimonial (16:9, ~30 to 50 seconds)
+- Ask Neil at every briefing: "Was there a testimonial moment? Roughly where?" Also scan the transcript yourself for the moment they say why doing this matters (Emma: 01:18 to 01:22, the closing "why" answer).
+- Cut it into one sharp testimonial from the guest's own video track: their face, 16:9, no Neil. Lift the strongest lines and drop the asides. Never reorder words inside a sentence.
+- Name: `[Interviewee] - Snapshot Testimonial - 16x9.mp4`. For review, then it goes on the Snapshot landing page.
+
 ### 3. Photo-of-the-year clip (vertical 9:16, counts as one of the clips)
 - The answer where they describe the feelings their photo of the year brings up.
-- Their photo on screen the whole time, voiceover fades in over 2 seconds. Photo plus voice, no face footage.
+- Use both halves of their answer: what the photo is, then what it captures and why.
+- Their photo on screen the whole time, voiceover fades in over 2 seconds. Photo plus voice, no face footage, no cards.
 
 ### 4. Full audio edit (~1 hour)
 - Follow the audio house style spec exactly: https://docs.google.com/document/d/14rxJZ3nJIZ7n7Ip_E3kB2wCbpUOeDAqy/edit
@@ -106,4 +117,6 @@ Corrections from each run go here as rules, newest first.
 - **Title card question**: Neil asks "how would you describe the year". Emma's answer: "year of limbo" (raw transcript line ~299). Search for "year of", "sitcom", "call it" if the exact phrase moves.
 - **Magic Clips vs Hooks (step 2)**: Riverside's Made for You tab lists Magic Episodes, Magic Clips and Hooks for the whole project. For Emma it made only Hooks (6, 10s to 68s, titled "Gill ..."), no Magic Clips; Ed got the Magic Clips. Hooks open as 9:16 with the guest's video only, but the audio lane is the mixed "Neil and Gill" track, so check for Neil's voice before using any. Clips under ~20s are fragments, drop them.
 - **Riverside picks themes, not moments.** Its hooks favoured house-move logistics and missed the strongest lines. Always build the shortlist from the transcript first, then see which hooks happen to match.
+- **Cutting (Emma clips)**: whisper-cli word times drift by up to ~1s on a long extract, and silence-snapping can land inside a neighbouring word. Re-transcribe a 3-second window at each candidate cut to confirm the first and last words, then re-transcribe the finished file as the final check (it also proves no Neil lines). Cuts on the guest's own track carried no Neil audio. Photo is 4:3 landscape, so the 9:16 frame is the photo full-width over a blurred, darkened copy of itself. Loudness -16 LUFS. Magic Audio not applied to local cuts yet.
+- **Output folder**: clips for review go in `[Name]/Clips (for review)/`.
 - **Photo-of-the-year answer** sits around the "photo of the year" prompt (Emma: raw lines 428 to 475). Use it for step 3.
