@@ -3,7 +3,9 @@ name: "onboarding-complete"
 description: "Runs the wrap-up after a family's 1hr Family Onboarding Call at Me & My Old Man. Drafts the \"everything you need to know\" welcome email (Gmail draft, never sent), builds the family's Google Drive folder structure, and logs their confirmed sessions in Airtable with real dates. Trigger when Neil says \"onboarding complete for [family]\", \"send the everything you need to know email for [family]\", \"wrap up onboarding for [family]\", or names a family that just had their onboarding call and wants the welcome email/folder/pipeline set up. Distinct from the `new-client` skill, which builds the *editor* folder tree before a client has even booked — this skill runs after the client-facing onboarding call, builds the *family's own* Drive folder (trees/guides/photos/stories/mementos), and produces the welcome email, not an editor briefing."
 ---
 
-<![CDATA[<!-- v1.7 (2026-10-16): Airtable base is now apprk3RUXdvZNJ8TF (was app077Z4RXX1PShzN). For a client abroad, show their first sessions in their own timezone and say so in the Sessions line. Step 1 still names a Full CRM table and Won - Recent view, confirm they exist in the new base before relying on them.
+<![CDATA[<!-- v1.9 (2026-10-16): link format rule added to Step 3 style rules (direct drive.google.com/file/d/ID/view links, no usp tail, no google.com/url wrapper in the href); Mum & Dad rule restated there.
+     v1.8 (2026-10-16): edits Neil made to the sent Sturgess email: photos ask is 10 per parent and "saves us time" (was 30 per parent, "saves us hours"); tree line reads "your parents and grandparents"; when writing to the child, parents are "Mum & Dad"; Gmail signature included; standard homework form as full docs.google.com URL. Sessions line also carried the Brazil-time change for Henry.
+     v1.7 (2026-10-16): Airtable base is now apprk3RUXdvZNJ8TF (was app077Z4RXX1PShzN). For a client abroad, show their first sessions in their own timezone and say so in the Sessions line. Step 1 still names a Full CRM table and Won - Recent view, confirm they exist in the new base before relying on them.
      v1.6.1 (2026-10-16): merged back the v1.5 family tree and photos detail (30 per parent, daylight, number in order; tree voice-note option dropped at Neil's request) alongside the artwork and file-naming line.
      v1.6 (2026-10-16): Step 3 email replaced with the template Neil approved (no timing lines, Getting Ready section, family-folder link table, photos explained as chapter artwork with names and year in the file name). This supersedes the v1.5 section 3 wording below.
      v1.5 (2026-10-16): email section 3 now calls out the family tree and photos as things Neil needs uploaded, wording taken from the Marsh and Pinkham kick-off emails (photos count per parent, snap in daylight, number and title, tree can be a voice note). Step 4 reuses the folder new-client builds.
@@ -83,7 +85,7 @@ isn't booked yet, list it as TBC rather than omitting it.
 ## Step 3: Draft the welcome email (Gmail draft only — never send)
 
 Create a **Gmail draft, addressed to all family members**, using this
-template (v1.6, approved by Neil 16 Oct 2026). Use it verbatim, adapting only
+template (v1.8, taken from the Sturgess email Neil sent on 16 Oct 2026, his reference version). Use it verbatim, adapting only
 the bracketed placeholders. Don't paraphrase it and don't redesign the layout.
 
 **Links.** Every link goes to this family's own folder at the Shared Drive
@@ -95,7 +97,7 @@ take each link from the family's copy.
 |---|---|
 | FOLDER_LINK | `[Surname]` |
 | CHILD_GUIDE_LINK | `[Surname]/02 Guides/01 Children/Child Reflection Guide.pdf` |
-| FORM_LINK | This family's homework form. Ask Neil if there isn't one on file. Never reuse another family's form |
+| FORM_LINK | This family's own homework form if there is one. Otherwise the standard Child Briefing form, `https://docs.google.com/forms/d/e/1FAIpQLScA1-NqgkfDiot8OHeX5pdQcMm_OEXPqNGtF0kWNodBnzC1iA/viewform` (full URL, not forms.gle). Never reuse another family's own form |
 | PARENT_FOLDER_LINK | `[Surname]/02 Guides/02 Parents` |
 | GETTING_READY_LINK | `[Surname]/02 Guides/Getting Ready for Your Sessions.pdf` |
 | TREES_LINK | `[Surname]/01 Trees` |
@@ -104,27 +106,25 @@ take each link from the family's copy.
 ```
 Subject: The "everything you need to know" email
 
-Hi [first names, e.g. Sam, Tania & Laila],
+Hi [first names, e.g. Henry, Ann & Peter],
 
 I'm so excited to be making this happen!
 
 Everything you need is in your [Family Project Folder](FOLDER_LINK).
 
-**1. Sessions.** All UK times
-- [Day DD Mon], [HH:MM-HH:MM] UK | [Session type] | [Name]
+**1. Sessions.** UK times[, except [Name]'s first two, which are [Brazil] times]
+- [Day DD Mon], [HH:MM-HH:MM] [UK] | [Child Briefing / Parent Life Story Recording / Family Wrap Up & Reflections / The Handover] | [Name]
   (one line per session from Step 2, in date order)
 
 **2. Reflection Guides**
 - **[Children's names]**, your guide is [here](CHILD_GUIDE_LINK). As you look through it you'll see a link to your homework. I'm popping it [here](FORM_LINK) too for easy access. I need this 24hrs before we talk. You'll see reminders.
-- **[Parent's name]**, your folder is [here](PARENT_FOLDER_LINK). Print off your Guide, grab a pen, and take your time. Some people write pages. Some make a few scribbles. Some keep it all in their head. Whatever works. There's also a life chart and an audio version of the prompts. Dig out the old photo albums, and ring round brothers, sisters and old friends to piece the stories together. That's all part of the experience!
+- **[Parent names]**, your folder is [here](PARENT_FOLDER_LINK). Print off your Guide, grab a pen, and take your time. Some people write pages. Some make a few scribbles. Some keep it all in their head. Whatever works. There's also a life chart and an audio version of the prompts. Dig out the old photo albums, and ring round brothers, sisters and old friends to piece the stories together. That's all part of the experience!
 
-**3. Getting ready.** The practical bits are all in [this short guide](GETTING_READY_LINK): joining Riverside step by step, headphones and microphones, and six things for a good session. **[Children's names]**, if technology isn't [Parent]'s favourite thing, please check they have Google Chrome, try a test run the day before, and have someone on hand (you, a grandchild, a neighbour) for the first ten minutes of the first session.
+**3. Getting ready.** The practical bits are all in [this short guide](GETTING_READY_LINK): joining Riverside step by step, headphones and microphones, and six things for a good session. **[Children's names]**, if technology isn't [Mum & Dad / Mum / Dad]'s favourite thing, please check they have Google Chrome, try a test run the day before, and have someone on hand (you, a grandchild, a neighbour) for the first ten minutes of the first session.
 
-**4. Grandchildren** (optional, only if agreed on the call). Kids and grandkids, please send voice notes before [Parent]'s first session on [date]. One voice note per question works best. Send them to me on WhatsApp: +34 628 02 21 26.
+**4. Simple family tree.** This helps me understand relationships and ask better questions in the sessions. Nothing fancy: [Parent names], your parents and grandparents (names, even just first names if that's all you know), and anyone who shaped their story. Jot it in an email, or sketch it and send a photo. Whatever's easiest. Drop it [here](TREES_LINK) before [Parent names]'s first session[s].
 
-**5. Simple family tree.** This helps me understand relationships and ask better questions in the sessions. Nothing fancy: [Parent], their parents and grandparents (names, even just first names if that's all you know), and anyone who shaped their story. Jot it in an email, or sketch it and send a photo. Whatever's easiest. Drop it [here](TREES_LINK) before [Parent]'s first session.
-
-**6. Photos.** I'll need around [30 per parent, so 60 if both parents are recording] family photos. I use them for the artwork on each chapter of the audio documentary. Old printed photos? Snap them with your phone, in natural daylight by a window. Digital ones? Send them as they are. Please number them roughly in order, childhood to today, and name each file with who's in it, and the year if you know it. "Dad and Uncle John, Cornwall 1965"… "Mum, first car, 1970ish". That saves us hours. [Upload them here](PHOTOS_LINK).
+**5. Photos.** I'll need around 10 per parent. I use them for the artwork on each chapter of the audio documentary. Old printed photos? Snap them with your phone, in natural daylight by a window. Digital ones? Send them as they are. Please number them roughly in order, childhood to today, and name each file with who's in it, and the year if you know it. "Dad and Uncle John, Cornwall 1965"… "Mum, first car, 1970ish". That saves us time. [Upload them here](PHOTOS_LINK).
 
 Other than that, come as you are. Share what matters. That's it.
 
@@ -149,10 +149,25 @@ Neil
 - **Every link sits on a short word or phrase** ("here", "upload it here",
   "this short guide"). Never a bare URL, and never Gmail's
   `google.com/url?q=` wrapper as the visible text (lessons.md, 13 Aug 2026).
+- **Links are the short direct ones.** A guide or PDF links to the file itself,
+  `https://drive.google.com/file/d/FILE_ID/view`, so the family lands on the
+  document, not a Drive holding page. No `?usp=drive_link` tail, and never the
+  long `google.com/url?q=...` wrapper in the href either (Gmail adds it when a
+  link is pasted from a rendered page; type or paste the plain URL). Folders
+  use `https://drive.google.com/drive/folders/FOLDER_ID`.
+- **Mum & Dad.** Speaking to the child, the parents are "Mum & Dad" (never
+  their first names). Speaking to the parents, "your parents".
 - **Mic and headphone advice lives in the Getting Ready guide**, not in the
   email. Don't add a separate Tech section.
-- **Section 4 only if grandchildren voice notes were agreed** on the call.
-  Renumber the rest if it's dropped.
+- **Grandchildren voice notes** only if agreed on the call. Add them as a
+  section after Getting ready: "Kids and grandkids, please send voice notes
+  before [Parent]'s first session on [date]. One voice note per question
+  works best. Send them to me on WhatsApp: +34 628 02 21 26." Renumber the
+  rest.
+- **Sessions in another timezone** are listed in that person's local time,
+  and the header says so, e.g. "UK times, except Henry's first two, which
+  are Brazil times".
+- **Create the draft with `includeSignature: true`** so Neil's Gmail signature (Founder & CEO, Website | Instagram | LinkedIn) sits under "Thanks, Neil".
 - **Sign-off is "Thanks, Neil".** Never the "Tayls / Neil / Teil / Nails"
   variant unless Neil asks for it.
 - **Session times** come from each invitee's own timezone in Calendly. Check
@@ -273,6 +288,8 @@ IDs as documented in `new-client`:
 - `fldvpwgWDhllOGcFI` Status — set to "To Schedule" or "To Record" as
   appropriate now a real date exists (no longer "TBC")
 - `fldb3hwVVXTrSJDe5` Editor
+
+The Handover is never edited, so it gets no pipeline row. List it in the email, skip it in Airtable.
 
 If you can't confidently match a Calendly session to an Airtable row, don't
 guess — flag it to Neil in the summary (Step 6) rather than creating a
