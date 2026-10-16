@@ -231,16 +231,18 @@ treat it as a required checklist item every single run.
 Copy the shareable link to the top-level folder — this is what goes in the
 email's "Family Project Folder" hyperlink (Step 3).
 
-## The guides (v2, 16 Oct 2026)
+## The guides (approved 16 Oct 2026)
+
+The Master folder (`Shared drives/Families/Master I Family Project Folder/02 Guides`, Drive `1wemJRa-lLAb-C2CsynYOgCtVpkVPK86O`) holds the approved set. Copy guides from there, not from an older family's folder. The pre-October versions are in `02 Guides/99 Archive (pre Oct 2026)` and must not be sent.
 
 The guides are built as HTML in `assets/guides/` and rendered to A4 portrait PDFs with `assets/guides/render-all.sh <out_dir>`. The look matches the That's A Wrap ebook (Lora, DM Sans, terracotta), on white pages because parents print them.
 
 | File in Master `02 Guides` | Source | Who it's for |
 |---|---|---|
 | `00 Getting Ready for Your Sessions.pdf` | `getting-ready.html` | Everyone. Riverside step by step, headphones and mic, six things for a good session |
-| `01 Children/Child Reflection Guide v2.pdf` | `child-guide.html` | The children. Includes the set-up job: Chrome, a test run the day before, someone on hand |
-| `02 Parents/01 Parent Reflection Guide v2.pdf` | `parent-guide.html` | The parent. Print-first, 13pt body, private and "I'll always have a prompt" on page 3 |
-| `02 Parents/03 Parent Life Chart v2.pdf` | `life-chart.html` | The parent. A4 landscape, five years per page, one row per year |
+| `01 Children/Child Reflection Guide.pdf` | `child-guide.html` | The children. Includes the set-up job: Chrome, a test run the day before, someone on hand |
+| `02 Parents/01 Parent Reflection Guide.pdf` | `parent-guide.html` | The parent. Print-first, 13pt body, private and "I'll always have a prompt" on page 3 |
+| `02 Parents/03 Parent Life Chart.pdf` | `life-chart.html` | The parent. A4 landscape, five years per page, one row per year |
 | `00 Clips/` | Richard Beard (prompts) and Jane Frith (reassuring) | Linked from both reflection guides |
 
 Rules:
