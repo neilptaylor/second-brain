@@ -9,7 +9,7 @@ description: >
   "run the Snapshot workflow", "produce [name]'s Snapshot", or hands over a
   Snapshot Riverside recording.
 ---
-<!-- v0.3, 2026-10-16: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
+<!-- v0.4, 2026-10-16: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
 
 # Snapshot production
 
@@ -53,7 +53,8 @@ Neil's face and voice appear nowhere, at any moment, in any deliverable. Check e
 ### 1. Raw transcript and voice of customer
 - Download the Riverside transcript. Save as a Google Doc (built as HTML) and `.md`. Speaker labels kept, filler kept, no rewriting.
 - Pull the title card answer (see Inputs) and confirm it with Neil at the step 1 stop.
-- Add to `knowledge/voice/VOC_Intelligence_System.md`, tagged as a **Snapshot interviewee** (not a life-story client). They think like the ICP: nostalgic, reflective, in the messy middle, aware life is moving fast, caring about family and people. Verbatim phrases only.
+- Add to `knowledge/voice/VOC_Snapshot.md`, every run: what they say about why they are doing Snapshot, why their perspective matters, why now. Verbatim quotes with name and timestamp, under the existing themes (add a theme only if nothing fits), update the patterns section, add a source log row.
+- Also add to `knowledge/voice/VOC_Intelligence_System.md`, tagged as a **Snapshot interviewee** (not a life-story client). They think like the ICP: nostalgic, reflective, in the messy middle, aware life is moving fast, caring about family and people. Verbatim phrases only.
 
 ### 2. Clips (4 to 6, vertical 9:16)
 - Judge Riverside's Magic Clips first: on point, standalone, the strongest moments? Two lines of judgement.
@@ -84,7 +85,7 @@ Neil's face and voice appear nowhere, at any moment, in any deliverable. Check e
 - Transcribe the final mp3 itself, not the raw recording. Google Doc and `.md` in their folder. Matches what a listener hears, no Neil lines.
 
 ## Deliverables checklist
-- Raw transcript (Doc and `.md`), plus VOC entry
+- Raw transcript (Doc and `.md`), plus entries in both VOC files
 - 4 to 6 vertical clips with title and end cards, including the photo-of-the-year clip
 - Final audio edit (mp3)
 - Album cover
