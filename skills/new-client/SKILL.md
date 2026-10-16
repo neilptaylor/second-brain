@@ -16,6 +16,8 @@ description: >
 <!-- v1.4 — 2026-09-22: Retranslated from Bronze/Silver/Gold to the A to D option ladder. Option A is the only one with no Wrap Up. B gets a buyer chapter, C gets one shared children chapter. -->
 <!-- v1.5 — 2026-09-22: Added Family Hours & Countries Tracker logging step, and a step to refresh knowledge/offer/business-stats.md from it. business-stats.md is now the single source of truth every content skill reads its families/hours/countries figure from, so it must be kept current the moment a new client is won. -->
 
+<!-- v1.6 — 2026-10-16: Added Client Family Folder step (Shared drive Families/[Surname], five numbered folders as per the Master, link sharing set to Anyone with the link, Viewer) so the post-onboarding "everything you need to know" email can link to it. Also: families with two parent tracks (Sturgess) restart chapter numbering per parent and share one Wrap Up. -->
+
 # New Client — Editing Folder Setup
 
 Builds the standard Google Drive folder tree for a new family under
@@ -131,11 +133,50 @@ The chapter numbering is sequential and follows this fixed order:
    doc structure (titles, music, commentary, stings) is specific and used
    by editors downstream.
 
+## Create the Client Family Folder (what the family sees)
+
+Separate from the editing tree. This is the folder the "everything you need
+to know" email links to after onboarding. It lives in the Families shared
+drive (root `0ALiqx6MMMJj3Uk9PVA`, alongside the other family folders and the
+Master), not under Editing.
+
+1. Create `[Surname]` (e.g. `Sturgess`) at the Families root.
+2. Mirror the Master (`190fINyTnNmTUyMsown-H3b0uC1f2j1LK`): `01 Trees`,
+   `02 Guides`, `03 Photos`, `04 Stories`, `05 Mementos`. Inside `02 Guides`
+   create `01 Children`, `02 Parents`, then **copy every file
+   from the Master's matching folders into them, one by one with
+   `copy_file`** (the tool can't copy folders). This is the key part of the
+   step, not optional: `02 Guides` gets `Getting Ready for Your
+   Sessions.pdf`; `01 Children` gets
+   `Child Reflection Guide.pdf`; `02 Parents` gets the Parent Reflection
+   Guide PDF, its audio mp3 and the Parent Life Chart PDF. Re-list the
+   Master (`search_files` on each folder ID) first, as its contents change,
+   and verify the family's folders hold the same files afterwards. Skip
+   `99 Archive` and `00 Clips`: the clips stay in the Master only and the
+   guides link straight to them.
+3. Set General access to **Anyone with the link, Viewer**. The Drive
+   connector's share tool only handles named people, so do this in the
+   browser (claude-in-chrome): folder dropdown > Share > Share > General
+   access > Anyone with the link, leave on Viewer, Done. Confirm the dialog
+   says "Access updated". If no browser is available, flag it. Never leave
+   it Restricted without telling Neil.
+4. **Upload access (Neil's call, 16 Oct 2026).** Families must upload
+   photos and the family tree, so set `01 Trees` and `03 Photos` only to
+   **Anyone with the link, Contributor** (Editor level: add, edit, share
+   files, can't delete others'). Same browser route as step 3, on each
+   subfolder: select its row, click the Share icon, General access role
+   dropdown > Contributor, confirm "Access updated". The top-level folder,
+   `02 Guides`, `04 Stories` and `05 Mementos` stay Viewer. Contributor via
+   link needs a Google sign-in, so tell families to open the link while
+   signed in to Google. No emails are needed. Check the dialog doesn't show
+   the file as Restricted afterwards.
+5. Keep the folder link. The post-onboarding email uses it.
+
 ## Log the pipeline (Airtable)
 
 After building the Drive structure, log placeholder entries so upcoming
 sessions are tracked before real dates exist. Base "M&MOM Database"
-(`app077Z4RXX1PShzN`), table "Editor Pipeline" (`tblWkRNY5rcvthBMs`). Use
+(`apprk3RUXdvZNJ8TF`), table "Editor Pipeline" (`tblWkRNY5rcvthBMs`). Use
 `create_records_for_table` with these field IDs:
 - `fldfvHJsC7EILNfpr` Family Name (the surname)
 - `fldvMQG55QBjefTeB` Interviewee (first name)
@@ -251,8 +292,8 @@ depends on it, so do it as soon as a browser is available.
 ## Refresh knowledge/offer/business-stats.md
 
 `knowledge/offer/business-stats.md` is the single source of truth every
-content skill (linkedin-post, newsletter, mmom-podcast-pr,
-mmom-sales-strategist, instagram, and others) reads its families/hours/
+content skill (linkedin-post, newsletter, podcast-pr,
+sales-strategist, instagram, and others) reads its families/hours/
 countries figure from. It must be updated the same session a new client is
 won, using the tracker sheet you just updated:
 
@@ -284,7 +325,8 @@ all of it against what he asked for — this catches naming mistakes before
 an editor starts working from a wrong folder. For Option A, explicitly
 confirm only 3 chapter folders were created (no Wrap Up). For every other
 option, confirm the Wrap Up folder exists.
-Share the link to the top-level family folder.
+Share the link to the top-level editing folder AND the Client Family Folder,
+and confirm the latter is set to Anyone with the link (Viewer).
 
 ## Notes on care
 
