@@ -9,7 +9,7 @@ description: >
   "run the Snapshot workflow", "produce [name]'s Snapshot", or hands over a
   Snapshot Riverside recording.
 ---
-<!-- v0.11, 2026-10-17: audio edit route. v0.10: internal vs client folders, approval gate. v0.9: QA lessons. v0.8: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
+<!-- v0.12, 2026-10-17: review doc and client transcript doc. v0.11: audio edit route. v0.10: internal vs client folders, approval gate. v0.9: QA lessons. v0.8: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
 
 # Snapshot production
 
@@ -109,6 +109,16 @@ Neil's face and voice appear nowhere, at any moment, in any deliverable. Check e
 - **Cut:** tech chat, the guest leaving the room, side conversations with other adults, the post-interview feedback. Keep everything else (the house style keeps about 90%).
 - **QA:** transcribe the whole render, read every join, and grep for Neil's lines. A stray padding filter (`apad` with no end) hung ffmpeg for hours once; use `apad=whole_dur` plus `-t`.
 
+### 4b. Review transcript doc (goes with the review mp3)
+- In the same `Audio (for review)/` folder, a Google Doc transcript of the review mp3 itself, with an `[mm:ss]` timestamp at the start of each paragraph and every sting marked on its own line with its timestamp and file name (e.g. `[33:25] STING: 21 - slow-caught-in-time...`), so Neil can jump straight to the audio around each sting.
+- Transcribe the exact file Neil will review, not an earlier render, or the timestamps drift.
+- Name: `[Full Name] - Snapshot [Year] - full edit v1 - review transcript`.
+
+### 4c. After approval: client files
+- The approved mp3 and a client-facing transcript doc share one title: `[Full Name] Snapshot | [Year title] - [Mon Year]` (Emma: `Emma Fletcher Snapshot | The Year of Limbo - Oct 2026`). Both are copied to the client folder.
+- Client transcript doc: no timestamps, no sting file names. The year title on the cover. Lead-magnet branding from `skills/lead-magnet/references/google-doc-design-template.md`: headings Marcellus `#A85639`, body Merriweather `#2B2420`, italic subtitle `#5A5048`, divider `#D8CFC2`. Break it into mini chapters: wherever there is a sting, a centred `***` with generous space before and after, so the page never feels cramped. Line height 1.5 or more, short paragraphs.
+- The transcript text is the final-edit transcript from step 6. It replaces the separate step 6 doc for the client.
+
 ### 5. Album artwork
 - Use the `album-artwork` skill and its fonts. Audio is the step 4 final mp3.
 - Photo of the year, the title card from Inputs, "Recorded [Month Year]" as subheading.
@@ -120,7 +130,8 @@ Neil's face and voice appear nowhere, at any moment, in any deliverable. Check e
 ## Deliverables checklist
 - Raw transcript (Doc and `.md`), plus entries in both VOC files
 - 4 to 6 vertical clips with title and end cards, including the photo-of-the-year clip
-- Final audio edit (mp3)
+- Final audio edit (mp3), plus the review transcript doc with sting timestamps
+- After approval: mp3 and branded client transcript doc, both titled `[Full Name] Snapshot | [Year title] - [Mon Year]`, in the client folder
 - Album cover
 - Transcript of the final edit (Doc and `.md`)
 
