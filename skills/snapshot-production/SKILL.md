@@ -9,9 +9,15 @@ description: >
   "run the Snapshot workflow", "produce [name]'s Snapshot", or hands over a
   Snapshot Riverside recording.
 ---
-<!-- v0.16, 2026-10-17: Neil's email edits, no redirect links. v0.15: delivery email step, testimonial in client Clips. v0.14: cover stays internal, centre people. v0.13: Emma run delivered. v0.12: review doc and client transcript doc. v0.11: audio edit route. v0.10: internal vs client folders, approval gate. v0.9: QA lessons. v0.8: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
+<!-- v0.17, 2026-10-17: start-here rules, shared stings, music from client folder, generic assembler. v0.16: Neil's email edits, no redirect links. v0.15: delivery email step, testimonial in client Clips. v0.14: cover stays internal, centre people. v0.13: Emma run delivered. v0.12: review doc and client transcript doc. v0.11: audio edit route. v0.10: internal vs client folders, approval gate. v0.9: QA lessons. v0.8: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
 
 # Snapshot production
+
+## Start here, every run
+1. Read this whole file before doing anything, including the **Trial log** at the bottom. The Trial log holds the hard-won fixes from earlier runs (word-accurate cuts, dissolves eating words, names from the form, ffmpeg hangs, folder layout). Skipping it repeats mistakes Neil has already corrected.
+2. Read `knowledge/lessons.md` entries tagged snapshot-production.
+3. Read the guest's form responses in their Internal folder for names and spellings.
+4. Use the worked example as the pattern: `configs/emma-fletcher.json` (edit list) and the scripts in `scripts/`.
 
 **Status: trial.** Stop after every step for Neil's OK, and log what he corrects into this file and `knowledge/lessons.md` the same turn. Remove the stop rule once a full run goes through clean.
 
@@ -100,7 +106,9 @@ Neil's face and voice appear nowhere, at any moment, in any deliverable. Check e
 - Each response starts clean: no breath-in, no clipped first word.
 - Magic Audio touch-up at 50%.
 - Music: the single track in their folder, for intro and outro. Intro fades in over 2 seconds, plays 15 to 25 seconds, crossfades to voice. Outro fades in over 2 to 5 seconds very lightly under the final answer, crescendo 2 to 3 seconds after their last words, 30 to 60 seconds or to track end, slow fade to zero, 5 seconds of silence.
-- Stings between responses from https://drive.google.com/drive/folders/1SXEJTkwVZkpNEjMUMDEIAh7OdlYeK3DJ, 2 to 3 second fades in and out, never dropped in at level.
+- **Stings:** always the same shared set, the Snapshot stings folder (Drive https://drive.google.com/drive/folders/1SXEJTkwVZkpNEjMUMDEIAh7OdlYeK3DJ, local `Shared drives/Editing/Music & Stings/New Stings Sep-26/`). Never ask Neil which stings. Prefer neutral, journey and pensive ones, never repeat one in an edit, 2.5s fade in and 3s fade out, about 10s each.
+- **Music:** the single audio file in the guest's Internal folder (`03 Clients - Internal/[Name]/`) is the intro and outro track. Never ask Neil for it. `assemble.py` finds it automatically and stops if there is not exactly one.
+- **Assembly:** write `configs/[first-last].json` for the guest (segments on the guest's track timeline, running order with gaps, sting choices, `OUTRO` before the sign-off, intro and outro song timings picked from the track's own lyric and loudness map), then run `scripts/assemble.py <magic-audio.wav> <out.mp3> <config.json>`. Emma's config is the worked example.
 - Export the final mp3 to `03 Clients - Internal/[Name]/Audio (for review)/`; it goes to the client folder only after Neil approves.
 - **Route that worked (Emma, v1):** in Riverside, open the recording with Edit, Tracks, turn Neil's track off (audio lane and transcript then show only the guest), AI tools, Magic Audio on, guest slider set to 50 by typing in the % box. Wait for the processing spinner to clear, then Export, Audio tab, WAV HD, "Export audio only"; it lands in the project's Exports tab, then Download. The WAV keeps the full recording's timeline, so word timings from the raw track still apply. Then `scripts/assemble.py` (edit list, stings, intro/outro, signature ending) renders the mp3 locally; render takes about 3 minutes.
 - **Running order:** guest's recorded intro line ("Hi, this is [Name], recording my first Snapshot, season one, [date]") straight after the intro music, the answers in recorded order, and the guest's "That's a wrap" as the signature ending: last answer, music rises, 2.5s pause, sign-off, crescendo.

@@ -1,19 +1,19 @@
-import subprocess,sys,json,os
-SRC=sys.argv[1]; OUT=sys.argv[2]
-SONG=os.path.expanduser("~/Library/CloudStorage/GoogleDrive-neil@meandmyoldman.co.uk/Shared drives/Snapshot/01 Founding Five/03 Clients - Internal/Emma Fletcher/04 Raise Our Voices.m4a")
+# Snapshot full audio edit assembler.
+# usage: assemble.py <magic-audio.wav> <out.mp3 | -> <config.json>
+# config: name, segments {label:[start,end]} on the guest's track timeline, order (labels,
+# "|0.6" gaps, "S<sting file name>" stings, "OUTRO" before the sign-off label), and music timings.
+# Music: the one audio file in "03 Clients - Internal/<name>/". Stings: the shared Snapshot stings folder.
+import subprocess,sys,json,os,glob
+SRC=sys.argv[1]; OUT=sys.argv[2]; CFG=json.load(open(sys.argv[3]))
+BASE=os.path.expanduser("~/Library/CloudStorage/GoogleDrive-neil@meandmyoldman.co.uk/Shared drives/Snapshot/01 Founding Five/03 Clients - Internal/")
+music=[f for f in glob.glob(BASE+CFG['name']+'/*') if f.lower().endswith(('.m4a','.mp3','.wav','.aac'))]
+assert len(music)==1, f"expected one music file in the guest's Internal folder, found {music}"
+SONG=music[0]
 SD=os.path.expanduser("~/Library/CloudStorage/GoogleDrive-neil@meandmyoldman.co.uk/Shared drives/Editing/Music & Stings/New Stings Sep-26/")
-segs={l:(a,b) for l,a,b in json.load(open('edl_final.json'))}
-# fixes from probes
-segs['intro']=(5362.0,5370.6); segs['day2']=(338.0,429.7); segs['why']=(453.5,705.8); segs['stage']=(738.6,1309.8)
-segs['house']=(1388.6,1998.9); segs['corner']=(2602.8,2778.0); segs['photo']=(3352.1,3412.6); segs['hard']=(3673.9,3763.6); segs['high']=(3769.7,3879.0)
-order=["intro","|1.0","day","|0.6","day2","S25 - Guitar-pick-neutral-7s.wav","why","S24 - short-wistful-curious-Guitar-Pick-5s-or-11s-good.wav","stage",
-"S20 - best-upbeat-guitar-journey-13s.wav","house","|0.8","money","S21 - slow-caught-in-time-nostalgia-piano-pensive.wav","feel",
-"S06 - The-Mountain-Piano.wav","corner","|0.7","corner2","S04 - Nostalgic-Piano.wav","photo","|0.7","photo2",
-"S26 - pensive-neutral-curious-slow-guitar-copy.wav","hard","|1.0","high","|1.0","portugal","|1.0","phrase",
-"S29 - Best-morning-sun-rise-vibes-cross-fade-out-12s.mp3","next","|0.7","next2","S23 - pensive-long-slow-flickering-scaling-up-journey-17s-preferred.wav","ten",
-"S09 - Leberch-Piano.wav","parents","S22 - slow-piano-pensive-short-5s-only.wav","else","OUTRO","wrap"]
+segs={k:tuple(v) for k,v in CFG['segments'].items()}
+order=CFG['order']
 STING_LEN=10.0; STING_SHORT={"S22 - slow-piano-pensive-short-5s-only.wav":6.0,"S25 - Guitar-pick-neutral-7s.wav":7.3}
-inputs=[];filt=[];mix=[];t=float(os.environ.get('T0','18.0'));log=[]
+inputs=[];filt=[];mix=[];t=float(CFG.get('voice_in_at',18.0));log=[]
 def add_input(args):
     inputs.extend(args); return len([x for x in inputs if x=='-i'])-1
 # speech
@@ -36,10 +36,10 @@ W=t  # wrap end
 sp=[m[1] for m in mix if isinstance(m,tuple)]; st=[m for m in mix if not isinstance(m,tuple)]
 filt.append(''.join(sp)+f"amix=inputs={len(sp)}:normalize=0:dropout_transition=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[speech]")
 # intro music: song 0..22, fade in 2, fade out 18.5->22
-i=add_input(['-ss','3.0','-t','21.0','-i',SONG])
-filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=2,afade=t=out:st=17.0:d=3.5[mi]")
+i=add_input(['-ss',str(CFG.get('intro_song_start',0.0)),'-t',str(CFG.get('intro_song_len',21.0)),'-i',SONG])
+filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=2,afade=t=out:st={CFG.get('intro_fade_out_at',17.0)}:d=3.5[mi]")
 # outro music: song from 188 to end, placed at bed
-song_end=231.5; P0=188.0; dur=song_end-P0
+P0=float(CFG['outro_song_from']); song_end=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',SONG],capture_output=True,text=True).stdout); dur=song_end-P0
 i=add_input(['-ss',str(P0),'-t',str(dur),'-i',SONG])
 r0=E-bed; # rel time of E in bed
 vol=(f"if(lt(t,{r0}),-20,"

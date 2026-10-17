@@ -1,0 +1,143 @@
+{
+ "name": "Emma Fletcher",
+ "intro_song_start": 3.0,
+ "intro_song_len": 21.0,
+ "intro_fade_out_at": 17.0,
+ "voice_in_at": 18.0,
+ "outro_song_from": 188.0,
+ "segments": {
+  "intro": [
+   5362.0,
+   5370.6
+  ],
+  "day": [
+   35.3,
+   325.4
+  ],
+  "day2": [
+   338.0,
+   429.7
+  ],
+  "why": [
+   453.5,
+   705.8
+  ],
+  "stage": [
+   738.6,
+   1309.8
+  ],
+  "house": [
+   1388.6,
+   1998.9
+  ],
+  "money": [
+   2096.0,
+   2224.7
+  ],
+  "feel": [
+   2284.8,
+   2566.2
+  ],
+  "corner": [
+   2602.8,
+   2778.0
+  ],
+  "corner2": [
+   2901.3,
+   3305.5
+  ],
+  "photo": [
+   3352.1,
+   3412.6
+  ],
+  "photo2": [
+   3491.6,
+   3640.3
+  ],
+  "hard": [
+   3673.9,
+   3763.6
+  ],
+  "high": [
+   3769.7,
+   3879.0
+  ],
+  "portugal": [
+   3981.1,
+   4061.4
+  ],
+  "phrase": [
+   4073.4,
+   4184.0
+  ],
+  "next": [
+   4194.5,
+   4285.8
+  ],
+  "next2": [
+   4313.5,
+   4362.5
+  ],
+  "ten": [
+   4406.9,
+   4548.0
+  ],
+  "parents": [
+   4662.1,
+   4959.3
+  ],
+  "else": [
+   5009.6,
+   5248.9
+  ],
+  "wrap": [
+   5385.55,
+   5386.95
+  ]
+ },
+ "order": [
+  "intro",
+  "|1.0",
+  "day",
+  "|0.6",
+  "day2",
+  "S25 - Guitar-pick-neutral-7s.wav",
+  "why",
+  "S24 - short-wistful-curious-Guitar-Pick-5s-or-11s-good.wav",
+  "stage",
+  "S20 - best-upbeat-guitar-journey-13s.wav",
+  "house",
+  "|0.8",
+  "money",
+  "S21 - slow-caught-in-time-nostalgia-piano-pensive.wav",
+  "feel",
+  "S06 - The-Mountain-Piano.wav",
+  "corner",
+  "|0.7",
+  "corner2",
+  "S04 - Nostalgic-Piano.wav",
+  "photo",
+  "|0.7",
+  "photo2",
+  "S26 - pensive-neutral-curious-slow-guitar-copy.wav",
+  "hard",
+  "|1.0",
+  "high",
+  "|1.0",
+  "portugal",
+  "|1.0",
+  "phrase",
+  "S29 - Best-morning-sun-rise-vibes-cross-fade-out-12s.mp3",
+  "next",
+  "|0.7",
+  "next2",
+  "S23 - pensive-long-slow-flickering-scaling-up-journey-17s-preferred.wav",
+  "ten",
+  "S09 - Leberch-Piano.wav",
+  "parents",
+  "S22 - slow-piano-pensive-short-5s-only.wav",
+  "else",
+  "OUTRO",
+  "wrap"
+ ]
+}
