@@ -9,7 +9,7 @@ description: >
   "run the Snapshot workflow", "produce [name]'s Snapshot", or hands over a
   Snapshot Riverside recording.
 ---
-<!-- v0.14, 2026-10-17: cover stays internal, centre people. v0.13: Emma run delivered. v0.12: review doc and client transcript doc. v0.11: audio edit route. v0.10: internal vs client folders, approval gate. v0.9: QA lessons. v0.8: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
+<!-- v0.15, 2026-10-17: delivery email step, testimonial in client Clips. v0.14: cover stays internal, centre people. v0.13: Emma run delivered. v0.12: review doc and client transcript doc. v0.11: audio edit route. v0.10: internal vs client folders, approval gate. v0.9: QA lessons. v0.8: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
 
 # Snapshot production
 
@@ -41,7 +41,7 @@ Derived, not asked for:
 Two folders per interviewee in the Snapshot Shared drive, `01 Founding Five/` (local sync: `~/Library/CloudStorage/GoogleDrive-neil@meandmyoldman.co.uk/Shared drives/Snapshot/01 Founding Five/`):
 
 1. **Internal**: `03 Clients - Internal/[Full Name]/`. Neil's working folder: the photo of the year, the music track, the prep sheet, the form responses, the raw transcript, the review copies (`Clips (for review)/`, `Audio (for review)/`), superseded versions and the landing-page testimonial. Everything Claude makes lands here first.
-2. **Client**: `Clients/[Full Name] | Snapshot [Year]/` (Emma: `Clients/Emma Fletcher | Snapshot 2026/`). This is the deliverable. Neil shares this folder's Drive link with the client. Only approved files go in, copied from Internal, never edited in place. Client-facing filenames only: clips named by their title card question, `Photo of the year.mp4`, the audio edit, album cover and final transcript named cleanly. Nothing internal ever goes here: no raw transcript, no testimonial, no "v1", "for review" or "superseded" files.
+2. **Client**: `Clients/[Full Name] | Snapshot [Year]/` (Emma: `Clients/Emma Fletcher | Snapshot 2026/`). This is the deliverable. Neil shares this folder's Drive link with the client. Only approved files go in, copied from Internal, never edited in place. Client-facing filenames only: clips named by their title card question, `Photo of the year.mp4`, the audio edit, album cover and final transcript named cleanly. Nothing internal ever goes here: no raw transcript, no cover jpg, no "v1", "for review" or "superseded" files.
 
 **Approval gate (for now):** Neil reviews in Internal. Copy to the client folder only after he says yes to that exact set. Once a full run passes without changes, Neil plans to drop the gate and have Claude deliver straight to brief. Until he says so, the gate stays.
 
@@ -127,6 +127,10 @@ Neil's face and voice appear nowhere, at any moment, in any deliverable. Check e
 ### 6. Transcript of the final edit
 - Transcribe the final mp3 itself, not the raw recording. Google Doc and `.md` in their folder. Matches what a listener hears, no Neil lines.
 
+### 7. Delivery email (last step, after the client folder is complete)
+- Gmail draft to the guest using `templates/delivery-email.md`, with the client folder link, the audio duration and the follow-up Calendly link. Draft only: Neil shares the folder and sends it himself.
+- The landing-page testimonial goes into the client `Clips/` folder as `Testimonial clip (only with your OK).mp4`, because the email asks for their OK. Use it publicly only once they say yes.
+
 ## Deliverables checklist
 - Raw transcript (Doc and `.md`), plus entries in both VOC files
 - 4 to 6 vertical clips with title and end cards, including the photo-of-the-year clip
@@ -154,7 +158,7 @@ Corrections from each run go here as rules, newest first.
 - **Output folder**: clips for review go in `03 Clients - Internal/[Name]/Clips (for review)/`; approved clips are copied to the client folder.
 - **Names come from the form, not the transcript.** Read `[Name]: Your Snapshot form responses` first and fix every name in client-facing text from it. Riverside and whisper wrote Emma's children as "Mary" and "Baron"; the form says Miri and Beren (also Rachael, Nonna, Tonbridge vs Tunbridge Wells). British spellings too: Mum, Mummy.
 - **Sign-off takes:** guests often do several takes of the opening and closing lines with chat in between. Use the cleanest single "That's a wrap" and cut everything after it (Neil cut "Season one over" and the eyebrows aside on Emma).
-- **Client folder layout (Emma, approved):** `[Full Name] Snapshot | [Year title] - [Mon Year].mp3` (cover and ID3 tags embedded: title, artist = guest, album "Snapshot", track 1), the transcript Google Doc with the same title, and a `Clips/` subfolder with the clips named by their question and `Photo of the year.mp4`. The testimonial, raw transcript and review files stay Internal.
+- **Client folder layout (Emma, approved):** `[Full Name] Snapshot | [Year title] - [Mon Year].mp3` (cover and ID3 tags embedded: title, artist = guest, album "Snapshot", track 1), the transcript Google Doc with the same title, and a `Clips/` subfolder with the clips named by their question and `Photo of the year.mp4`. The raw transcript and review files stay Internal. The testimonial is copied to `Clips/` as `Testimonial clip (only with your OK).mp4`.
 - **Album cover:** embedded in the mp3 only. The cover jpg is saved Internal, never in the client folder. Centre the people in the frame: set `--crop-x` (0 left, 0.5 centre, 1 right) and check a render before embedding (Emma: 0.55 centred all three children). `skills/album-artwork/scripts/make_cover.py --title "[Full Name]" --subtitle "[Year]: [Year title]" --credit "Snapshot  ·  Recorded [Month Year]"` on the photo of the year.
 - **Google Doc from long text:** build HTML, `textutil -convert docx`, copy into the synced folder, open in Docs, File, Save as Google Docs, then delete the docx. Saves sending 100KB of text through the connector. textutil keeps colours but drops the fonts to Times: in the new Doc, select all and pick Merriweather, then select the title and pick Marcellus (already in Neil's My fonts).
 - **Photo-of-the-year answer** sits around the "photo of the year" prompt (Emma: raw lines 428 to 475). Use it for step 3.
