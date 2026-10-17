@@ -37,15 +37,19 @@ def draw_text_with_shadow(draw_obj, xy, text, font, fill, shadow, align="left", 
     draw_obj.text((x, y), text, font=font, fill=fill, align=align, anchor=anchor)
 
 
-def build_cover(image_path, title, subtitle, out_path, font_path, credit=DEFAULT_CREDIT, title_y=0.0217):
+def build_cover(image_path, title, subtitle, out_path, font_path, credit=DEFAULT_CREDIT, title_y=0.0217, crop_x=0.5):
     img = Image.open(image_path).convert("RGB")
     w, h = img.size
 
     # Square crop, top-anchored: keeps a top foliage/sky band plus faces,
     # drops whatever's at the very bottom (feet, mugs, etc). If the source
     # photo is already square this is a no-op.
+    # crop_x picks where the square sits horizontally in a landscape photo:
+    # 0 = left edge, 0.5 = centre, 1 = right edge. Set it so the people in
+    # the photo are centred (Neil, 17 Oct 2026: centre any humans).
     side = min(w, h)
-    img = img.crop((0, 0, side, side))
+    x0 = int((w - side) * crop_x)
+    img = img.crop((x0, 0, x0 + side, side))
     w, h = img.size
 
     # Dark scrim across the top band so cream title text has real
@@ -122,6 +126,7 @@ def main():
     parser.add_argument("--subtitle", default="", help="Album subtitle line (omit for none)")
     parser.add_argument("--title-y", type=float, default=0.0217, help="Title top as a fraction of height (default 0.0217; raise to move down)")
     parser.add_argument("--out", required=True, help="Output JPEG path")
+    parser.add_argument("--crop-x", type=float, default=0.5, help="Horizontal crop position for landscape photos: 0 left, 0.5 centre (default), 1 right. Centre the people.")
     parser.add_argument("--credit", default=DEFAULT_CREDIT, help=f"Bottom-right credit line (default: \"{DEFAULT_CREDIT}\")")
     parser.add_argument(
         "--font",
@@ -137,7 +142,7 @@ def main():
             f'-o "{args.font}"'
         )
 
-    out = build_cover(args.image, args.title, args.subtitle, args.out, args.font, args.credit, args.title_y)
+    out = build_cover(args.image, args.title, args.subtitle, args.out, args.font, args.credit, args.title_y, args.crop_x)
     print(f"saved {out}")
 
 
