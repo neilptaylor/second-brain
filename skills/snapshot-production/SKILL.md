@@ -9,7 +9,7 @@ description: >
   "run the Snapshot workflow", "produce [name]'s Snapshot", or hands over a
   Snapshot Riverside recording.
 ---
-<!-- v0.10, 2026-10-16: internal vs client folders, approval gate. v0.9: QA lessons. v0.8: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
+<!-- v0.11, 2026-10-17: audio edit route. v0.10: internal vs client folders, approval gate. v0.9: QA lessons. v0.8: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
 
 # Snapshot production
 
@@ -96,11 +96,18 @@ Neil's face and voice appear nowhere, at any moment, in any deliverable. Check e
 ### 4. Full audio edit (~1 hour)
 - Follow the audio house style spec exactly: https://docs.google.com/document/d/14rxJZ3nJIZ7n7Ip_E3kB2wCbpUOeDAqy/edit
 - Neil's track removed, not muted.
+- Keep the children. Background noises and the guest talking to their child ("no more chocolate") stay in: they capture the guest at that age with a child that age (Neil, Emma run). Cut only long gaps where the guest has left the room.
 - Each response starts clean: no breath-in, no clipped first word.
 - Magic Audio touch-up at 50%.
 - Music: the single track in their folder, for intro and outro. Intro fades in over 2 seconds, plays 15 to 25 seconds, crossfades to voice. Outro fades in over 2 to 5 seconds very lightly under the final answer, crescendo 2 to 3 seconds after their last words, 30 to 60 seconds or to track end, slow fade to zero, 5 seconds of silence.
 - Stings between responses from https://drive.google.com/drive/folders/1SXEJTkwVZkpNEjMUMDEIAh7OdlYeK3DJ, 2 to 3 second fades in and out, never dropped in at level.
-- Export the final mp3 to their folder.
+- Export the final mp3 to `03 Clients - Internal/[Name]/Audio (for review)/`; it goes to the client folder only after Neil approves.
+- **Route that worked (Emma, v1):** in Riverside, open the recording with Edit, Tracks, turn Neil's track off (audio lane and transcript then show only the guest), AI tools, Magic Audio on, guest slider set to 50 by typing in the % box. Wait for the processing spinner to clear, then Export, Audio tab, WAV HD, "Export audio only"; it lands in the project's Exports tab, then Download. The WAV keeps the full recording's timeline, so word timings from the raw track still apply. Then `scripts/assemble.py` (edit list, stings, intro/outro, signature ending) renders the mp3 locally; render takes about 3 minutes.
+- **Running order:** guest's recorded intro line ("Hi, this is [Name], recording my first Snapshot, season one, [date]") straight after the intro music, the answers in recorded order, and the guest's "That's a wrap" as the signature ending: last answer, music rises, 2.5s pause, sign-off, crescendo.
+- **Intro music:** skip a dull opening and start where the track reaches its first chorus within about 12s (Emma: "Raise Our Voices" from 0:03). Voice in at about 18s; music gone within 3s of talking.
+- **Outro:** bed under the final answer at -20dB, rising in the pause, ducked under the sign-off, then up to full (at the voice's own loudness, not under it) 2.5s after the last word.
+- **Cut:** tech chat, the guest leaving the room, side conversations with other adults, the post-interview feedback. Keep everything else (the house style keeps about 90%).
+- **QA:** transcribe the whole render, read every join, and grep for Neil's lines. A stray padding filter (`apad` with no end) hung ffmpeg for hours once; use `apad=whole_dur` plus `-t`.
 
 ### 5. Album artwork
 - Use the `album-artwork` skill and its fonts. Audio is the step 4 final mp3.
