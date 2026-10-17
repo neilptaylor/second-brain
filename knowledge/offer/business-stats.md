@@ -13,11 +13,11 @@ version of that sheet's totals.
 sheet and compare its totals with the numbers below. If they differ, tell
 Neil and ask which is right before using either.
 
-## Current numbers (as of 2026-10-13, set by Neil)
+## Current numbers (as of 2026-10-16, from the tracker)
 
-- **Families: 38** (set by Neil 13 Oct 2026, matches the tracker)
-- **Hours: 370+** (set by Neil 12 Oct 2026)
-- **Countries: 7** (set by Neil 12 Oct 2026)
+- **Families: 38** (tracker row 38, Sturgess, added 16 Oct 2026)
+- **Hours: 380+** (tracker total 385.5, rounded down, 16 Oct 2026)
+- **Countries: 12** (count of flagged 1s in the tracker Country # column, 16 Oct 2026. Includes Brazil for Sturgess. Needs Neil to confirm against the earlier figure of 7)
 
 ## Rounding rules
 
@@ -29,9 +29,9 @@ Neil and ask which is right before using either.
 
 Use whichever framing the skill/platform calls for, but the numbers must
 match this file exactly:
-- "38 families · 7 countries · 370+ hours"
-- "370+ hours of interviews across 38 families"
-- "38 families, 7 countries"
+- "38 families · 12 countries · 380+ hours"
+- "380+ hours of interviews across 38 families"
+- "38 families, 12 countries"
 
 ## Update rule
 
@@ -42,6 +42,6 @@ the last update above.
 
 ## LinkedIn headline (set by Neil 13 Oct 2026)
 
-"Recording parents' life stories that bring families closer | 38 families · 7 countries"
+"Recording parents' life stories that bring families closer | 38 families · 12 countries"
 
 Keeps "parents'" while parents are still the core product. Revisit once Snapshot is live. Swap the numbers whenever they change.

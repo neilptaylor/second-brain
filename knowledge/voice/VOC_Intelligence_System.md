@@ -737,7 +737,7 @@ Geoff posted unprompted on LinkedIn about doing the experience with his dad Vaug
 
 ## NEW SECTION U: SNAPSHOT INTERVIEWEE, EMMA FLETCHER (recorded 14 October 2026)
 
-**Customer type: Snapshot interviewee, not a life-story client.** First recording of the Snapshot Founding Five pilot. Emma is in her forties, three children (Kiki, Miri, Baron, the youngest under two), mid house move from Nutley to Tonbridge. She has already done Me & My Old Man for her parents, and grew up the older sister of Neil ("Neil used to do this"), so weigh her as warm, not cold. She thinks exactly like the ICP: nostalgic, reflective, in the messy middle, aware the years are going in a flash. Source: Riverside transcript, Drive `Snapshot/01 Founding Five/03 Clients/Emma Fletcher/`. Verbatim, filler trimmed only with "...".
+**Customer type: Snapshot interviewee, not a life-story client.** First recording of the Snapshot Founding Five pilot. Emma is in her forties, three children (Kiki, Miri, Beren, the youngest under two), mid house move from Nutley to Tonbridge. She has already done Me & My Old Man for her parents, and grew up the older sister of Neil ("Neil used to do this"), so weigh her as warm, not cold. She thinks exactly like the ICP: nostalgic, reflective, in the messy middle, aware the years are going in a flash. Source: Riverside transcript, Drive `Snapshot/01 Founding Five/03 Clients - Internal/Emma Fletcher/`. Verbatim, filler trimmed only with "...".
 
 ### Why she said yes (the motive, in her words)
 - "when I had Kiki... she was so wanted and longed for that I was like, I will never forget a single day of her childhood. And I find myself being like, God."

@@ -24,7 +24,7 @@ Voice of customer for the Snapshot product only. Started 16 October 2026. The ma
 
 - "when I had Kiki... she was so wanted and longed for that I was like, I will never forget a single day of her childhood. And I find myself being like, God." (Emma Fletcher, 07:33)
 - "I don't make things up, but I definitely try and fill gaps of like, did I? What funny things did I say, Mummy?" (Emma Fletcher, 07:33)
-- "whilst I'm still slightly in the baby-dom with Baron and it's triggering me to remember things, I just want to be able to to remember" (Emma Fletcher, 07:33)
+- "whilst I'm still slightly in the baby-dom with Beren and it's triggering me to remember things, I just want to be able to to remember" (Emma Fletcher, 07:33)
 - "in whatever 10, 15 years time I'll look back and be like, wow, yeah, that was quite hard having forgotten all about it" (Emma Fletcher, 07:33)
 - "unless you record it, unless you have it or written, visually recorded speaking person to you, you're not gonna have... When that person goes, goes." (Emma Fletcher, 01:17:49)
 
@@ -32,7 +32,7 @@ Voice of customer for the Snapshot product only. Started 16 October 2026. The ma
 
 - "I want to be able to have them recorded so I can listen back and also they can, the kids can listen back." (Emma Fletcher, 07:33)
 - "when they're 40 they might be like god but I'm just about to move my skilled children out of you know from one school to another how did how was it when mum did it how does she feel" (Emma Fletcher, 09:58)
-- "if Kiki and Mirian and Baron are looking back at this in their 40s or going through a house move, they can go be like, what did mum say? How did she feel? How did it feel for her when she was in it?" (Emma Fletcher, 01:17:49)
+- "if Kiki and Miri and Beren are looking back at this in their 40s or going through a house move, they can go be like, what did mum say? How did she feel? How did it feel for her when she was in it?" (Emma Fletcher, 01:17:49)
 - "if I can give that to my children and they can see me doing all my gesticulation and my stupid noises" (Emma Fletcher, 01:17:49)
 - "So hopefully when they listen back they'll be like, I didn't even notice. That's the key." (Emma Fletcher, 36:47)
 - "I kind of wanted selfishly this recording to be so that I could say, look, I tried my best, I'm really sorry if it was shit for you, it was pretty shit for me" (Emma Fletcher, 40:20)
