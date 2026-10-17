@@ -9,7 +9,7 @@ description: >
   "run the Snapshot workflow", "produce [name]'s Snapshot", or hands over a
   Snapshot Riverside recording.
 ---
-<!-- v0.15, 2026-10-17: delivery email step, testimonial in client Clips. v0.14: cover stays internal, centre people. v0.13: Emma run delivered. v0.12: review doc and client transcript doc. v0.11: audio edit route. v0.10: internal vs client folders, approval gate. v0.9: QA lessons. v0.8: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
+<!-- v0.16, 2026-10-17: Neil's email edits, no redirect links. v0.15: delivery email step, testimonial in client Clips. v0.14: cover stays internal, centre people. v0.13: Emma run delivered. v0.12: review doc and client transcript doc. v0.11: audio edit route. v0.10: internal vs client folders, approval gate. v0.9: QA lessons. v0.8: Neil's notes on Emma clips v1. v0.7: card spec and build scripts. v0.6: cutting lessons. v0.5: testimonial step, swearing rule, local build route. v0.4: Snapshot VOC added to step 1. v0.3: step 2 lessons. v0.2: trial log from Emma Fletcher step 1. v0.1: built from "Snapshot recording workflow: sharpened prompt (v2)" (Drive 154gQMVt4oko2EOb6Nln2tI0TQ3xHpYun). In trial. First run: Emma Fletcher. -->
 
 # Snapshot production
 
@@ -128,7 +128,7 @@ Neil's face and voice appear nowhere, at any moment, in any deliverable. Check e
 - Transcribe the final mp3 itself, not the raw recording. Google Doc and `.md` in their folder. Matches what a listener hears, no Neil lines.
 
 ### 7. Delivery email (last step, after the client folder is complete)
-- Gmail draft to the guest using `templates/delivery-email.md`, with the client folder link, the audio duration and the follow-up Calendly link. Draft only: Neil shares the folder and sends it himself.
+- Gmail draft to the guest using `templates/delivery-email.md`, with the client folder link, the audio duration and the follow-up Calendly link. Draft only: Neil shares the folder and sends it himself. Links must be bare drive.google.com URLs, never google.com/url?q= redirects.
 - The landing-page testimonial goes into the client `Clips/` folder as `Testimonial clip (only with your OK).mp4`, because the email asks for their OK. Use it publicly only once they say yes.
 
 ## Deliverables checklist
