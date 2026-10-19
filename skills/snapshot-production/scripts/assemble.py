@@ -13,7 +13,7 @@ SD=os.path.expanduser("~/Library/CloudStorage/GoogleDrive-neil@meandmyoldman.co.
 segs={k:tuple(v) for k,v in CFG['segments'].items()}
 order=CFG['order']
 STING_LEN=10.0; STING_SHORT={"S22 - slow-piano-pensive-short-5s-only.wav":6.0,"S25 - Guitar-pick-neutral-7s.wav":7.3}
-inputs=[];filt=[];mix=[];t=float(CFG.get('voice_in_at',18.0));log=[]
+inputs=[];filt=[];mix=[];t=float(CFG.get('voice_in_at',18.0));log=[];first_speech=True
 def add_input(args):
     inputs.extend(args); return len([x for x in inputs if x=='-i'])-1
 # speech
@@ -29,7 +29,9 @@ for item in order:
         E=t; bed=E-5.0; t+=2.5; log.append((round(E,1),'OUTRO bed starts at',round(bed,1))); continue
     a,b=segs[item]; d=b-a
     i=add_input(['-ss',f"{a:.3f}",'-t',f"{d:.3f}",'-i',SRC])
-    filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.04,afade=t=out:st={d-0.06:.3f}:d=0.06,adelay={int(t*1000)}:all=1[x{i}]")
+    vf=float(CFG.get('voice_fade_in',0.04)) if first_speech else 0.04
+    first_speech=False
+    filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d={vf}:curve=qsin,afade=t=out:st={d-0.06:.3f}:d=0.06,adelay={int(t*1000)}:all=1[x{i}]")
     mix.append(('speech',f"[x{i}]")); log.append((round(t,1),item,round(d,1))); t+=d
 W=t  # wrap end
 # speech stem normalised separately
@@ -37,17 +39,21 @@ sp=[m[1] for m in mix if isinstance(m,tuple)]; st=[m for m in mix if not isinsta
 filt.append(''.join(sp)+f"amix=inputs={len(sp)}:normalize=0:dropout_transition=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[speech]")
 # intro music: song 0..22, fade in 2, fade out 18.5->22
 i=add_input(['-ss',str(CFG.get('intro_song_start',0.0)),'-t',str(CFG.get('intro_song_len',21.0)),'-i',SONG])
-filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=2,afade=t=out:st={CFG.get('intro_fade_out_at',17.0)}:d=3.5[mi]")
+filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,volume={CFG.get('intro_gain_db',0)}dB,afade=t=in:d={CFG.get('intro_fade_in',2)}:curve=hsin,afade=t=out:st={CFG.get('intro_fade_out_at',17.0)}:d={CFG.get('intro_fade_out_d',3.5)}:curve=hsin[mi]")
 # outro music: song from 188 to end, placed at bed
 P0=float(CFG['outro_song_from']); song_end=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',SONG],capture_output=True,text=True).stdout); dur=song_end-P0
 i=add_input(['-ss',str(P0),'-t',str(dur),'-i',SONG])
 r0=E-bed; # rel time of E in bed
-vol=(f"if(lt(t,{r0}),-20,"
+if CFG.get('outro_mode')=='grow':
+    RP=float(CFG.get('grow_ramp',8.0)); PK=float(CFG.get('outro_peak_db',-4.0))
+    vol=f"(-20+({PK}+20)*(1-cos(PI*min(1,max(0,(t-{r0})/{RP}))))/2)"
+else:
+    vol=(f"if(lt(t,{r0}),-20,"
      f"if(lt(t,{r0+1.0}),-20+10*(t-{r0}),"
      f"if(lt(t,{r0+2.2}),-10,"
      f"if(lt(t,{W-bed}),-17,"
      f"if(lt(t,{W-bed+2.5}),-17+17*(t-{W-bed})/2.5,0)))))")
-filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,volume='pow(10,({vol})/20)':eval=frame,afade=t=in:d=3,afade=t=out:st={dur-7:.2f}:d=7,adelay={int(bed*1000)}:all=1[mo]")
+filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,volume='pow(10,({vol})/20)':eval=frame,afade=t=in:d=3:curve=hsin,afade=t=out:st={dur-float(CFG.get('outro_fade_out',7)):.2f}:d={CFG.get('outro_fade_out',7)}:curve=hsin,adelay={int(bed*1000)}:all=1[mo]")
 total=bed+dur+5.0
 filt.append("[speech]"+''.join(st)+f"[mi][mo]amix=inputs={2+len(st)+1}:normalize=0:dropout_transition=0,alimiter=limit=0.89,apad=whole_dur={total:.2f}[out]")
 open('assemble_filter.txt','w').write(';\n'.join(filt))
