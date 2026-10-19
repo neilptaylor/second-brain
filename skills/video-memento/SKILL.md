@@ -16,6 +16,8 @@ description: >
 <!-- Also, process note: compress to the WhatsApp-shareable file and confirm its size BEFORE deleting the raw render — if the compressed pass needs a re-run (still over target size), you need the raw source again and re-rendering costs 1-2 minutes. -->
 <!-- v1.3 — 2026-09-25: Third pass, same Griffiths build. v1.2's fix (size each frame to its own aspect ratio) was necessary but not sufficient — three photos still cropped heads because their EXIF Orientation tag didn't match their stored pixel dimensions (sips reports raw dimensions, ignoring the tag; the browser HyperFrames renders in honours it). Added a mandatory `ImageOps.exif_transpose` normalization pass, run before any dimension is read — see "Sourcing assets" below. Also tightened the WhatsApp compression target to CRF 26 / maxrate 620k, landing ~13-14MB with clear margin under the ~16MB ceiling rather than cutting it close at 16MB. -->
 <!-- v1.4 — 2026-09-25: Repeat failure on a SECOND, separate memento build (Vaughan Griffiths "A Date, No Cake & A Proposal") — the v1.3 EXIF fix was documented but sat inside "Sourcing assets" as one bullet among several, and got skipped entirely: dimensions were read with bare `sips -g pixelWidth -g pixelHeight`, and 4 of 49 photos (all phone shots with EXIF orientation 6) got landscape-shaped boxes for portrait images, cropping heads/torsos at the frame edge in the delivered video. Moved the EXIF-normalization pass out of "Sourcing assets" and into "Before building" as a numbered, mandatory step — a bullet buried in a longer list is too easy to skim past under momentum; a numbered pre-flight step is not. -->
+<!-- v1.5 — 2026-10-19: Best family build. Raw render (~120MB for 2 min) is too big; the ~10MB compressed file is the deliverable, raw deleted once size and a frame check are confirmed. Also: trim the narration so it ends on a finished sentence, never on a new one that tails off. -->
+<!-- v1.6 — 2026-10-19: Once Neil locks a memento, copy the compressed file into Families/<Family>/05 Mementos, named by its title. -->
 
 
 
@@ -192,6 +194,8 @@ which shows as a blank/transparent sliver).
 
 ## Delivery
 
+**Target file size is about 10MB, with no visible loss of quality (Neil, 19 Oct 2026, Best mementos).** The raw HyperFrames render came out around 120MB for a 2 minute memento, which is far too big for a clip this short. The ~10MB compressed file below is the deliverable, not a WhatsApp side copy. Once its size is confirmed and a frame check shows sharp title text, delete the raw render. Never hand over or keep a 100MB+ file for a memento.
+
 Rendered files land in `renders/` inside the project folder under
 `videos/<slug>/`. The raw HyperFrames render is large (100-200MB+ for a
 2-3 minute vertical video with many scenes) — too big for WhatsApp and over
@@ -221,10 +225,17 @@ CRF+maxrate pass is simpler and has proven reliable here (two-pass failed
 with a libx264 encoder error on this machine, root cause not chased down —
 CRF is the working path, use it first).
 
-Send the compressed file to Neil by default. Keep the raw high-quality
-render in `renders/` too in case he wants to re-derive a different cut, but
-don't lead with it or describe it as desktop-app-only without also handing
-over the shareable version. **Don't delete the raw render until the
-compressed file's size is confirmed acceptable** — a compression pass
+Send the compressed file to Neil. **Don't delete the raw render until the
+compressed file's size is confirmed acceptable**, because a compression pass
 sometimes needs a second attempt at a lower `maxrate`, and that only needs
-the raw source, not a full 1-2 minute re-render, if it's still on disk.
+the raw source, not a full 1-2 minute re-render, if it's still on disk. Once
+the size is confirmed, delete the raw render (see the size rule above).
+
+**Once Neil locks or approves a memento, save it into the family's Mementos
+folder, same turn.** That is `Shared drives/Families/<Family>/05 Mementos/`,
+mirrored locally under `~/Library/CloudStorage/GoogleDrive-<account>/`.
+Confirm it's the right folder by reading its Drive ID
+(`xattr -p 'com.google.drivefs.item-id#S' <folder>`) against any link Neil
+gives. Copy the compressed file, named with the memento title as the family
+sees it (e.g. `A Pony Called Spoon.mp4`), not the project slug. Never save
+before he approves it.
