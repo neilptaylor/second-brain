@@ -1,4 +1,4 @@
-# Snapshot delivery email (Neil's template, 17 Oct 2026, with his edits)
+# Snapshot delivery email (Neil's template, 17 Oct 2026, with his edits; 19 Oct: "Download it to your phone" added)
 
 Gmail draft only. Never send. Neil sends it himself.
 
@@ -16,11 +16,11 @@ I'm delighted to share your Snapshot with you. [On this link](client folder link
 
 - your full audio Snapshot ([duration]), with a transcript
 - some short video clips
-- a possible testimonial clip, only if you're happy for me to use it
+- a possible testimonial clip, only if you're happy for me to use it (leave this line out if no testimonial clip was made, as with Sam)
 
 I encourage you to listen to the full audio first.
 
-Carve out an uninterrupted hour and a half where you won't be disturbed and you don't have a meeting straight after. Go for a nice walk, headphones in, and listen back to your reflections.
+Download it to your phone, and carve out an uninterrupted hour and a half where you won't be disturbed and you don't have a meeting straight after. Go for a nice walk, headphones in, and listen back to your reflections.
 
 Then enjoy the lighter clips.
 

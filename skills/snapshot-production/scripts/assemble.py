@@ -26,7 +26,7 @@ for item in order:
         filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-23:TP=-3,afade=t=in:d=2.5,afade=t=out:st={L-3:.2f}:d=3,adelay={int(t*1000)}:all=1[x{i}]")
         mix.append(f"[x{i}]"); log.append((round(t,1),'STING',name)); t+=L+0.6; continue
     if item=='OUTRO':
-        E=t; bed=E-5.0; t+=2.5; log.append((round(E,1),'OUTRO bed starts at',round(bed,1))); continue
+        E=t; bed=E-float(CFG.get('outro_bed_before',5.0)); t+=(0.0 if CFG.get('outro_mode')=='swell' else 2.5); log.append((round(E,1),'OUTRO bed starts at',round(bed,1))); continue
     a,b=segs[item]; d=b-a
     i=add_input(['-ss',f"{a:.3f}",'-t',f"{d:.3f}",'-i',SRC])
     vf=float(CFG.get('voice_fade_in',0.04)) if first_speech else 0.04
@@ -37,14 +37,27 @@ W=t  # wrap end
 # speech stem normalised separately
 sp=[m[1] for m in mix if isinstance(m,tuple)]; st=[m for m in mix if not isinstance(m,tuple)]
 filt.append(''.join(sp)+f"amix=inputs={len(sp)}:normalize=0:dropout_transition=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[speech]")
-# intro music: song 0..22, fade in 2, fade out 18.5->22
+# intro music. Default: song fades out 17->20.5. With intro_bed_db set (Neil, 19 Oct): the music never drops to zero before the voice,
+# it ducks smoothly to a bed over intro_duck_d seconds ending at voice_in_at, holds under the first words, then fades out.
+VI=float(CFG.get('voice_in_at',18.0))
 i=add_input(['-ss',str(CFG.get('intro_song_start',0.0)),'-t',str(CFG.get('intro_song_len',21.0)),'-i',SONG])
-filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,volume={CFG.get('intro_gain_db',0)}dB,afade=t=in:d={CFG.get('intro_fade_in',2)}:curve=hsin,afade=t=out:st={CFG.get('intro_fade_out_at',17.0)}:d={CFG.get('intro_fade_out_d',3.5)}:curve=hsin[mi]")
+if 'intro_bed_db' in CFG:
+    D=float(CFG.get('intro_duck_d',3.0)); BED=float(CFG['intro_bed_db']); H=float(CFG.get('intro_bed_hold',5.0)); TL=float(CFG.get('intro_tail_d',5.0))
+    ivol=(f"if(lt(t,{VI-D}),0,if(lt(t,{VI}),{BED}*(1-cos(PI*(t-{VI-D})/{D}))/2,if(lt(t,{VI+H}),{BED},"
+          f"if(lt(t,{VI+H+TL}),{BED}+(-70-({BED}))*(1-cos(PI*(t-{VI+H})/{TL}))/2,-70))))")
+    filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,volume={CFG.get('intro_gain_db',0)}dB,volume='pow(10,({ivol})/20)':eval=frame,afade=t=in:d={CFG.get('intro_fade_in',2)}:curve=hsin[mi]")
+else:
+    filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,volume={CFG.get('intro_gain_db',0)}dB,afade=t=in:d={CFG.get('intro_fade_in',2)}:curve=hsin,afade=t=out:st={CFG.get('intro_fade_out_at',17.0)}:d={CFG.get('intro_fade_out_d',3.5)}:curve=hsin[mi]")
 # outro music: song from 188 to end, placed at bed
 P0=float(CFG['outro_song_from']); song_end=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',SONG],capture_output=True,text=True).stdout); dur=song_end-P0
 i=add_input(['-ss',str(P0),'-t',str(dur),'-i',SONG])
 r0=E-bed; # rel time of E in bed
-if CFG.get('outro_mode')=='grow':
+if CFG.get('outro_mode')=='swell':
+    # no sign-off: bed rises slowly under the last answer (never over the voice), swells to full outro_swell_after seconds after the last word
+    B0=float(CFG.get('outro_bed_start_db',-26)); B1=float(CFG.get('outro_bed_end_db',-17)); SA=float(CFG.get('outro_swell_after',1.0)); SD=float(CFG.get('outro_swell_d',2.5))
+    vol=(f"if(lt(t,{r0}),{B0}+({B1}-({B0}))*t/{r0},if(lt(t,{r0+SA}),{B1},"
+         f"{B1}+(0-({B1}))*(1-cos(PI*min(1,(t-{r0+SA})/{SD})))/2))")
+elif CFG.get('outro_mode')=='grow':
     RP=float(CFG.get('grow_ramp',8.0)); PK=float(CFG.get('outro_peak_db',-4.0))
     vol=f"(-20+({PK}+20)*(1-cos(PI*min(1,max(0,(t-{r0})/{RP}))))/2)"
 else:

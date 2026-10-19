@@ -1,0 +1,172 @@
+{
+ "name": "Ed Finley",
+ "intro_song_start": 11.5,
+ "intro_song_len": 28.0,
+ "intro_fade_out_at": 17.0,
+ "voice_in_at": 18.0,
+ "outro_song_from": 118.0,
+ "segments": {
+  "intro": [
+   15.05,
+   35.95
+  ],
+  "day": [
+   56.6,
+   564.9
+  ],
+  "why": [
+   693.5,
+   832.7
+  ],
+  "mind": [
+   876.3,
+   1184.6
+  ],
+  "mind2": [
+   1225.8,
+   1524.3
+  ],
+  "sons": [
+   1572.2,
+   1862.4
+  ],
+  "friends": [
+   1901.1,
+   2300.0
+  ],
+  "challenge": [
+   2348.5,
+   2824.2
+  ],
+  "highlight": [
+   2850.0,
+   3150.0
+  ],
+  "surprise": [
+   3190.9,
+   3533.9
+  ],
+  "ten": [
+   3691.5,
+   3801.4
+  ],
+  "google": [
+   3839.2,
+   3929.2
+  ],
+  "binge": [
+   3940.2,
+   3986.7
+  ],
+  "app": [
+   3994.5,
+   4030.4
+  ],
+  "news": [
+   4038.0,
+   4078.0
+  ],
+  "seaweed": [
+   4091.0,
+   4117.1
+  ],
+  "proud": [
+   4139.9,
+   4183.4
+  ],
+  "ritual": [
+   4222.3,
+   4273.4
+  ],
+  "score1": [
+   4299.05,
+   4350.7
+  ],
+  "score2": [
+   4361.6,
+   4426.0
+  ],
+  "photo": [
+   4442.12,
+   4566.9
+  ],
+  "phrase": [
+   4577.35,
+   4631.2
+  ],
+  "title": [
+   4653.5,
+   4702.4
+  ],
+  "day2a": [
+   579.2,
+   656.75
+  ],
+  "day2b": [
+   656.88,
+   661.15
+  ]
+ },
+ "order": [
+  "intro",
+  "|0.5",
+  "day",
+  "|0.6",
+  "day2a",
+  "S25 - Guitar-pick-neutral-7s.wav",
+  "day2b",
+  "|0.8",
+  "why",
+  "S24 - short-wistful-curious-Guitar-Pick-5s-or-11s-good.wav",
+  "mind",
+  "|0.7",
+  "mind2",
+  "S20 - best-upbeat-guitar-journey-13s.wav",
+  "sons",
+  "S21 - slow-caught-in-time-nostalgia-piano-pensive.wav",
+  "friends",
+  "S06 - The-Mountain-Piano.wav",
+  "challenge",
+  "S04 - Nostalgic-Piano.wav",
+  "highlight",
+  "S26 - pensive-neutral-curious-slow-guitar-copy.wav",
+  "surprise",
+  "S09 - Leberch-Piano.wav",
+  "ten",
+  "|1.0",
+  "google",
+  "|0.8",
+  "binge",
+  "|0.8",
+  "app",
+  "|0.8",
+  "news",
+  "|0.8",
+  "seaweed",
+  "|0.8",
+  "proud",
+  "|0.8",
+  "ritual",
+  "S29 - Best-morning-sun-rise-vibes-cross-fade-out-12s.mp3",
+  "score1",
+  "|0.8",
+  "score2",
+  "S23 - pensive-long-slow-flickering-scaling-up-journey-17s-preferred.wav",
+  "photo",
+  "S22 - slow-piano-pensive-short-5s-only.wav",
+  "phrase",
+  "|0.8",
+  "title",
+  "OUTRO"
+ ],
+ "intro_bed_db": -15,
+ "intro_duck_d": 3.0,
+ "intro_bed_hold": 5.0,
+ "intro_tail_d": 5.0,
+ "outro_mode": "swell",
+ "outro_bed_before": 12.0,
+ "outro_bed_start_db": -26,
+ "outro_bed_end_db": -17,
+ "outro_swell_after": 1.0,
+ "outro_swell_d": 2.5
+}
