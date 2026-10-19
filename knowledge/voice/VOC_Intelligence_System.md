@@ -711,6 +711,49 @@ Nicola is a clinical psychologist. Useful framing for the grief and memorial off
 
 ## SOURCE LOG — 5 October 2026
 
+## NEW SECTION W: SNAPSHOT INTERVIEWEE, ED FINLEY (recorded 16 October 2026)
+
+**Customer type: Snapshot interviewee, not a life-story client.** Third recording of the Snapshot Founding Five pilot. Ed is 47, a lawyer now consulting, married to Kat (who turned 50 in June), three sons (Zeph 17 on the recording day, Bobby, Joss). Mid-career pivot, an earn-out ending in November, so the next work is open. Thinks like the ICP: reflective, in the messy middle, aware of how fast the boys are growing, wary of imposing himself on them. Has not done Me & My Old Man. Source: Riverside transcript, Drive `Snapshot/01 Founding Five/03 Clients - Internal/Ed Finley/`. Verbatim, filler trimmed only with "...".
+
+### Why he said yes (the motive, in his words)
+- "I was interested in doing this snapshot because with the three boys at the age they're at at the moment, I'm very aware of connecting with them and being open with them about things"
+- "giving them something to look back to or watch."
+- "part of doing a snapshot thing is you have to engage with your emotions, which for blokes is typically quite hard"
+- "at a point in life when the boys would have completely forgotten what you were like for me, age 47, you can talk about what was going on in your life and just the reality of it"
+- "they might be able to compare it in the future when they're the same age and see if it's the same or wildly different"
+- "if the boys do ever watch this, that they realize that you might be getting near 50, you still don't really know what the fuck you're doing"
+
+### The messy middle (pain language)
+- "I feel like you're kind of paddling quite hard under the surface, keeping everything together. One for everyone else and then also for yourself."
+- "it's chaos probably. It's just the general chaos of being at this stage of life and trying to do everything all at once"
+- "it's very easy to get bogged down in the day to day and not stick your head up"
+- "There's so many balls up in the air and it's just making sure you catch the right one and you drop the ones that you don't need to catch."
+- "it's unbelievable how quickly these 17 years have gone"
+- "spending enough time with Kat is tricky, we can just be like ships in the night"
+*NEIL INSIGHT (to confirm): Ed gives the dad version of the ICP in one sentence: the sons will assume he had it sorted, and he wants them to hear that at 47 he still does not. That is a sharper hook than "leave something for the kids".*
+
+## NEW SECTION V: SNAPSHOT INTERVIEWEE, SAM ULPH (recorded 15 October 2026)
+
+**Customer type: Snapshot interviewee, not a life-story client.** Second recording of the Snapshot Founding Five pilot. Sam is 44, married to Tiff, three children (Minty 12, Xavi 10 going on 11, Phene 9) and Fozzy the dog (3). Sold a business he built over 14-15 years (Starstock, wound down 2023/24), rugby and sport are part of his identity. Has done Me & My Old Man with his dad, and Tiff has done it with her dad and brothers. Neil's friend, so weigh him as warm, not cold. Thinks like the ICP: reflective, in the messy middle, short of time for his kids, aware they will change. Source: Riverside transcript, Drive `Snapshot/01 Founding Five/03 Clients - Internal/Sam Ulph/`. Verbatim, filler trimmed only with "...".
+
+### Why he said yes (the motive, in his words)
+- "this snapshot piece is all about communicating to my children. That's really who this is for."
+- "this was a opportunity to try something similar in a medium which I think is more like me"
+- "feels less onerous being completely truthful"
+- "having been through the me and my old man process with dad and Tiff going through it with her dad, with her brothers. I thought when you proposed it, I thought it was a really good idea"
+- "My kids might listen to this thing. What the hell are you banging on about?"
+- "this process has helped me look at some of the photos and I love reflecting photos of our family"
+
+### The messy middle (pain language)
+- "the challenge with all these things, is finding the time"
+- "I think I'm terrible listener but a much better listener. And I hope to be able to find the right amount of time to give the children space to be able to share their feelings."
+- "it's been a hell of a journey to try and understand what I'm good at... but also most importantly, who am I, where am I?"
+- "I do beat myself up."
+- "there's a bit of protectionism around my role in the house that I feel like I have to play and maybe that's wrong and maybe that'll change over the course of the years as the kids mature"
+- "I probably haven't created a filter actually thinking about it for my kids, so I might listen back to it and be like, no, I don't want them to listen to it"
+- "not every day is going to be perfect and that's okay"
+*NEIL INSIGHT (to confirm): the dad version of the Snapshot buyer is torn between showing his children strength and letting them hear the real him. His own prep-sheet signal was "who actually I am and what an un sensored version of me sounds like", yet on tape he hesitates about what his children should hear. Time with the kids is the barrier, as it was for Emma.*
+
 | Source | Date | Type | Key themes |
 |---|---|---|---|
 | Nicola Griffiths testimonial call | Oct 2026 | Post-delivery testimonial | The hour, parent hears their worth, tension release, behaviour change, family historian, grief framing |
@@ -788,3 +831,4 @@ Geoff posted unprompted on LinkedIn about doing the experience with his dad Vaug
 | Source | Date | Type | Key themes |
 |---|---|---|---|
 | Emma Fletcher Snapshot recording | 14 Oct 2026 | Snapshot interview (Founding Five pilot) | Forgetting the kids' childhood, year of limbo, not present, I tried my best, legacy without a talent, annual ritual, format feedback |
+| Sam Ulph Snapshot recording | 15 Oct 2026 | Snapshot interview (Founding Five pilot) | Writing to his children, the dad's wish to show strength, no time for the kids, post-business identity, beating himself up |
