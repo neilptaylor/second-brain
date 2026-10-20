@@ -55,7 +55,8 @@ Facts:
 | Identity, beliefs, positioning | `README.md` |
 | Which tools connect to what | `knowledge/systems-map.md` |
 | Past corrections | `knowledge/lessons.md` |
-| "Hormozi's take" on an offer, price or funnel | All four sources, see "Hormozi means the whole corpus" below |
+| "Hormozi's take" on an offer, price or funnel | `hormozi` skill, all sources, see "Hormozi means the whole corpus" below |
+| Donnelly, Matt Gray, Lara Acosta, or any named advisor | That advisor's skill, every source in their folder, map in `knowledge/advisors.md` |
 | What exists and what does not | `INDEX.md`, `docs/handover-*.md` |
 
 ## Hormozi means the whole corpus
@@ -69,9 +70,11 @@ When Neil says "Hormozi", read all of these, never one alone:
 
 Every Hormozi review names the sources it used and the ones it couldn't reach. Translate the thinking into Neil's voice in anything client-facing, and never name Hormozi there.
 
+**Since 2026-10-20 all of this lives in one place:** `~/src/advisors/alex-hormozi/` (books as full text, techniques, digest, YouTube), loaded by the `hormozi` skill. Same pattern for every advisor: when Neil names Donnelly, Matt Gray, Lara Acosta or Hormozi, load that advisor's skill and read every source in their folder. The map is `knowledge/advisors.md`.
+
 ## Skills do the work
 
-`skills/` holds the repeatable jobs. Before writing anything from scratch, check whether a skill already covers it: content (linkedin-post, linkedin-engagement, instagram, newsletter, lead-magnet, carousel, visual), sales (sales-strategist, sales-hustle, voice-check, proposal, follow-up, podcast-pr), delivery (new-client, client-folder-setup, onboarding-complete, onboarding, editor-briefing), ops (morning, weekly-action-plan, voice-profile-refresh, form-response-to-doc).
+`skills/` holds the repeatable jobs. Before writing anything from scratch, check whether a skill already covers it: content (linkedin-post, linkedin-engagement, instagram, newsletter, lead-magnet, carousel, visual), sales and follow-ups (hustle, sales-strategist, voice-check, proposal, podcast-pr), delivery (new-client, client-folder-setup, onboarding-complete, onboarding, editor-briefing), ops (morning, weekly-action-plan, voice-profile-refresh, form-response-to-doc).
 
 For any sales or prospect task, load `voice-check` before `sales-strategist`.
 

@@ -50,6 +50,10 @@ Read directly from the path above with Read, Glob, and Grep.
 `INDEX.md` and `CONCEPTS.md` are generated — never edit them, the next
 pipeline run destroys the edit. The hand-curated file is `taxonomy.md`.
 
+## Every source, every time
+
+When Neil says "Matt Gray", read all of these for the question: `videos/` (both channels, distillation still catching up, see `INDEX.md`) and `docs/` (workshop transcripts and Founder OS material, raw text, grep it). `INDEX.md` and `CONCEPTS.md` cover distilled videos only. End each answer with one line: sources used, sources missing.
+
 ## When to invoke
 
 - You need what Matt Gray teaches on personal brand, content systems,

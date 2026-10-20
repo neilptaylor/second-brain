@@ -39,6 +39,10 @@ Read directly from the path above with Read, Glob, and Grep.
 `INDEX.md` and `CONCEPTS.md` are generated — never edit them. `taxonomy.md`
 is the hand-curated controlled vocabulary both sources tag against.
 
+## Every source, every time
+
+When Neil says "Lara", read all of these for the question: `youtube/`, `linkedin/posts/`, and `sessions/` (full transcripts of Neil's three sessions with her on 23 Jul, 25 Jul and 4 Aug 2026; raw text, grep them, and the speakers are Lara and the room, so check who is talking). `INDEX.md` and `CONCEPTS.md` cover YouTube and LinkedIn posts only, not `sessions/`. End each answer with one line: sources used, sources missing.
+
 ## Scope
 
 The whole YouTube channel, not a bounded window — small enough (~45 videos)

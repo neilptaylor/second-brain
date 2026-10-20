@@ -18,7 +18,7 @@
 
 **Content** — linkedin-post, linkedin-engagement, instagram, newsletter, lead-magnet, carousel, visual, alex-hormozi-youtube
 
-**Sales** — sales-strategist, sales-hustle, voice-check, proposal, follow-up, podcast-pr
+**Sales** — hustle (sales, lead gen and network follow-ups), sales-strategist, voice-check, proposal, podcast-pr
 
 **Delivery** — new-client, client-folder-setup, onboarding-complete, onboarding, editor-briefing
 
@@ -32,6 +32,6 @@ These are the next things to pull in or decide about.
 - **Drive Cowork folder** `Google Drive/My Drive/Mega Claude Cowork/` — as of 22 Sep 2026 its CLAUDE.md and lessons log are frozen pointers to this repo, and the 34 lessons were imported to `knowledge/lessons.md`. It stays the home for assets: `About Me/`, `Projects/`, `Templates/`, `Proposals/`, and `Claude Outputs/` for anything Claude writes there. Skills there are still duplicated and will drift.
 - **Airtable CRM** `apprk3RUXdvZNJ8TF` — live operational data. Stays in Airtable, but the brain should hold a schema note.
 - **client-handover skill** at `~/.claude/skills/client-handover` — local only, not synced, not yet copied.
-- **Advisor corpora** at `~/src/advisors/` — distilled Alex Hormozi, Chris Donnelly, Lara Acosta and Matt Gray teaching, kept current by four weekly scheduled tasks (`workflows/scheduled-tasks/*-sync`). Reference libraries, not Neil's own thinking — left where they are, per `docs/handover-what-to-feed-the-brain.md`.
+- **Advisor corpora** at `~/src/advisors/` — one folder per advisor (Hormozi, Chris Donnelly, Matt Gray, Lara Acosta) holding books, YouTube, docs, vault and lead magnets, kept current by weekly scheduled tasks (`workflows/scheduled-tasks/*-sync`). Map of what each holds and which skill to use: `knowledge/advisors.md`. Reference libraries, not Neil's own thinking.
 - **HyperFrames video skills** — general tooling, probably does not belong in the brain.
 - **Google Docs** — warm leads playbook, sales scripts, JournoRequest tracker, music library and image bank sheets. Referenced, not mirrored.

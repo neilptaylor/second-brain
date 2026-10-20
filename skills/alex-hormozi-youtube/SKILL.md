@@ -1,7 +1,8 @@
 ---
 name: alex-hormozi-youtube
 description: >-
-  Access to the distilled corpus of Alex Hormozi's YouTube teaching on offers,
+  YouTube slice only. For any "Hormozi's view" request use the `hormozi` skill,
+  which reads books, techniques doc and YouTube together. Access to the distilled corpus of Alex Hormozi's YouTube teaching on offers,
   leads, sales, money models and scaling — cleaned transcripts plus
   timestamped, tagged points, kept current by Steve Wade's weekly pipeline.
   Invoke when you need what Hormozi teaches on YouTube *right now* (recent

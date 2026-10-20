@@ -28,6 +28,18 @@ lead-generation / outbound. Two sources, one corpus:
 Read the repo's own `CLAUDE.md` before answering from it — it owns the
 navigation protocol and the three-lane taxonomy.
 
+## Every source, every time
+
+When Neil says "Donnelly" or "Chris", read all of these for the question, not one:
+
+- `youtube/` and `docs/` and `newsletters/`: distilled, indexed via `INDEX.md` and `CONCEPTS.md`.
+- `searchable/` (index in `searchable/INDEX.md`): Searchable.com's public blog, data studies, event recaps and glossary. The AI search / AEO / GEO lane and the AIO material.
+- `vault/` and `vault-text/` (index in `vault-INDEX.md`): the LinkedIn Vault cheat-sheet library, 435 files. Grep `vault-text/`. Some sheets are by other creators, so cite the sheet, not Chris. Image-only sheets have no text, open the original.
+- `lead-magnets.md`: what is gated or live-only and not collected.
+- `NOTE-searchable.md`: how the raw folders were built and refreshed.
+
+End each answer with one line: sources used, sources missing.
+
 ## Fidelity
 
 The channel is mostly interviews. A transcript often contains Chris *and* a
