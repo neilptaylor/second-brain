@@ -4,7 +4,7 @@ Gmail draft only. Never send. Neil sends it himself.
 
 To: the guest's email from their form responses. Subject: "Your Snapshot is ready".
 
-Links: always the bare `https://drive.google.com/drive/folders/[ID]` URL. Never a `google.com/url?q=` redirect link (it shows the client a "you are leaving Google" screen and feels dodgy). Copying a link out of Gmail creates that wrapper, so build it from the folder ID. After Neil edits the draft, re-read it and strip any redirect that crept in.
+Links: always Drive's own share-link form, built from the ID, `https://drive.google.com/drive/folders/[ID]?usp=drive_link` for a folder (same pattern as `https://drive.google.com/file/d/[ID]/view?usp=drive_link` for a file). Never a `google.com/url?q=` redirect link (it shows the client a "you are leaving Google" screen and feels dodgy). Copying a link out of Gmail creates that wrapper, so build it from the folder ID. After Neil edits the draft, re-read it and strip any redirect that crept in.
 
 Fill in: first name, the client folder's Drive link (hyperlink "On this link"), the audio duration in hours and minutes, the Calendly link (hyperlink "book in your follow-up").
 
