@@ -20,6 +20,7 @@ description: >
 <!-- v1.7 — 2026-10-02: Beard "Six Brothers Go & One Left Behind" build. Neil, who normally edits the music fades himself, handed over the fades as a brief for the first time and asked for the brief plus this build to be kept as the worked example. Added the "Brief-driven music arc" section, the arc mixer at references/music-arc-mix.py (numpy, builds the whole gain envelope in code, so no nested ffmpeg `if()` and no concat segments), and the title card now carries a "Recorded in [Month Year]" meta line again (confirm the date with Neil, never invent it). | RULE: when Neil supplies a music brief like the one below, follow it literally and use the arc mixer; the default music bed section applies only when he gives no brief. -->
 <!-- v1.8 — 2026-10-05: Norman "Bossing Olympic Boxers" build (audio arrived with its own music). Neil: letting the music tail fade out under the end card "cuts them off as though another story is about to happen". RULE: bookend the sting (see "Clear ending"). -->
 <!-- v1.9 — 2026-10-05: Beard "Hunting for Dinner" build. Neil: once the main file is under 10MB, a second WhatsApp version is unnecessary. | RULE: Delivery section now sends one file unless the render is over 10MB. -->
+<!-- v2.0 — 2026-10-20: Best family set of six. Neil: vary the sting across a set; a second voice gets a library sting bridge (fade in ~5s after speaker 1 stops, out before speaker 2, no crossfade); cuts from finished chapters carried the chapter's own music (a Rolling Stones track) at the tail; the outro played on into the sting's later section, which read as another track. See "Sets, speaker bridges and sting bleed". -->
 
 ## Speech onset, noise floor, and colour gamma — check these even when the colour code looks right
 
@@ -210,6 +211,13 @@ A bed that just fades out after the last word reads as a musing, as if another s
 3. The end card comes on as the bed drops and stays up over the sting. Fade the card out about 2s before the end.
 4. Pad about 2s of true silence after the sting. Total length = sting end + 2s.
 When the audio arrives already mixed (music baked in, "no music needed"), take the intro (file start to just before the first word) as the sting and trim the end of the file at the last word plus the fade, then append the intro copy. Build with `atrim`/`afade`/`concat` (single-level filters only). Re-derive END_START, TOTAL and the end-card duration from the new length.
+
+## Sets, speaker bridges and sting bleed (Best family, Oct 2026)
+
+- **A set of mementos for one family gets a different sting on each clip.** Never reuse one sting across the set. Pick from `Music & Stings/Stings 2024-26/09 Memento Stings/`.
+- **Cutting from a finished chapter MP3 can drag in that chapter's own music.** Edited chapters end or pause on music beds, and Best Ch8 had a Rolling Stones track straight after Colin's last line. End every cut on the last spoken word (word-level whisper, `-ml 1`) plus about 0.25s, never on a rough segment time.
+- **The outro sting must stay inside the opening part the listener already heard.** A 22s sting brought back 4 to 10s before the last word plays on into its later section, which sounds like a different track. Bring the outro in about 4s before the last word so only its first ~11s play.
+- **Two speakers in one memento (e.g. a child after the parent): bridge with a library sting, no crossfade.** Let speaker 1 finish, then 0.6s of silence, fade a sting in over about 5s, fade it out over about 1.7s, then 0.5s of silence, then speaker 2. Build the bridge into the narration file before captions, and force a caption break at the bridge so no caption spans both voices.
 
 ## Music bed (default, not on-request)
 
