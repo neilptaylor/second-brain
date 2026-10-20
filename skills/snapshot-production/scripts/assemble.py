@@ -43,7 +43,8 @@ VI=float(CFG.get('voice_in_at',18.0))
 i=add_input(['-ss',str(CFG.get('intro_song_start',0.0)),'-t',str(CFG.get('intro_song_len',21.0)),'-i',SONG])
 if 'intro_bed_db' in CFG:
     D=float(CFG.get('intro_duck_d',3.0)); BED=float(CFG['intro_bed_db']); H=float(CFG.get('intro_bed_hold',5.0)); TL=float(CFG.get('intro_tail_d',5.0))
-    ivol=(f"if(lt(t,{VI-D}),0,if(lt(t,{VI}),{BED}*(1-cos(PI*(t-{VI-D})/{D}))/2,if(lt(t,{VI+H}),{BED},"
+    VD=VI-float(CFG.get('intro_duck_lead',0.0))   # the bed is already at its level this many seconds before the first word
+    ivol=(f"if(lt(t,{VD-D}),0,if(lt(t,{VD}),{BED}*(1-cos(PI*(t-{VD-D})/{D}))/2,if(lt(t,{VI+H}),{BED},"
           f"if(lt(t,{VI+H+TL}),{BED}+(-70-({BED}))*(1-cos(PI*(t-{VI+H})/{TL}))/2,-70))))")
     filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,volume={CFG.get('intro_gain_db',0)}dB,volume='pow(10,({ivol})/20)':eval=frame,afade=t=in:d={CFG.get('intro_fade_in',2)}:curve=hsin[mi]")
 else:

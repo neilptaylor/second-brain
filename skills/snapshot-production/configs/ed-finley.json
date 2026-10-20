@@ -1,17 +1,17 @@
 {
  "name": "Ed Finley",
  "intro_song_start": 11.5,
- "intro_song_len": 28.0,
+ "intro_song_len": 29.0,
  "intro_fade_out_at": 17.0,
  "voice_in_at": 18.0,
  "outro_song_from": 118.0,
  "segments": {
   "intro": [
    15.05,
-   35.95
+   33.4
   ],
   "day": [
-   56.6,
+   57.0,
    564.9
   ],
   "why": [
@@ -79,7 +79,7 @@
    4273.4
   ],
   "score1": [
-   4299.05,
+   4299.13,
    4350.7
   ],
   "score2": [
@@ -91,7 +91,7 @@
    4566.9
   ],
   "phrase": [
-   4577.35,
+   4578.3,
    4631.2
   ],
   "title": [
@@ -101,21 +101,15 @@
   "day2a": [
    579.2,
    656.75
-  ],
-  "day2b": [
-   656.88,
-   661.15
   ]
  },
  "order": [
   "intro",
-  "|0.5",
+  "|0.35",
   "day",
   "|0.6",
   "day2a",
   "S25 - Guitar-pick-neutral-7s.wav",
-  "day2b",
-  "|0.8",
   "why",
   "S24 - short-wistful-curious-Guitar-Pick-5s-or-11s-good.wav",
   "mind",
@@ -159,14 +153,15 @@
   "title",
   "OUTRO"
  ],
- "intro_bed_db": -15,
- "intro_duck_d": 3.0,
- "intro_bed_hold": 5.0,
+ "intro_bed_db": -20,
+ "intro_duck_d": 3.5,
+ "intro_bed_hold": 6.0,
  "intro_tail_d": 5.0,
  "outro_mode": "swell",
  "outro_bed_before": 12.0,
  "outro_bed_start_db": -26,
  "outro_bed_end_db": -17,
  "outro_swell_after": 1.0,
- "outro_swell_d": 2.5
+ "outro_swell_d": 2.5,
+ "intro_duck_lead": 0.8
 }
