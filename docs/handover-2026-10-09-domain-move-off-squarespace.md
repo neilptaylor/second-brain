@@ -15,6 +15,7 @@ For a new session, or for Neil doing it by hand. The goal is to drop Squarespace
 - DMARC TXT on `_dmarc`: `v=DMARC1; p=none;`
 - Lovable website: A records for `@` and `www` pointing to `185.158.133.1`, plus TXT `_lovable` and `_lovable.www`.
 - Kit: the three CNAMEs above.
+- Lovable email (gift cards, added 21 Oct 2026): TXT `_lovable-email` (`lovable_email_verify=b0356a85...5f25b946`, full value in Squarespace), and two NS records on `notify` pointing to `ns5.lovable.cloud` and `ns6.lovable.cloud`. Without these, gift-card emails from notify@meandmyoldman.co.uk stop.
 - Mailchimp leftovers: CNAMEs `k2._domainkey` and `k3._domainkey`. Probably dead, leave them until Neil confirms Mailchimp is gone.
 
 ## Cost: Squarespace vs Cloudflare
