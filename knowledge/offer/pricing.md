@@ -51,9 +51,9 @@ Confirmed by Neil 22 September 2026. Anchor means the struck-through "usually" p
 
 | Bolt-on | Sells at | Anchor | In the model? |
 |---|---|---|---|
-| Grandchildren, 30 minutes woven in | £249 | none | Price yes, sheet still says £200 |
+| Grandchildren, 30 minutes woven in | £249 | none | Yes |
 | Snapshot, a session with the children for the archive | £300 | £750 | Yes |
-| Mementos, 3 audio clips plus 1 video memento, per parent | £229 | none | Price yes, sheet still says £350 |
+| Mementos, 3 audio clips plus 1 video memento, per parent | £229 | none | Yes |
 | Additional 2-hour session, a 4th parent session or a new voice | £750 | none | Yes |
 | Extra child on option D | £300 | none | Yes |
 
@@ -63,7 +63,7 @@ Confirmed by Neil 22 September 2026. Anchor means the struck-through "usually" p
 
 - Grandchildren at £249: **74.9%**, up from 68.8%.
 - Mementos at £229: **58.5%**, down from 72.9%. Still clear of the 50% minimum, but only while the two hours stay ops time at £25/hr. If they turn out to be session time at £80/hr, full cost is £205 and the margin is about 10%. That assumption now matters far more than it did at £350.
-- The V10 sheet itself still shows £200 and £350, and the Year Model revenue line below (£3,412 from Mementos) was worked at £350. Neither has been updated.
+- V10 Bolt-Ons tab updated to £249 and £229 the same day; its margins read 74.9% and 58.5%. The Year Model revenue line below (£3,412 from Mementos) was worked at £350 and has not been re-read.
 
 ### Confirmed by Neil, 22 September 2026
 
