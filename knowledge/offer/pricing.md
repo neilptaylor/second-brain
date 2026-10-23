@@ -51,11 +51,19 @@ Confirmed by Neil 22 September 2026. Anchor means the struck-through "usually" p
 
 | Bolt-on | Sells at | Anchor | In the model? |
 |---|---|---|---|
-| Grandchildren, 30 minutes woven in | £200 | £400 | Yes |
+| Grandchildren, 30 minutes woven in | £249 | none | Price yes, sheet still says £200 |
 | Snapshot, a session with the children for the archive | £300 | £750 | Yes |
-| Mementos, 3 audio clips plus 1 video memento, per parent | £350 | £550 | Yes |
+| Mementos, 3 audio clips plus 1 video memento, per parent | £229 | none | Price yes, sheet still says £350 |
 | Additional 2-hour session, a 4th parent session or a new voice | £750 | none | Yes |
 | Extra child on option D | £300 | none | Yes |
+
+### Repriced by Neil, 23 October 2026
+
+**Grandchildren £249, Mementos £229, no anchor price on either.** The "usually" figures are dropped from decks. Margin-checked against Cost Model V10 Bolt-Ons tab the same day, using its full costs (Grandchildren £63, Mementos £95):
+
+- Grandchildren at £249: **74.9%**, up from 68.8%.
+- Mementos at £229: **58.5%**, down from 72.9%. Still clear of the 50% minimum, but only while the two hours stay ops time at £25/hr. If they turn out to be session time at £80/hr, full cost is £205 and the margin is about 10%. That assumption now matters far more than it did at £350.
+- The V10 sheet itself still shows £200 and £350, and the Year Model revenue line below (£3,412 from Mementos) was worked at £350. Neither has been updated.
 
 ### Confirmed by Neil, 22 September 2026
 
@@ -90,11 +98,11 @@ Margins at LIST run 60% to 66% across the board, so there is room to move inside
 
 | Bolt-on | Price | Margin |
 |---|---|---|
-| Grandchildren, 30 minutes recorded and played to the parent live | £200 | 68.8% |
+| Grandchildren, 30 minutes recorded and played to the parent live | £249 | 74.9% |
 | Additional 2-hour session, a 4th parent session or a new voice | £750 | 62.3% |
 | Extra child on option D | £300 | 52.9% |
 | Snapshot, one 1.5-hour session, Neil edits light in Riverside | £300 | 51.7% |
-| Mementos, 3 audio clips plus 1 video memento, per parent | £350 | 72.9% |
+| Mementos, 3 audio clips plus 1 video memento, per parent | £229 | 58.5% |
 
 All of the above are live in the model. Options A to D, their chapter counts and their margins were not touched.
 
