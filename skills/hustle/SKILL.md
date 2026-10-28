@@ -2,6 +2,7 @@
 name: hustle
 description: "Neil's one skill for every follow-up he owes, in two halves. SALES / LEAD GEN (prospects in the Airtable CRM, the chase ladder, LinkedIn Asking Engine DMs, calls, proposals, lapsed re-opens) and NETWORK (referrals, clients' testimonials and referral pages, PR and press, partnerships, collabs, events, old-pals replies, connectors). Runs a cross-source sweep of Airtable, Gmail, Trello and Calendar, then returns who needs what, what stage they are at and a draft. Invoke with 'hustle' or '/follow-ups'. Also use for 'who's due', 'run the pipeline', 'follow-ups today', 'what's outstanding', 'cleanse the list', 'who's gone quiet', 'what do I send', 'chase [name]', 'nudge', 'park it', 'go/no-go', 're-open [lead]', 'referral ask', 'thank you email', 'welcome email for [new client]', 'WhatsApp voice note for', 'LinkedIn outreach', 'today's five', 'PR chase', 'pitch [journalist/outlet]', 'events I should apply to', 'chase [organiser]', or any DM, pitch or press message. Replaces the old follow-up and sales-hustle skills."
 ---
+<!-- v2.1, 2026-10-28: cards live on the M&MOM board (This Week / Backlog), not the Inbox; Airtable gets Last Action, Last Action date, Next Action Date, Next Line every run. Neil: "i can't see them. make updates in to airtable". -->
 <!-- v2.0, 2026-10-28: one open Trello card per live person, Last contact rebuilt from Gmail/screengrabs every sweep, morning queue first, Last Action written back to Airtable. Neil: missed chases on Dougie and Petts (London Welsh) because Airtable showed no last contact or next date. -->
 <!-- v1.1, 2026-10-21: sweep step 3 now checks Gmail Sent before asking whether a Trello card went. Neil: "Dont ask me on katy evans, check gmail!!" -->
 <!-- v1.0, 2026-10-19: follow-up v4.9 and sales-hustle v3.3 merged into one skill, split Sales / Lead Gen and Network. Neil: the two overlapped and handed off to each other, so he wants one entry point, "hustle". Old files kept in docs/retired-skills/. Rule history lives in the dated notes inside sales.md, network.md and voice-rules.md and in knowledge/lessons.md. -->
@@ -33,7 +34,7 @@ If history can't be found, say so and ask Neil. Never invent it.
 
 Airtable is the long list. Trello is the queue Neil opens every morning. Airtable rows go stale because nothing writes to them, so the skill never trusts Airtable's dates alone (Dougie Douglas and Jonathan Pettermides, London Welsh, Oct 2026: owed chases, invisible because nobody could see the last contact).
 
-**Every live prospect and live network contact has exactly one open card in the Trello Inbox.** Never zero, never two.
+**Every live prospect and live network contact has exactly one open card on the M&MOM board** (https://trello.com/b/xCJOiLq7/mmom): list "This Week" if due within 7 days, "Backlog" if later. Never the Trello Inbox, Neil doesn't look there. Create with trelloWriteInbox then `move` it to the board straight away. Never zero, never two.
 
 - Name: `<Person> · <next step> · <channel>` e.g. `Mark Douglas · chase 2 · email`
 - Due: the next action date, 9am UK. Overdue cards are the morning list.
@@ -48,7 +49,7 @@ Airtable is the long list. Trello is the queue Neil opens every morning. Airtabl
 - LinkedIn or WhatsApp: cannot be read. If the card's last contact is LinkedIn/WhatsApp and older than its due date, ask Neil in one batched line: "Screengrab the latest for: X, Y, Z." Update the card from the screenshots.
 - Calls: Fathom and Calendar.
 
-**Gaps get fixed on the run, no asking:** a LIVE Airtable row with no open card gets one created (draft written from the last contact). A card for someone who has bought, said no or gone to Network is closed with a one-line comment. Then write `Last contact` date back to Airtable's Last Action field so the long list stops drifting (this overrides the older "do not write Airtable" line below for that one field).
+**Gaps get fixed on the run, no asking:** a LIVE Airtable row with no open card gets one created (draft written from the last contact). A card for someone who has bought, said no or gone to Network is closed with a one-line comment. Then write back to Airtable every run: Last Action (one line), Last Action date, Next Action Date and Next Line so the long list stops drifting (this overrides the older "do not write Airtable" line below for that one field).
 
 **Campaign pushes** (London Welsh, an event list, a referral batch): every person contacted in the push gets a card the day they are contacted, labelled with the campaign name, so the push can be read as one list in Trello.
 
@@ -86,7 +87,7 @@ End Sales with the reconciliation line: "N rows = LIVE a + NURTURE b + LAPSED c 
 
 ## When Neil says "sent" or "actioned"
 
-Log the touch and write the NEXT step, dated: touch 2 three to four days later, the fork four to five. If the channel is Gmail, create it as a Gmail draft in the same thread straight away. Update that person's one open Trello Inbox card (never a second card): new name for the next step, due 9am UK on that date, `Last contact` set to today's send, the new draft, the Gmail draft link if any. Neil picks it up on the day, reviews and sends. Claude never sends. Trello is the record and the reminder. Write only Last Action back to Airtable (see "The chase queue"); Next Line and Follow-up Date only if Neil asks.
+Log the touch and write the NEXT step, dated: touch 2 three to four days later, the fork four to five. If the channel is Gmail, create it as a Gmail draft in the same thread straight away. Update that person's one open M&MOM board card (never a second card): new name for the next step, due 9am UK on that date, `Last contact` set to today's send, the new draft, the Gmail draft link if any. Neil picks it up on the day, reviews and sends. Claude never sends. Trello is the record and the reminder. Write only Last Action back to Airtable (see "The chase queue"); Next Line and Follow-up Date only if Neil asks.
 
 Every parked Sales lead also gets a Google Calendar reminder at 9am on its date, with the drafted message in the description.
 
