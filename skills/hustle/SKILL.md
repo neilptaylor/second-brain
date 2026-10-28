@@ -1,0 +1,104 @@
+---
+name: hustle
+description: "Neil's one skill for every follow-up he owes, in two halves. SALES / LEAD GEN (prospects in the Airtable CRM, the chase ladder, LinkedIn Asking Engine DMs, calls, proposals, lapsed re-opens) and NETWORK (referrals, clients' testimonials and referral pages, PR and press, partnerships, collabs, events, old-pals replies, connectors). Runs a cross-source sweep of Airtable, Gmail, Trello and Calendar, then returns who needs what, what stage they are at and a draft. Invoke with 'hustle' or '/follow-ups'. Also use for 'who's due', 'run the pipeline', 'follow-ups today', 'what's outstanding', 'cleanse the list', 'who's gone quiet', 'what do I send', 'chase [name]', 'nudge', 'park it', 'go/no-go', 're-open [lead]', 'referral ask', 'thank you email', 'welcome email for [new client]', 'WhatsApp voice note for', 'LinkedIn outreach', 'today's five', 'PR chase', 'pitch [journalist/outlet]', 'events I should apply to', 'chase [organiser]', or any DM, pitch or press message. Replaces the old follow-up and sales-hustle skills."
+---
+<!-- v2.0, 2026-10-28: one open Trello card per live person, Last contact rebuilt from Gmail/screengrabs every sweep, morning queue first, Last Action written back to Airtable. Neil: missed chases on Dougie and Petts (London Welsh) because Airtable showed no last contact or next date. -->
+<!-- v1.1, 2026-10-21: sweep step 3 now checks Gmail Sent before asking whether a Trello card went. Neil: "Dont ask me on katy evans, check gmail!!" -->
+<!-- v1.0, 2026-10-19: follow-up v4.9 and sales-hustle v3.3 merged into one skill, split Sales / Lead Gen and Network. Neil: the two overlapped and handed off to each other, so he wants one entry point, "hustle". Old files kept in docs/retired-skills/. Rule history lives in the dated notes inside sales.md, network.md and voice-rules.md and in knowledge/lessons.md. -->
+
+# Hustle
+
+Neil's problem is never wording. It is knowing who is owed what, deciding how hard to push, and worrying what people think. This skill takes that out of his head. The count and the dates decide, not his mood. Every message must pass one test: would Neil send this to an old friend he happens to be in business with?
+
+Neil says "hustle". He never names a person, pastes a thread or asks "who else?". Reacting only to the names he gives you is the failure this skill exists to prevent.
+
+| Half | Who | Rules |
+|---|---|---|
+| **Sales / Lead Gen** | Prospects, anyone who could buy: the CRM roster, Asking Engine DMs, warm comments, lapsed leads | `sales.md`. A fixed ladder, a rung brief per message, Airtable plus Trello close-out. |
+| **Network** | People who help or refer: referrals, client testimonials and refer pages, PR and press, partnerships, collabs, events, old pals, connectors | `network.md`. No ladder. Each gets a next step, an owner and a date. |
+
+If someone is both (a friend who is also a lead), they are Sales until they say no, then Network.
+
+## Read first, every run
+
+1. `voice-rules.md` in this folder, and `knowledge/voice/VOICE_PROFILE_Neil_Taylor.md` in full, never a summary. Load `voice-check` before drafting a word.
+2. `knowledge/offer/follow-up-playbook.md`: the play for each Airtable Situation and the friends-versus-leads table.
+3. `knowledge/lessons.md`. Do not repeat a logged mistake.
+4. `knowledge/offer/pricing.md` before any number goes near a message. A skill never holds a price.
+5. Sales only: `knowledge/voice/VOC_Intelligence_System.md`, and the prospect's own words. Sales call transcripts are in `/Users/neiltayloradmin/Library/CloudStorage/GoogleDrive-neil@meandmyoldman.co.uk/Shared drives/Systems/03 Sale/02 Sales Call/` (folders `YYYYMMDD FirstName LastName`, fuzzy match, most recent). Email threads via Gmail. WhatsApp is never connected, so Neil pastes screenshots.
+
+If history can't be found, say so and ask Neil. Never invent it.
+
+## The chase queue (the one rule, v2.0)
+
+Airtable is the long list. Trello is the queue Neil opens every morning. Airtable rows go stale because nothing writes to them, so the skill never trusts Airtable's dates alone (Dougie Douglas and Jonathan Pettermides, London Welsh, Oct 2026: owed chases, invisible because nobody could see the last contact).
+
+**Every live prospect and live network contact has exactly one open card in the Trello Inbox.** Never zero, never two.
+
+- Name: `<Person> · <next step> · <channel>` e.g. `Mark Douglas · chase 2 · email`
+- Due: the next action date, 9am UK. Overdue cards are the morning list.
+- Description, always in this order:
+  1. `Last contact:` date, channel, who spoke last, one line on what was said
+  2. `Stage:` rung or network step, and touch count
+  3. `Draft:` the next message, ready to send (Gmail draft link too if email)
+  4. `Airtable:` record id, `Source:` thread link or "screengrab DD Mon"
+
+**Every sweep rebuilds "Last contact" from the source, not from Airtable:**
+- Email: search Gmail by the person's address and name. The newest message wins. If they spoke last and Neil hasn't replied, the card is due today.
+- LinkedIn or WhatsApp: cannot be read. If the card's last contact is LinkedIn/WhatsApp and older than its due date, ask Neil in one batched line: "Screengrab the latest for: X, Y, Z." Update the card from the screenshots.
+- Calls: Fathom and Calendar.
+
+**Gaps get fixed on the run, no asking:** a LIVE Airtable row with no open card gets one created (draft written from the last contact). A card for someone who has bought, said no or gone to Network is closed with a one-line comment. Then write `Last contact` date back to Airtable's Last Action field so the long list stops drifting (this overrides the older "do not write Airtable" line below for that one field).
+
+**Campaign pushes** (London Welsh, an event list, a referral batch): every person contacted in the push gets a card the day they are contacted, labelled with the campaign name, so the push can be read as one list in Trello.
+
+## The morning 10 minutes
+
+When run as part of `morning` or with "hustle", the answer opens with the queue only:
+
+`Due today / overdue | Last contact | Draft ready?`
+
+One line per card, oldest first, each draft below it. Then the screengrab ask, if any. Then the rest of the output below. Neil reads, sends, says "sent".
+
+## The sweep (what "hustle" runs)
+
+Run all of this before saying a word. Then answer once: who, what stage, what they need, a draft.
+
+1. **Airtable.** The whole roster, never a due-date filter (see `sales.md` "The daily run"). Base `apprk3RUXdvZNJ8TF`, table `Full CRM` (`tblFy3hGmEDRBgExi`). Search by surname, first name, nickname and email, and expect odd rows: trailing spaces, swapped First and Last Name, "Brownie" stored as "James Brown ". A search that returns nothing is not "not in the CRM". Try the other keys, then list the roster.
+2. **Gmail, inbound first.** Threads from the last 14 days where someone else spoke last and Neil has not replied. These sit unnoticed: friend replies to the old-pals email, a family saying "ok to publish", clients sending edited quotes, bumps ("just bumping this up"). Then Neil's sent mail with no reply, to count touches. Calendly confirmations arrive from notifications@calendly.com as "New Event", "Updated" or "Canceled".
+3. **Trello.** The Inbox cards (each carries its drafted message and a due date) and the M&MOM board lists This Week and Doing. A card that is due or overdue is the next step already written. Before asking Neil whether it went, check Gmail (Sent) for the message. Gmail threads, replies and Sent mail are answerable without him. Only ask, in one batched line, about WhatsApp, LinkedIn and calls, which cannot be read. Asking about something Gmail could have told you is the failure (Katy Evans, 21 Oct 2026).
+4. **Calendar and Calendly.** Booked calls against reality. A call the guest declined or moved is stale. Flag it and fix the row. Propose real times from the diary, never bracketed placeholders.
+5. **The other trackers**, for Network: the PR sheet "MMOM PR Outreach Master v2" (rows with Next Action today or earlier, P1 first), the Events sheet "Speaking Priorities: Mass Awareness" (Tier P1 Now with nothing actioned or stalled, by Score), and the Asking Engine sheet for the next five unsent rows.
+6. **Fathom and Drive** for held calls, and `scratch/` for drafts already written.
+7. **WhatsApp, LinkedIn and voice notes cannot be read.** Use Airtable's Last Action and anything Neil has said or pasted this session. Ask once, in one batched list, never person by person. Say plainly which rows rest on that.
+
+## Output
+
+One table per half, then the drafts. No preamble.
+
+`Who | Relationship | Channel | Stage and days since | What they need | Due`
+
+Order inside each half: due today and overdue, then waiting on them, then dated ("no action until [date]"), then nurture and lapsed as names only. Every person is in the table. A person with nothing due is listed as "no action until [date]", never left out. Anyone Neil names mid-run goes into the same table.
+
+Draft every message that is due today or overdue, grouped by channel, in the friend or lead voice, with two alternative openers on the main ones. Where a draft already exists (Trello card, Gmail draft, `scratch/`), point at it and do not rewrite it. Save drafts as `.md`, never leave one only in chat.
+
+End Sales with the reconciliation line: "N rows = LIVE a + NURTURE b + LAPSED c + duplicates d". A miss shows up as a sum that doesn't add. End with the data fixes found (duplicate rows, stale call times, obsolete reminders) as a list, and do them only when Neil says.
+
+## When Neil says "sent" or "actioned"
+
+Log the touch and write the NEXT step, dated: touch 2 three to four days later, the fork four to five. If the channel is Gmail, create it as a Gmail draft in the same thread straight away. Update that person's one open Trello Inbox card (never a second card): new name for the next step, due 9am UK on that date, `Last contact` set to today's send, the new draft, the Gmail draft link if any. Neil picks it up on the day, reviews and sends. Claude never sends. Trello is the record and the reminder. Write only Last Action back to Airtable (see "The chase queue"); Next Line and Follow-up Date only if Neil asks.
+
+Every parked Sales lead also gets a Google Calendar reminder at 9am on its date, with the drafted message in the description.
+
+## Never
+
+- Send anything. Neil sends it.
+- Answer only the names Neil gives. Sweep first.
+- Leave a draft only in chat.
+- Name a sales guru, framework or adviser in a message.
+- Decide a lead is "too much to chase" from feel.
+- Offer TARGET price to break a silence.
+- Draft a fork for a lead who is moving.
+- Quote an exact figure or TARGET in a message (a range, only when asked, is fine), or apologise for a number.
+- Write a closing line that claims a decision the other person is making.
+- Log a correction late: when Neil corrects output from this skill, log it in `knowledge/lessons.md` the same turn and edit the right file in this folder.
