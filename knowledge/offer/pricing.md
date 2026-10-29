@@ -59,6 +59,8 @@ Confirmed by Neil 22 September 2026. Anchor means the struck-through "usually" p
 
 ### Repriced by Neil, 23 October 2026
 
+**Grandchildren scope, set by Neil 29 October 2026:** £249 covers all the grandchildren, with a cap of about 20 minutes of raw voice-note clips sent in between them. The 20 minutes is a limit on what families send, not production time.
+
 **Grandchildren £249, Mementos £229, no anchor price on either.** The "usually" figures are dropped from decks. Margin-checked against Cost Model V10 Bolt-Ons tab the same day, using its full costs (Grandchildren £63, Mementos £95):
 
 - Grandchildren at £249: **74.9%**, up from 68.8%.
@@ -98,7 +100,7 @@ Margins at LIST run 60% to 66% across the board, so there is room to move inside
 
 | Bolt-on | Price | Margin |
 |---|---|---|
-| Grandchildren, 30 minutes recorded and played to the parent live | £249 | 74.9% |
+| Grandchildren, voice notes from all grandchildren, played to the parent live | £249 | 74.9% |
 | Additional 2-hour session, a 4th parent session or a new voice | £750 | 62.3% |
 | Extra child on option D | £300 | 52.9% |
 | Snapshot, one 1.5-hour session, Neil edits light in Riverside | £300 | 51.7% |
