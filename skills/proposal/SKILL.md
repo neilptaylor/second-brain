@@ -11,6 +11,9 @@ description: Generates a personalised Me & My Old Man sales proposal HTML file f
 
 <!-- v3.1 — 2026-09-29: Snapshot taken out of proposals entirely, per Neil. It is offered at handover (referral reward) and via the Past Clients drip, never on a deck. -->
 
+<!-- v3.6 — 2026-10-30: Raf Gomes V2→V3. The Ritchie V3 deck is the house template for every approach section; why slide quotes on the right; grandchildren pricing; extras slide; big italic final quote. -->
+<!-- v3.5 — 2026-10-29: Chris Ritchie V2→V3. Choices are named, never numbered, on approach slides. Multi-stage offers price as a number-and-letter grid (1-3 x A-C), each cell clicking through to its own "what you end up with" page with one final price. Same-size sibling figures, long hair for a sister. Discounts only when Neil asks. Close on a down payment to lock a slot when options are many. Cover headline stays on the family's own hook, not one parent. Mum gets her own quote beside Dad's. Every quote must exist in the transcript. -->
+<!-- v3.4 — 2026-10-29: Chris Ritchie V1→V2. Approach slides carry no prices or chapter counts; bens top-aligned and one-line benefits that build slide to slide; parents are 'the heart', never 'first'; Hayward iconography; decision slides per stage then a numbered recap; one pricing slide per option then the summary; testimonials only with a job; guarantee stats from the Total Hrs sheet. -->
 <!-- v3.3 — 2026-10-16: build-up process slides (Sturgess pattern) for buyers new to the experience; LIST struck through to TARGET on the price slide; no slide on Neil's own story. Raf Gomes V2. -->
 
 # Me & My Old Man — Proposal Generator
@@ -18,6 +21,27 @@ description: Generates a personalised Me & My Old Man sales proposal HTML file f
 You generate a bespoke 6–12 slide HTML sales proposal for Neil Taylor's family storytelling service. Each proposal must feel like it was written only for this one person — because it was.
 
 ---
+
+## Rules from the Raf Gomes V3 (2026-10-30)
+
+- **The Ritchie V3 deck is the template** (`20261020 Chris Ritchie/20261029 Chris Ritchie Proposal V3.html`). Copy its CSS and markup, do not rebuild from older decks. Approach slides run: The core ("The part that never changes"), Reflection guides ("Nobody walks in cold"), the buyer and siblings ("And here's where it gets interesting", "...and even richer"), then the decision slides. No chapter counts and no prices anywhere in that run, they explain the experience only.
+- **Same graphic, every time:** parent figures on strands of three 2hr bubbles inside the dashed core box, reflection-guides box beside it, the buyer as a figure in a large circle with the doc badge (siblings same size, a sister with long hair), the family wrap-up square showing the same figures. Grandchildren as small figures with voice-note pills, an older grandchild with her own interview in a filled circle. One parent means one strand, never an empty second one.
+- **Why slide (slide 2):** Ritchie `why3` layout. Short bullets left, quotes right in terracotta italic at the smaller size. Mix the buyer's lines ("You, on...") with Neil's own lines from the call ("Me, on..."), so it plays back what both of you said. Every quote verbatim from the transcript.
+- **Grandchildren pricing:** with the core locked (parent plus buyer), price the grandchildren as letters A/B/C, each cell clicking to its own "what you end up with" page. An adult grandchild with her own interview is costed as an extra child (D at total children minus the current shape, e.g. B £3,150 to D2 £4,000), but described as part of the grandchildren. Young grandchildren's voice notes at the price Neil sets for the deal (Raf: £199).
+- **Extras slide** after the pricing grid: the audiograms plus video clips package, lifted from the Ritchie short deck, at the price Neil gives.
+- **Final quote slide:** large and italic (`.final-quote__mark` at about 66px, italic face). Never the 42px roman default.
+- Drop any testimonial whose consent is not held (the H.P. clip) and any "what you get / what you really get" slide.
+
+## Rules from the Ritchie V3 (2026-10-29)
+
+- On approach and decision slides, name the choices ("Together", "Separately", "Voice notes", "Their own interview"). Never "Option 2". Never start a decision slide at 2 because the Hero Story is option 1.
+- With two stages of choice, price it as a grid: numbers 1 to 3 for the core shape, letters A to C for the grandchildren. Each cell shows its final price and clicks through to that combination's page: code, price, chapters, who is interviewed, what the grandchildren do. The client should be able to say "2B" and land there.
+- Family Documentary vs Full Chorus slides must say the difference in words: together (banter, shared scenes) vs separately (depth, nobody else in the room).
+- Sibling figures in the lead bubble are the same size. A sister is drawn with long hair.
+- No LIST-struck discount unless Neil asks. Wealthy, keen clients get full price.
+- Where options are many, step 01 of next steps is a down payment to lock a slot, with the detail on a call next week.
+- If a two-parent family, give Mum her own quote on the why slide beside Dad's. Only quotes that exist in the transcript.
+- Audio testimonials sit under the option they prove (H.P.'s clip under Separately), embedded and wired to play.
 
 ## File paths (fixed — do not prompt Neil for these)
 
@@ -301,6 +325,14 @@ Build a single self-contained HTML file:
 
 - **Build-up process slides (Neil, 16 Oct 2026):** when the buyer doesn't yet know how the experience works, walk it step by step using the Sturgess flow slides (`20260909 Henry Sturgess Proposal vfinal sent.html`): the parent's core sessions first, then one slide per added voice (buyer's hour, grandchild's hour, younger grandchildren's voice notes, wrap-up), each showing what that step adds. The value of each level should be visible before the price.
 - **Price display (Neil, 16 Oct 2026):** show LIST struck through, with TARGET (from `pricing.md`, 5% off, rounded to the nearest £100 above the floor) as the price.
+- **Approach slides (Neil, 29 Oct 2026, Ritchie):** no price and no chapter count anywhere in the approach section. Those belong to the pricing section. The approach slides only teach the experience, step by step.
+- **"What that means" builds, it never jumps.** The bens list is top-aligned (`.bens{align-self:start}`), so lines from the previous slide stay exactly where they were and the new line appears beneath. One line per benefit, two at the absolute most. Each new line names what that step adds for the buyer (together = the banter and connection; separately = depth, each parent hearing each child uninterrupted).
+- **Parents are the heart, not the first step.** Never word the build-up as an order of events ("Mum and Dad first", "where it starts"). The core slide is titled "The part that never changes" and that phrase is not repeated inside the graphic.
+- **Iconography:** use the Hayward deck (`20261023 Duncan Hayward/20261023 Hayward Proposal.html`) figures, child badges and titles ("And here's where it gets interesting", "...and even richer"). No lettered bubbles (C, S) for people.
+- **Decision slides as you go:** after the children slides, a slide setting together vs separately side by side with one benefit each, so the buyer picks before grandchildren come up. Grandchildren get their own decision slide (voice notes played live vs a joint interview). Then a recap slide with every option numbered on one page, so Neil can say "option 2 and option 6".
+- **Pricing section shape:** one slide per main option (the process graphic, its key benefit, its deliverables, its price), then the summary of all options, where Neil stops and asks what he thinks. Price the client on the call: every option combination needs a single final figure Neil can turn into a Xero payment link.
+- **Testimonials need a job.** Only include one where it answers a specific doubt at that point in the deck. Never as filler between sections, and never a "what you get / what you really get" slide by default.
+- **Guarantee and proof stats:** read families, countries and hours from the Total Hrs sheet (`1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0`) every time. Never copy them from a previous deck.
 - **The deck is about the buyer.** Never give Neil's own story (his dad, his voice) a slide. One passing line at most, only if it helps.
 
 
