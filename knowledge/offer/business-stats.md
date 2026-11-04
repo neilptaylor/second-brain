@@ -9,6 +9,8 @@ Source: [Family Hours & Countries Tracker](https://docs.google.com/spreadsheets/
 the sheet Neil updates per family. This file is the rounded, copy-ready
 version of that sheet's totals.
 
+**The tracker is the only source.** Every skill points here; this file is just the copy-ready version. The headline cells are the footer "Total Hours" on the Total Hrs tab, the family rows, and the Country # sub-total.
+
 **Check the tracker first.** Before quoting any figure, open the tracker
 sheet and compare its totals with the numbers below. If they differ, tell
 Neil and ask which is right before using either.
@@ -16,8 +18,8 @@ Neil and ask which is right before using either.
 ## Current numbers (as of 2026-10-16, from the tracker)
 
 - **Families: 38** (tracker row 38, Sturgess, added 16 Oct 2026)
-- **Hours: 380+** (tracker total 385.5, rounded down, 16 Oct 2026)
-- **Countries: 12** (count of flagged 1s in the tracker Country # column, 16 Oct 2026. Includes Brazil for Sturgess. Needs Neil to confirm against the earlier figure of 7)
+- **Hours: 390+** (tracker total 391.5, rounded down, checked 4 Nov 2026)
+- **Countries: 12** (Neil confirmed 38 families and 12 countries on 2 Nov 2026, knowing the tracker's Country # sub-total reads 11 and its family rows run 1 to 36 then 38. Use 38 and 12.)
 
 ## Rounding rules
 

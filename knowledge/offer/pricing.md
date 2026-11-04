@@ -81,11 +81,24 @@ Confirmed by Neil 22 September 2026. Anchor means the struck-through "usually" p
 
 **Mementos is costed at last.** Two hours of work plus £45 to Vuk. Neil is refining the process, and the intent is to fold it into the editor briefing so highlight stories get flagged during the normal edit. At £350 the margin is **72.9%**, the strongest bolt-on on the sheet. One assumption to confirm: those two hours are priced as ops time at £25/hr, because the work is assembly rather than interviewing. If any of it is really session time at £80/hr the picture changes sharply, and at two full hours of session time the margin falls to 41.4%.
 
-**Snapshot pricing under review, parked by Neil 12 October 2026. Not settled, do not quote.** Working figures being discussed: Snapshot every year: **£199 a year**, billed yearly. Single Snapshot: **£299**. On the £145 full cost, £199 is **27.1%** margin, under the 50% minimum. Neil chose it knowingly: he wouldn't pay £299 a year himself, and testimonials and marketing have to carry £199. Revisit once the founding six are delivered. The single is £299 at **51.5%**.
+**Snapshot pricing under review, parked by Neil 12 October 2026. SUPERSEDED 4 Nov 2026, see the Snapshot section below.** Working figures being discussed: Snapshot every year: **£199 a year**, billed yearly. Single Snapshot: **£299**. On the £145 full cost, £199 is **27.1%** margin, under the 50% minimum. Neil chose it knowingly: he wouldn't pay £299 a year himself, and testimonials and marketing have to carry £199. Revisit once the founding six are delivered. The single is £299 at **51.5%**.
 
 - Founding six (Sam Olf, Ed Finley, Laura and Ed Heaton, Geoff Griffiths, Emma): £199 a year, locked for five years, plus one free year for every friend who books. Offered after their feedback call.
 - Influencer readers (Kevin Maguire first): normal price, video version included as the bonus. The influencer gets £50 per booking, leaving £4 on a £199 annual and £104 on a £299 single.
 - Rollover credit: anyone who has bought a Snapshot gets £200 off a family documentary.
+
+## Snapshot, set by Neil 4 November 2026 (supersedes every Snapshot figure above)
+
+From the founding five feedback (Laura, Sam, Geoff, Emma). Full working: Drive `Snapshot/01 Founding Five/04 Testimonial, Feedback & Referral/Snapshot: proposition and pricing (4 Nov 2026)`.
+
+- **Shape:** one hour, not 1.5. A 5-minute prep video goes out with the form. Quick-fire round moves out of the hour. Neil's questions stay in the edit by default, "just my voice" on request.
+- **Deliverable:** about 45 minutes of crafted audio, three short video clips (one is the photo of the year), the transcript, within 7 days. Clips are included, the £50 video add-on is dropped.
+- **Full cost: £100** (1 session hour at £80, production through Claude at £20). Cost Model V10 Bolt-Ons row 8 and the Snapshot tab still show 1.5 hrs, £145, £300: not yet updated.
+- **A Snapshot: £249**, 59.8%.
+- **One for you, one to give: £399** for two, the second as a gift card with the friend's name on it, 14 days to book. 49.9%, £1 under the floor (£400 clears). Neil to confirm the exception.
+- **Every year: £199 a year**, offered at delivery only, not as a headline. 49.7%, £1 under the floor (£200 clears). Neil to confirm the exception.
+- **Free with a documentary booked by 31 December** (/christmas).
+- Not settled: rollover credit toward a documentary, Front Row figures on the new cost.
 
 ## Price band rules
 

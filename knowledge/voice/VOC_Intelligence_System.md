@@ -711,6 +711,73 @@ Nicola is a clinical psychologist. Useful framing for the grief and memorial off
 
 ## SOURCE LOG — 5 October 2026
 
+## NEW SECTION Z: SNAPSHOT INTERVIEWEE, LAURA HEATON (recorded 29 October 2026)
+
+**Customer type: Snapshot interviewee, not a life-story client** (she has done Me & My Old Man with her parents and brother, so she is warm, not cold). Sixth recording of the Snapshot Founding Five pilot, six days after her husband Edd. Laura is 43, works in tax product communications, with Agnes (12) and Arthur (10). Thinks like the ICP: nostalgic, reflective, a "list person" in the messy middle, aware the children are growing fast and that her own childhood has gone blurry. Source: Riverside transcript, Drive `Snapshot/01 Founding Five/03 Clients - Internal/Laura Heaton/`. Verbatim, filler trimmed only with "...".
+
+### Why she said yes (the motive, in her words)
+- "I think it's a bit like a mini therapy session with a lovely memento at the end of it that is going to be so important."
+- "it's less about looking back quite so far and it's all about what they will know about now, for them listening to it now, I think will be really fun for them and more accessible"
+- "I would have loved to have had something like this to just immediately take you back."
+- "it will just time capsule it back into 2026 for them."
+
+### The messy middle (pain language)
+- "you can let your life become a checklist"
+- "it's that vicious cycle of the to-do list and how much has to be done"
+- "my fuse is much shorter and mummy's voice changes very rapidly"
+- "This is relentless."
+
+### Fear of forgetting
+- "was I nine? Was I 13? What was it? What was happening? What was the vibe of the house? ... it all kind of blurs into one."
+- "if I find a perfume I wore when I was a kid, like CK1 or Tommy Hilfiger, and I spray it, I can literally be back dancing in my room with my best friend, Jen."
+- "going back and rewind 12 months in your camera roll. I generally got to January, I was like, I completely forgot that day."
+
+### The bridge to Me & My Old Man
+- "I'd already done the longer piece with you, with my parents and with my brother. And that was such a fantastic experience for me."
+- "I haven't yet shared it with the kids ... I'm thinking about how I'm going to do it and how I'm going to time it." (the grandparents are getting older, so she is holding it back)
+*NEIL INSIGHT (to confirm): Laura is the buyer who has finished the parents' recording and is sitting on it, waiting for the right moment to give it to the children. The Snapshot is the lighter, "what they will know about now" version that sits beside it.*
+
+## NEW SECTION Y: SNAPSHOT INTERVIEWEE, EDD HEATON (recorded 23 October 2026)
+
+**Customer type: Snapshot interviewee, not a life-story client.** Fifth recording of the Snapshot Founding Five pilot. Edd is 43, a lawyer who now sits at managing director level at BT (12 years there), married to Laura, with Agnes (12) and Arthur (10). Recorded the day he got back from Disneyland Paris. Thinks like the ICP: reflective, in the messy middle between a big career and young children, aware the kids are growing fast, wary of repeating his own father's absence. Has not mentioned Me & My Old Man. Source: Riverside transcript, Drive `Snapshot/01 Founding Five/03 Clients - Internal/Edd Heaton/`. Verbatim, filler trimmed only with "...".
+
+### Why he said yes (the motive, in his words)
+- "I think it's for the kids to see and probably get a bit more of a glimpse of what's going on inside my head at this point in time."
+- "I think I'm more open with them than my parents ever were with me and I think that's a conscious deliberate choice"
+- "I think the time to properly say it and not have work pressures or everyday pressures creeping into it I think is a really important thing to do."
+- "it's for me as well and probably for Laura because we will each get a snapshot of what is going on in each other's heads at this point in time"
+- "I think it's a fascinating time to do this. I think the age that the kids are, the stage of life that Laura and I are at, everything that is changing in the world."
+
+### The messy middle (pain language)
+- "just trying to balance all of that against each other and get a sense I guess as to what the next chapter might look like."
+- "there have been times where I've had to kind of retreat completely from family life."
+- "that is one of the things that I spend quite a lot of time on in my own head, overthinking things as Laura would say that I do at the minute in life."
+- "very, very attached to the stage that they're in at the minute"
+
+### Against his own father
+- "by the time I was 12, that was pretty much the norm for my dad working every kind of working very late every day of the week"
+- "Never got picked up by him from work."
+- "The fact that the kids see it as exceptional and different and something that only happens for a short period of time makes me feel fantastic"
+*NEIL INSIGHT (to confirm): Edd is the dad who chose to be more open than his own father. The Snapshot is proof of presence for children who see his work as the exception. Same pull as Sam and Ed, with a partner as a second listener.*
+
+## NEW SECTION X: SNAPSHOT INTERVIEWEE, GEOFF GRIFFITHS (recorded 20 October 2026)
+
+**Customer type: Snapshot interviewee, not a life-story client** (he has also done Me & My Old Man with his dad, so he is warm, not cold). Fourth recording of the Snapshot Founding Five pilot. Geoff is 40, sold his agency (Built Visible) and has just left the buyer's group, partner Em, sons River (nearly four) and Raffy (six months). Thinks like the ICP: reflective, in the messy middle, aware the children will not remember. Source: Riverside transcript, Drive `Snapshot/01 Founding Five/03 Clients - Internal/Geoff Griffiths/`. Verbatim, filler trimmed only with "...".
+
+### Why he said yes (the motive, in his words)
+- "I think it's for somebody in the future. I don't know. I don't think it's for me."
+- "I have all that time and I'm trying to think about what I do next."
+- "just an interesting idea to just almost mark it down and commit something to not paper, but audio video"
+- "my kids don't understand all of the things that are happening... So they don't understand all of this and I worry it will get lost."
+- "the problem with time is that you either lose the recollection at all or it becomes distorted"
+
+### The messy middle (pain language)
+- "I can tell you a lot about the chapter that just happened, and can tell you nothing about the chapter that's coming up."
+- "I don't have the thing that I'm doing next."
+- "Do you know what the worst thing is like earning loads of money when you know you're doing nothing of any value."
+- "It's way nicer doing nothing of any value and not earning any money for it."
+*NEIL INSIGHT (to confirm): Geoff is the "after the exit" version of the ICP. The Snapshot gives him somewhere to put the thinking while the next thing is unknown.*
+
 ## NEW SECTION W: SNAPSHOT INTERVIEWEE, ED FINLEY (recorded 16 October 2026)
 
 **Customer type: Snapshot interviewee, not a life-story client.** Third recording of the Snapshot Founding Five pilot. Ed is 47, a lawyer now consulting, married to Kat (who turned 50 in June), three sons (Zeph 17 on the recording day, Bobby, Joss). Mid-career pivot, an earn-out ending in November, so the next work is open. Thinks like the ICP: reflective, in the messy middle, aware of how fast the boys are growing, wary of imposing himself on them. Has not done Me & My Old Man. Source: Riverside transcript, Drive `Snapshot/01 Founding Five/03 Clients - Internal/Ed Finley/`. Verbatim, filler trimmed only with "...".
@@ -832,3 +899,4 @@ Geoff posted unprompted on LinkedIn about doing the experience with his dad Vaug
 |---|---|---|---|
 | Emma Fletcher Snapshot recording | 14 Oct 2026 | Snapshot interview (Founding Five pilot) | Forgetting the kids' childhood, year of limbo, not present, I tried my best, legacy without a talent, annual ritual, format feedback |
 | Sam Ulph Snapshot recording | 15 Oct 2026 | Snapshot interview (Founding Five pilot) | Writing to his children, the dad's wish to show strength, no time for the kids, post-business identity, beating himself up |
+| Edd Heaton Snapshot recording | 23 Oct 2026 | Snapshot interview (Founding Five pilot) | Open with his kids more than his dad was, partner as a second listener, balance of senior career and young children, no Me & My Old Man mention |
