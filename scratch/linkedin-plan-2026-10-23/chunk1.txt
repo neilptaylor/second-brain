@@ -1,0 +1,280 @@
+LinkedIn to Christmas: all posts for review (26 Oct to 24 Dec)
+Revised 23 Oct 2026 after your comments up to 1 Dec. Five posts a week, Monday to Friday. Every post now closes on one plain line that points at the first comment, and the link lives there. Everything below is mirrored word for word in Notion (The Content), and every asset is linked. Edit the text here and Claude will copy your changes back to Notion.
+Key: ★ = first comment points at the Christmas page. [SWAP] = a real detail from you is needed before posting. CHECK = verify a fact or get consent first.
+What changed
+CTAs: no more Comment XX, Save or Repost. Each post ends with one line pointing at the first comment. Evergreen posts link the free Conversation Playbook. Snapshot waitlist posts link meandmyoldman.co.uk/snapshot (confirm that is the live waitlist). From Mon 2 Nov nearly everything else links meandmyoldman.co.uk/christmas.
+Cadence: 5 a week. Monday is the new Snapshot slot, aimed at the person in the middle (their other half, a friend, themselves), not the parent. Friday is the flex slot. 45 posts in all.
+Snapshot positioning fixed everywhere. The 26 Nov Barbera post and the 4 Nov launch no longer sell a Snapshot to the parent: the parent gets their story, the one holding everything together gets a Snapshot.
+Halloween: two new posts, Thu 29 Oct (your photo, your mum as the witch) and Fri 30 Oct (what did you go as). Nothing invented, SWAPs where only you know the detail.
+Snapshot seeding: nine Monday posts from 26 Oct (waitlist), with three teaser videos and one explainer. Scripts are in scratch/linkedin-plan-2026-10-23/snapshot-video-scripts.md. Testimonials from Ed, Emma and Geoff open up from 5 Nov, each needs their written OK.
+Christmas now starts on Mon 2 Nov, not Wed 4 Nov. 34 of 45 posts point at the Christmas page.
+Reserves are scheduled (Colin 13 Nov, two pages on the house 22 Dec, the admin slot 23 Dec), so nothing is left unused.
+How each of your comments was handled
+Carousel designs bare and uninspiring: rebuilt Choice Not Chronology, and built the Front Door, Gift Guide and After The Pudding carousels in a warmer v2 design (dark cover, taped handwritten question card, peach close).
+Slide 1 must be plain: every carousel cover now says what it is and who it is for, in the first line.
+No Comment PLAYBOOK, put the link in the first comment: done on every post.
+No one saves my stories, change the CTA: Save removed everywhere.
+Make it (Airfix card, 31 days card): both built in the handwritten style, with the pull-quote and title cards.
+Salt farm reel cover in a handwritten style: rebuilt with the handwriting script. You asked for Paper. Paper Desktop was not open, and Paper cannot do real handwriting, so I used the script. Tell me if you still want a Paper version.
+Stop asking your parents for a timeline: now "I don't ask parents for a timeline any more."
+Solo interviews: the whole Oct 28 post is rewritten around solo interviews, with the "we interrupt each other" line.
+Snapshot is not for a parent: fixed across the plan and in the skill.
+Pringle card: redrawn with an arrow from "this" to "hilarious, out of character dad meltdown".
+A man to a woman: salt farm post changed, pronouns fixed.
+Repost CTAs: gone. The better CTA is the link in the first comment, with the Playbook for evergreen posts and the Christmas page from November.
+Christmas landing page instead of Repost (postman post): done.
+Handwritten card for Leah: "Thanks Neil, the experience definitely brought the siblings closer together."
+No reposting CTAs from 27 Nov: none anywhere.
+Duplicate the 11 Nov post: two rows on 11 Nov, video and image.
+Phases at a glance
+1. Trust and seed: 22 Oct to 1 Nov. 5 posts, 0 point at the Christmas page.
+2. Seed: 2 to 15 Nov. 11 posts, 6 point at the Christmas page.
+3. Build: 16 to 29 Nov. 10 posts, 10 point at the Christmas page.
+4. Push: 30 Nov to 20 Dec. 15 posts, 15 point at the Christmas page.
+5. Close: 21 to 24 Dec. 4 posts, 3 point at the Christmas page.
+Contents
+Mon 26 Oct | I Know What My Dad Did In His Forties (Snapshot) [Oct 26] | The Now | 
+Tue 27 Oct | Does This Happen When We're Not There (Pringle pots) [Oct 27] | The Drift | 
+Wed 28 Oct | I Interview Every Parent On Their Own (TR, solo) [Oct 28] | The Transformation | 
+Thu 29 Oct | The Halloween Photo (DR, Mum the witch) [Oct 29] | The Drift | 
+Fri 30 Oct | What Did You Go As? (PP, Halloween) [Oct 30] | Pain Points | 
+Mon 2 Nov | Snapshot Teaser 1: I Just Got Off A Call (Snapshot video) [Nov 2] | The Now | ★
+Tue 3 Nov | We Parked It (DR3) [Nov 3] | The Drift | ★
+Wed 4 Nov | XMAS launch: three ways to give a story (The Now) [Nov 4] | The Now | ★
+Thu 5 Nov | Choice, Not Chronology (framework) [Nov 5] | Pain Points | 
+Fri 6 Nov | The Salt Farm (PP5) [Nov 6] | Pain Points | 
+Mon 9 Nov | The Year That Geoff Escaped (Snapshot proof, Geoff) [Nov 9] | The Transformation | ★
+Tue 10 Nov | A Question I'll Never Get To Ask (DR, Patrick) [Nov 10] | The Drift | 
+Wed 11 Nov | XMAS: who's been in your corner? (Transformation, video) [Nov 11] | The Transformation | ★
+Wed 11 Nov | XMAS: who's been in your corner? (Transformation, image) [Nov 11] | The Transformation | ★
+Thu 12 Nov | The Front Door At Eight (PP) [Nov 12] | Pain Points | 
+Fri 13 Nov | My Life Isn't That Interesting (PP6, Colin) [Nov 13] | Pain Points | 
+Mon 16 Nov | What Is A Snapshot? In A Minute (Snapshot explainer video) [Nov 16] | The Now | ★
+Tue 17 Nov | Without Anyone Interrupting Him (TR testimonial, Annika) [Nov 17] | The Transformation | ★
+Wed 18 Nov | XMAS: your parent's story, plus yours (Transformation) [Nov 18] | The Transformation | ★
+Thu 19 Nov | Almost None Of His Voice (PP7) [Nov 19] | Pain Points | ★
+Fri 20 Nov | XMAS: What Did You Want At Eight? (PP, Hawker Hunter) [Nov 20] | Pain Points | ★
+Mon 23 Nov | The Three-Pack (Snapshot) [Nov 23] | The Now | ★
+Tue 24 Nov | XMAS: 31 Days. Home At Two On Christmas Day (DR, postman) [Nov 24] | The Drift | ★
+Wed 25 Nov | Hear What My Kids Had To Say (TR testimonial, Judy) [Nov 25] | The Transformation | ★
+Thu 26 Nov | XMAS: The Parent Who Has Everything (The Now, Barbera) [Nov 26] | The Now | ★
+Fri 27 Nov | Gosh It's Powerful (TR testimonial, Daniel) [Nov 27] | The Transformation | ★
+Mon 30 Nov | Snapshot Teaser 2: The Name (Snapshot video) [Nov 30] | The Now | ★
+Tue 1 Dec | XMAS: 24 Days. Her First Midnight Service (DR, poem) [Dec 1] | The Drift | ★
+Wed 2 Dec | I Would Never Have Guessed About Plato (TR testimonial, Edo) [Dec 2] | The Transformation | ★
+Thu 3 Dec | XMAS: Snapshot Proof, Sam Or Ed (TR) [Dec 3] | The Transformation | ★
+Fri 4 Dec | XMAS: Gift Guide Carousel, Three Ways (The Now) [Dec 4] | The Now | ★
+Mon 7 Dec | The One Where Kat Turned 50 (Snapshot proof, Ed) [Dec 7] | The Transformation | ★
+Tue 8 Dec | XMAS: 17 Days. I Wasn't Pre-empting A Christmas List (DR, motorbike) [Dec 8] | The Drift | ★
+Wed 9 Dec | Some Good Banter Between Us All (TR testimonial, Henrietta) [Dec 9] | The Transformation | ★
+Thu 10 Dec | XMAS: Three Questions For After The Pudding (PP carousel) [Dec 10] | Pain Points | ★
+Fri 11 Dec | XMAS: My Sister's Snapshot (TR, Emma) [Dec 11] | The Transformation | ★
+Mon 14 Dec | What Were You Like When We Were Small? (Snapshot, teaser 3) [Dec 14] | The Now | ★
+Tue 15 Dec | XMAS: 10 Days. Christmas 2020 (DR, your dad) [Dec 15] | The Drift | ★
+Wed 16 Dec | So Many Other Things I Could Have Added (TR testimonial, Keith) [Dec 16] | The Transformation | ★
+Thu 17 Dec | XMAS: 8 Days. Is It Too Late? (The Now) [Dec 17] | The Now | ★
+Fri 18 Dec | XMAS: 7 Days. Who's At Your Table? (DR) [Dec 18] | The Drift | ★
+Mon 21 Dec | XMAS: 4 Days. Last Call (The Now) [Dec 21] | The Now | ★
+Tue 22 Dec | Two Pages On The House Name (PP, Sam's dad + Colin) [Dec 22] | Pain Points | ★
+Wed 23 Dec | The Admin Slot (DR, Raf) [Dec 23] | The Drift | ★
+Thu 24 Dec | XMAS: Christmas Eve. As Good As The Last (DR, poem) [Dec 24] | The Drift | 
+Mon 26 Oct · I Know What My Dad Did In His Forties (Snapshot) [Oct 26]
+Role: The Now / Reach. Phase 1
+CTA: Link in first comment
+First comment: Snapshot waitlist: meandmyoldman.co.uk/snapshot
+Image / visual: hand-lettered card: MMOM_LI_right-now-just-tuesday_v1.png https://drive.google.com/file/d/1OeZGB51TrZJsRiM5Zh867y5qCDZY-joN/view
+Status: Idea
+Post copy:
+I know roughly what my dad did in his forties.
+
+I have no idea what it felt like to be him.
+
+I know the job.
+The house.
+The holidays we all remember.
+
+I don't know what he worried about in the car.
+What he was proud of and never said.
+What an ordinary Tuesday felt like.
+
+That's the bit that goes first. Not the facts. The feeling of being in the middle of it.
+
+Right now, for you, it's just Tuesday.
+
+In thirty years it's the bit you'd give anything to get back.
+
+So I've started doing something different.
+
+For years I've sat with parents in their seventies and eighties and heard their whole life. Now I'm sitting down with the people in the middle as well. The forties and fifties. The school runs, the ageing parents, the no time.
+
+It's called Snapshot.
+
+An hour and a half with me, online, about your life as it is right now.
+You talk, I ask, nobody interrupts.
+About an hour of edited audio comes back to you within 7 days.
+
+It's not for your mum or dad. That's the family documentary.
+It's for you. Or your other half. Or the friend who's been holding everything together.
+
+There's a waitlist. Link in the first comment.
+Notes for Neil: NEW. Snapshot seed 1. Who it is for: the middle, not the parent. CHECK the waitlist URL (meandmyoldman.co.uk/snapshot).
+Tue 27 Oct · Does This Happen When We're Not There (Pringle pots) [Oct 27]
+Role: The Drift / Trust. Phase 1
+CTA: Link in first comment
+First comment: The Conversation Playbook is free: the questions I'd ask, and what to do when they say there's nothing to tell. meandmyoldman.co.uk/conversationplaybook
+Image / visual: MMOM_LI_does-this-happen_v3.png https://drive.google.com/file/d/1_fOsVoH-HsH3yFzoLFk59dWPODP2A4qA/view (handwritten, "this" arrowed to "hilarious, out of character dad meltdown")
+Status: Idea
+Post copy:
+I heard a grown man describe his dad going down to the cellar, finding a bag of old Pringle tubes, and losing it.
+
+That's what I heard last week in a session with one of my families.
+
+"Your mother, all these bloody things in the cellar."
+And this from a man who never swears.
+Then he just emptied the whole bag onto the kitchen floor and started stamping on them.
+
+His son's still laughing about it years later.
+It's a family in-joke now.
+Anyone gets stressed, someone says "don't go finding some Pringle pots."
+
+But here's what got me.
+
+His son said this man is the most measured, logical, disciplined person he knows.
+Doesn't raise his voice.
+Doesn't swear.
+And for ninety seconds, over some plastic tubs, he completely lost it.
+
+Then the question I haven't stopped thinking about:
+
+Does this happen when we're not there?
+
+We think we know our parents because we've watched them for thirty, forty years.
+We've seen the highlight reel: Sunday roasts, telling-offs, the birthday cards.
+We haven't seen the version of them that loses it over Pringle pots in an empty house.
+
+We know the person they show us.
+We don't always know the person underneath.
+
+If you'd like to meet that person, the free Conversation Playbook is in the first comment.
+Notes for Neil: Closing changed from Repost to the Playbook link.
+Wed 28 Oct · I Interview Every Parent On Their Own (TR, solo) [Oct 28]
+Role: The Transformation / Convert. Phase 1
+CTA: Link in first comment
+First comment: The Conversation Playbook is free: the questions I'd ask, and what to do when they say there's nothing to tell. meandmyoldman.co.uk/conversationplaybook
+Image / visual: hand-lettered card: MMOM_LI_interrupt_v1.png https://drive.google.com/file/d/1Qsv6da4S3DEyB6YCgzy3Xf8W-ALfLH7k/view
+Status: Idea
+Post copy:
+I interview every parent on their own.
+
+Just them and me.
+No kids in the room.
+No one to correct the dates.
+No one to finish their sentences.
+
+People tell me that can't work. That a closed-book dad will give you ten minutes about the weather and then go quiet.
+
+After 380+ hours of this, here's what I've found.
+
+Parents open up when nobody's watching.
+
+One daughter told me her dad wasn't sure at first.
+Polite. Brief. Not a big talker.
+Five hours later he was still sharing.
+
+Nobody was waiting for the punchline.
+Nobody was thinking "here we go again."
+He could go back, change his mind about a date, tell it the long way round.
+
+Then his children get to hear it. All the way through. For the first time.
+
+Another daughter put it better than I can:
+
+"We interrupt each other a lot as a family. So having an opportunity to listen to each of us talk without that... that's really nice."
+
+The room isn't what gets a parent talking.
+The quiet is.
+
+If you've wondered whether your mum or dad has more to say than they've ever said at the table, the free Conversation Playbook is in the first comment.
+Notes for Neil: REWRITTEN from scratch. Old post argued family-in-the-room, which contradicts solo interviews. CHECK: the "five hours later" line is from a client wrap-up (Voice Profile section 8, unattributed), confirm who said it. The interrupt quote is Alex Cheyney (referral call 17 Jul), anonymised, confirm OK.
+Thu 29 Oct · The Halloween Photo (DR, Mum the witch) [Oct 29]
+Role: The Drift / Trust. Phase 1
+CTA: Link in first comment
+First comment: The Conversation Playbook is free: the questions I'd ask, and what to do when they say there's nothing to tell. meandmyoldman.co.uk/conversationplaybook
+Image / visual: your photo on a cream mat: MMOM_LI_halloween-witch_photo_v1.jpg https://drive.google.com/file/d/1wDeBYFPel599Y8m21LudDgE6aC2RXSuT/view
+Status: Idea
+Post copy:
+That's my mum on Halloween.
+
+Black cloak.
+Painted face.
+Long black fingernails.
+
+[SWAP: the year and where this was.]
+
+The rest of us are standing round her in whatever we could find.
+A witch's hat.
+A cat mask on a stick.
+A bonnet.
+
+[SWAP: one real thing about that night. Who made the costumes, what she said at the door, what went wrong.]
+
+I've looked at this photo a lot since I started interviewing other people's parents.
+
+Because I can tell you what my mum cooked for us.
+What she did for work.
+Where we went on holiday.
+
+I can't tell you what she was like at ten, getting ready to be someone else for the night.
+Whether she loved doing this.
+Whether she'd been planning it all week.
+
+The photos we keep tell us what happened.
+They don't tell us what it felt like to be her.
+
+It's Halloween on Saturday. If your mum or dad ever dressed up, ask them about it.
+
+The free Conversation Playbook has the questions that come next. Link in the first comment.
+Notes for Neil: NEW. Three SWAPs needed from you: year and place, one real detail from the night, who is who (so I can name yourself and your sisters if you want). I only wrote what is visible in the photo.
+Fri 30 Oct · What Did You Go As? (PP, Halloween) [Oct 30]
+Role: Pain Points / Lead-gen. Phase 1
+CTA: Link in first comment
+First comment: The Conversation Playbook is free: the questions I'd ask, and what to do when they say there's nothing to tell. meandmyoldman.co.uk/conversationplaybook
+Image / visual: hand-lettered card: MMOM_LI_what-did-you-go-as_v1.png https://drive.google.com/file/d/1scgBOMvfAfXZcxDKSvUIK1FNLjryTWZD/view
+Status: Idea
+Post copy:
+Halloween is the easiest way into your parent's childhood.
+
+Nobody gets defensive about a costume.
+
+Ask your mum or dad what they went as when they were little.
+Then stop talking.
+
+It sounds too small to matter. It isn't.
+A costume has a maker.
+A street.
+A friend you went round with.
+A door you were too scared to knock on.
+A bad sweet you ate to be polite.
+
+Four questions, in this order:
+
+What did you go as?
+Who made it?
+Where did you go?
+What went wrong?
+
+There is always a "what went wrong".
+
+I'm asking my mum tonight. [SWAP: or tell them what she said.]
+
+The free Conversation Playbook has the questions for the other 364 days. Link in the first comment.
+Notes for Neil: NEW. No client story, so nothing to clear. SWAP the last line before posting: what your mum actually said.
+Mon 2 Nov · Snapshot Teaser 1: I Just Got Off A Call (Snapshot video) [Nov 2]
+Role: The Now / Reach. Phase 2
+CTA: Link in first comment
+First comment: Three ways to give a story this Christmas: meandmyoldman.co.uk/christmas
+Image / visual: VIDEO teaser 1, about 20 seconds (script in the Snapshot scripts doc). Reel cover optional.
+Status: Idea
+Post copy:
+I've just come off a recording and I'm still buzzing.
+

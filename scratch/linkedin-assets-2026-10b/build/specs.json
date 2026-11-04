@@ -1,0 +1,30 @@
+{
+"MMOM_LI_choice-not-chronology_v2": [
+ {"k":"cover","kicker":"For anyone with a parent to ask","h":["The one question to ask your parent instead of ","“tell me about your life”",""],"sub":"Five slides. Try it this weekend."},
+ {"k":"strike","big":"1","h":"A timeline gets you facts.","lines":["When did you leave school?","Where did you work?","When did you buy the house?"],"sub":"Useful. Forgettable. You've heard most of it before."},
+ {"k":"card","big":"2","kicker":"Ask about a decision instead","h":"Try this one:","card":"What's the hardest decision you ever made that nobody saw you make?","sub":"Then stop talking. Let the silence do the work."},
+ {"k":"list","big":"3","h":"Then follow the thread, gently, three times.","items":["What would have happened if you'd gone the other way?","Who did you talk to about it, or did you carry it on your own?","Do you still think you got it right?"]},
+ {"k":"cta","h":"Chronology tells you what your parent did. Choice tells you who they are, and what it cost them.","sub":"The free Conversation Playbook has more questions like this one. Link in the first comment."}
+],
+"MMOM_LI_front-door_v1": [
+ {"k":"cover","kicker":"A question for any parent","h":["One question to get a parent talking about their ","childhood",""],"sub":"It starts at the front door. Five slides."},
+ {"k":"strike","big":"1","h":"Our calls stay on the dishwasher.","lines":["How's the knee?","Did you see the match?","Is the boiler sorted?"],"sub":"We stay in the lanes we've always driven in, because we think we already know the answers."},
+ {"k":"card","big":"2","kicker":"Ask this early on","h":"Walk me through it:","card":"Think of the house you lived in when you were eight. Stand outside the front door. Now tell me what you see, feel, hear, smell and touch.","sub":"Then stop talking."},
+ {"k":"facts","big":"3","h":"What came back.","facts":["A blue front door, roses beside it. “I think that might be my first memory. The smell of roses.”","A bath in the kitchen with a door over it. They ate on it, then the door came off and they bathed."],"sub":"Her children were in the next room. They had no idea."},
+ {"k":"cta","h":"You don't need the right question for a whole life. You need one that gets them to the front door.","sub":"The free Conversation Playbook has more questions like this one. Link in the first comment."}
+],
+"MMOM_LI_gift-guide_v1": [
+ {"k":"cover","kicker":"Christmas, with no wrapping paper","h":["Three ways to give a ","story"," this Christmas"],"sub":"What each one is, who it's for, and what it costs."},
+ {"k":"offer","big":"1","kicker":"A Snapshot","h":"For you, your other half, or the friend in your corner","price":"£279","sub":"An hour and a half with me, online, about their life as it is right now. About an hour of edited audio back within 7 days.","small":"A gift card for under the tree. They book any time in 2027. Video +£50."},
+ {"k":"offer","big":"2","kicker":"The Three-Pack","h":"One each for you, your other half and a friend","price":"£649","sub":"Three Snapshots, saving £188. Or one a year for you, and hear yourself change.","small":"Three gift cards. Use them any time in 2027."},
+ {"k":"offer","big":"3","kicker":"Your parent's story, plus yours","h":"Their whole life, in their own voice","price":"from £3,150","sub":"The full audio documentary. Book by 31 December and a Snapshot of your own comes free, with a card for under the tree.","small":"Recording starts in January. I take on five families a month."},
+ {"k":"cta","h":"All three, with the details, are one click away.","sub":"meandmyoldman.co.uk/christmas. Link in the first comment."}
+],
+"MMOM_LI_after-the-pudding_v1": [
+ {"k":"cover","kicker":"For Christmas Day","h":["Three questions to ask your parents ","after Christmas dinner",""],"sub":"After the pudding. Before the telly goes on."},
+ {"k":"card","big":"1","kicker":"Question one","h":"Start small.","card":"What did you want for Christmas when you were eight, and did you get it?"},
+ {"k":"card","big":"2","kicker":"Question two","h":"Flip the kitchen.","card":"What was Christmas like when you were the one doing the work?"},
+ {"k":"card","big":"3","kicker":"Question three","h":"Go a bit deeper.","card":"What did you always want, and never got?"},
+ {"k":"cta","h":"Phone on the table. Press record. Ask one. Then stop talking.","sub":"And if you'd rather I asked them, the details are in the first comment."}
+]
+}
