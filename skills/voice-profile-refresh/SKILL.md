@@ -1,5 +1,5 @@
 ---
-name: mmom-voice-profile-refresh
+name: voice-profile-refresh
 description: Pick up Testimonials doc updates AND Referral Call transcripts to refresh voice profile client voice section
 ---
 
@@ -46,3 +46,11 @@ You are managing Neil Taylor's voice profile for Me & My Old Man.
 - If materials are in Google Docs or another format, read them as-is and extract the key language
 
 The goal: Keep Neil's voice grounded in real client language from multiple touchpoints (formal testimonials AND unscripted referral conversations), updated every two weeks, so his writing stays authentic and resonates deeper with his audience.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.

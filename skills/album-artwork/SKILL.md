@@ -14,6 +14,7 @@ description: >
   call the output an "audiobook" in anything client-facing — Neil calls
   these "audio documentaries".
 ---
+<!-- v1.1 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.0 — 2026-09-23: Built from "Adding Artwork to Final Audiobook Delivery" (Drive doc), replacing the manual Apple Music GUI workflow (Get Info -> Artwork tab, per track) with an AppleScript-driven import. -->
 <!-- v1.1 — 2026-09-23: Added a designed cover step (make_cover.py). Apple Music shows Chapter 1's artwork as the album cover, so a bare uncropped chapter photo there looks unfinished — build a proper cover (title + subtitle in Marcellus over a scrim, "A Me & My Old Man production" credit bottom right in a backing plate) from a chosen chapter photo and set it as Ch1's artwork instead. Confirmed on the Griffiths build: title must sit tight to the top of the frame (clear of any head lower in the photo) and the credit needs a solid dark backing plate, not just a text shadow, to stand out on busy photo texture. Neil calls these "audio documentaries", never "audiobooks" — keep that word out of anything client-facing this skill produces or touches. -->
 <!-- v1.3 — 2026-10-17: make_cover.py now crops the square from the centre by default and takes --crop-x (0 left, 0.5 centre, 1 right). It used to crop from the left edge, which pushed people off to one side. Rule from Neil: centre any humans in the cover photo; render, look, adjust --crop-x before setting it. -->
@@ -190,3 +191,11 @@ Security > Automation** and enable access to Music for the relevant app.
 - If a track's artwork or metadata comes out wrong, fix it by hand in
   Get Info in Music.app rather than re-running the whole import — the
   script doesn't currently handle re-runs/updates, only fresh imports.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.

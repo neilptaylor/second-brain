@@ -4,6 +4,7 @@ description: "Draft authentic LinkedIn comments that connect with the author's p
 ---
 
 # LinkedIn Engagement Skill
+<!-- v1.3 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.2 — 2026-09-24: added the connection-request rule — accept never happens silently. -->
 
 ## Where to spend the 15 minutes (North Star v2)
@@ -142,3 +143,11 @@ Message the skill like this:
 > Write me an insight comment on this [paste or describe the post]. This resonated because [optional context about why].
 
 The skill will return 2-3 comment options. Pick the one that feels most like you, edit if needed, and post it.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.

@@ -2,6 +2,7 @@
 name: ebook
 description: Builds the final "That's A Wrap" e-book (also called the ebook) for a Me & My Old Man family, the final handover document that delivers their chapters, mementos, download instructions and the referral ask. Landscape 16:9 PDF in the website's design (Lora, DM Sans, cream, terracotta), built as HTML and printed with headless Chrome so links stay live. Use when Neil says "ebook for [family]", "wrap e-book for [family]", "that's a wrap for [family]", "final handover doc", "handover e-book", or asks to replace the old Canva wrap deck. Distinct from client-handover (testimonials, refer page, consent), which runs alongside it.
 ---
+<!-- v1.1 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.0 — 2026-09-25: created from the Griffiths build, replacing the Canva version (Marshes That's A Wrap.pdf, peach).
      v1.1 — 2026-09-25: locked as the reference after Neil's first-pass corrections on Griffiths. Added the memento title-card gallery slide, the Snapshot pricing rule, and the addressee rule.
      v2.0 — 2026-10-15: renamed from wrap-ebook to ebook. Added the Beards (5 Oct) refinements and the legacy folder layout used for the Normans. -->
@@ -78,3 +79,11 @@ Rules for legacy layouts:
 - A Mementos folder may hold non-memento files (e.g. `Normans Testimonial.mp4`, `National Service Testimonial.mp3`, a mp3 and mp4 of the same story). Do not list testimonials as mementos. Where a story exists as both audio and video, ask Neil which to show before counting.
 - Old chapters have no embedded artwork unless album-artwork was run. Ask before including the artwork slide.
 - Photos in these families are scans of mixed quality. Run `prep_images.py` and check every panel at full size; use portraits only where the scan is sharp.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.

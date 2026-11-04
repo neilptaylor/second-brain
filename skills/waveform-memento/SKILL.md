@@ -10,6 +10,7 @@ description: >
   from video-memento (Ken Burns photo slideshow) — this format has no
   stills, just a reactive waveform and captions against the audio.
 ---
+<!-- v1.1 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.0 — 2026-09-25: Created from the first build, Vaughan Griffiths "Bottle Tops & Bomb Shelters", styled off the existing griffiths-no-proposal-audio-story HyperFrames project. Encodes four correction passes from that one build: waveform colour must stay inside the brand palette, captions must be a hard 2-line cap by character width not word count, end-card/fade timing must be re-derived per file (never copied from a reference project), the HyperFrames render pipeline itself has a known audio-mux desync bug past ~100s requiring a manual remux fix, and final caption/fade timing should follow the client's own ear-timed cues over raw whisper timestamps. -->
 <!-- v1.1 — 2026-09-25: Added a standard music-bed step, missing from v1.0 (the Griffiths "Facing Death, Choosing Life" build had no music at all until Neil asked for one, and no prior waveform-memento build had one on disk to copy from). The org's music stings live locally at ~/Downloads/MMOM_New_Stings/ (synced from a Drive folder) — 29 short piano/guitar/harp cues, 18-40s each, meant as loop material. `media-use`/HeyGen needs an interactive OAuth login this skill's usual non-interactive session can't do, so the stings folder is the first place to check, not the catalog. -->
 <!-- v1.2 — 2026-09-25: "Restless Painter & Savvy Entrepreneur" build still read as orange and started animating over silence, even though the colour lerp code already used only the two brand tokens. Root cause was upstream: RMS taken across room-tone/silence before speech onset read as mid-amplitude motion once normalized against the file's peak, and a *linear* amplitude→colour lerp already looks rust-orange by t=0.3, which is where most real speech energy sits. Added: a noise-gate floor on the RMS envelope before the 0.6 power curve, a hard-zero before the transcript's real speech-onset (title card holds opaque until just before it, not a fixed ~5s), and a separate steeper gamma (^1.6) on amplitude specifically for the colour lerp, distinct from the height/motion curve. Using only the two brand tokens is necessary but not sufficient — the amplitude curve feeding the lerp needs checking too. -->
@@ -363,3 +364,11 @@ Deliver ONE file: the full-quality render, remuxed. Check its size. If it is und
 compress a WhatsApp-shareable copy as in `video-memento`'s SKILL.md "Delivery"
 section (`-crf 26 -maxrate 620k`) and send that alongside it. Waveform mementos of
 a minute or two usually land at 6-8MB, so they rarely need one.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.

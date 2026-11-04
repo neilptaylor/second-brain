@@ -3,6 +3,7 @@ name: wrap-up-memento
 description: Builds a Me & My Old Man "wrap up behind the scenes" clip — an existing multi-person call recording (Riverside/Zoom grid) played untouched, with a centred title box overlay near the top and the brand end card appended after. Distinct from video-memento (title card + Ken Burns photo slideshow over one audio excerpt) and waveform-memento (audio-only story with waveform + captions). Use when Neil gives a wrap-up/behind-the-scenes call recording and asks for a title box added, referencing a prior clip's style, or says "wrap up clip" / "BTS clip".
 ---
 
+<!-- v1.1 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.0 — 2026-09-25 -->
 
 # Wrap-Up Memento
@@ -71,3 +72,11 @@ treatment per project.
 
 `videos/griffiths-shower-story-wrap-up/` — first build of this format (Judith / shower
 story clip, 3-up Riverside grid, title box in the gap between the top and middle tiles).
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.

@@ -8,6 +8,8 @@ description: >
   "snapshot briefing for [name]", "[name] just submitted", "prepare the
   snapshot briefing", or names a guest whose form has come in.
 ---
+<!-- v0.3 — 2026-11-04: added the "how it went" briefing and its fixed 30-minute agenda. -->
+<!-- v0.2 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v0.1, 2026-10-19: built from the Geoff Griffiths run, modelled on the Ed Finley and Sam Ulph docs. -->
 
 # Snapshot briefing
@@ -38,6 +40,21 @@ Runs before the call. `snapshot-production` runs after it. Output is two Google 
 7. Build both docs as HTML (`<h1>`, `<h2>`, `<b>`, `<table>`) and upload with contentMimeType `text/html` so they convert to Google Docs. Never markdown. Read one back to check the headings rendered.
 8. Reply with the folder link, the two doc links, and one or two lines on what to be careful of. Nothing else.
 
+## How it went briefing (the founding five feedback call)
+
+A second job for this skill: a two-page note ahead of each 30-minute "how it went" call. One Google Doc, `[Name]: How it went briefing`, saved in the guest's folder in `03 Clients - Internal`. Build as HTML like the others. Max two pages.
+
+Sources: the "Your Snapshot: how it went (Responses)" sheet (`1_ON-p1WUqSHJ5ZIR8ljhU-fwmjK1u-0iwXieGMpo-qY`), the guest's Your Snapshot form row, and the call plan in Drive ("Snapshot founding five: the how it went call", latest version). If the survey has not come in, work from the screengrabs Neil sends and say the answers are provisional.
+
+Order of the doc, always the same:
+
+1. Title, call day, time, Riverside, 30 minutes, when their form came in.
+2. **The agenda**, identical for everyone, as a table: 1 Open 0:00, 2 Headline 0:02, 3 What worked 0:05, 4 What to change 0:10, 5 What it's worth 0:17, 6 The video 0:22, 7 Close 0:28. Wording as in the Laura Heaton and Geoff Griffiths notes. Feedback first, video last (the invite lists the video first, so say so up front). Record from the first minute. Video: the three starters from the invite, second starter last if they flagged length, no feeding words, clear yes on the recording for clips, ask for two or three lines in writing. Close with no offer. "Every call" line: no price offer or quote, never call it coaching, leave anything heavy from their Snapshot form unless they raise it.
+3. Their answers, a compact table, quotes verbatim, typos kept. Flag an unusable ranking (two answers in one column) and anything not seen.
+4. What stands out, three or four bullets. Compare with the other guests' answers where it helps, and flag any contradiction in their own answers.
+5. Extra questions for them, each tagged to an agenda step.
+6. Price and next step, and one "Careful" line. Margin arithmetic only from pricing.md figures, labelled as not checked against Cost Model V10.
+
 ## Style
 British English. No em dashes. Double quotes. Plain words Neil would say to a mate. Every instruction should name a concrete moment or object from the guest's own answers, never a generic prompt.
 
@@ -49,3 +66,11 @@ British English. No em dashes. Double quotes. Plain words Neil would say to a ma
 
 ## Trial log
 - 2026-10-19, Geoff Griffiths: first run. The form notification email holds no answers, so the sheet is the source. Geoff mentioned a bereavement in an aside and said it fell outside the 12 months, so the prep sheet gives Neil a way to offer it once and let him choose.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.

@@ -3,6 +3,7 @@ name: referral-landing-page
 description: Builds or updates a family's forwardable /refer-[family] referral landing page for Me & My Old Man — scans their Drive session transcripts for approved-worthy stories and testimonials, drafts the consent HTML for family sign-off, and once approved, hands the copy deck + build brief to Lovable to publish. Also writes the Lovable copy deck on its own when consent is already in hand. Trigger when Neil says "referral landing page for [family]", "copy deck for /refer-[family]", "build the referral page for [family]", "refer page for [family]", "/refer-[family]", or after a client-handover call where a family consented to testimonials/stories being used. Distinct from client-handover, which runs the call itself and captures consent — this skill turns that consent into the actual page.
 ---
 
+<!-- v1.1 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.0 — 2026-09-25: built from Neil's existing Marsh/Pinkham/Normans/Mcmullan referral pages, which were hand-built one at a time. This skill systemises that same process. -->
 <!-- v1.1 — 2026-10-05: renamed from referral-page. Added the copy-deck-only path and the video vs text testimonial split, from the Beard build. -->
 <!-- v1.2 — 2026-10-05: every quote must speak warmly about the experience; video orientation check. From the Griffiths build. -->
@@ -76,3 +77,11 @@ Tell Neil: which page was built, where the HTML/copy-deck landed in Drive, what 
 ## Feedback loop
 
 If Neil corrects the copy, the design, the consent gate, or anything about how a page turned out, log it in `knowledge/lessons.md` the same turn and fold the fix back into this SKILL.md, per the CLAUDE.md skill feedback loop. Bump the version comment.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.

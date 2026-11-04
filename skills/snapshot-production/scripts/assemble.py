@@ -7,6 +7,7 @@ import subprocess,sys,json,os,glob
 SRC=sys.argv[1]; OUT=sys.argv[2]; CFG=json.load(open(sys.argv[3]))
 BASE=os.path.expanduser("~/Library/CloudStorage/GoogleDrive-neil@meandmyoldman.co.uk/Shared drives/Snapshot/01 Founding Five/03 Clients - Internal/")
 music=[f for f in glob.glob(BASE+CFG['name']+'/*') if f.lower().endswith(('.m4a','.mp3','.wav','.aac'))]
+if 'music' in CFG: music=[f for f in music if os.path.basename(f)==CFG['music']]  # Neil names the track when the folder holds more than one
 assert len(music)==1, f"expected one music file in the guest's Internal folder, found {music}"
 SONG=music[0]
 SD=os.path.expanduser("~/Library/CloudStorage/GoogleDrive-neil@meandmyoldman.co.uk/Shared drives/Editing/Music & Stings/New Stings Sep-26/")

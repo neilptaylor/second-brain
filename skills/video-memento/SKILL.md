@@ -10,6 +10,7 @@ description: >
   overlays) and embedded-captions (existing footage with captions) — a
   memento has no source footage, only stills and audio.
 ---
+<!-- v1.1 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.0 — 2026-09-25: Created from the first build, Vaughan Griffiths "The Privilege of Parenting", styled directly off the Saturday Buns & Routines reference card (Normans Mementos). -->
 <!-- v1.1 — 2026-09-25: Corrections from the Griffiths build review. (1) "Start with 1, 2, 3" meant those photos open the slideshow, not that the slideshow is only those photos — use every photo in the named folder unless Neil caps the count. (2) Deliver a WhatsApp-shareable file alongside (or instead of) the full-quality render; the raw HyperFrames render is 100-200MB+ and unshareable. (3) Title-card meta line must give the real recording month from the session, and must not repeat "Me & My Old Man" a second time (the kicker already says it) — drop any "A Me & My Old Man Recording" style line entirely. -->
 <!-- v1.2 — 2026-09-25: Second correction pass, same Griffiths build. (1) Fixed generic aspect-ratio "buckets" (landscape/portrait/wide boxes) crop real content — faces, chins, heads lost at the frame edge on several photos. Size each photo's frame to ITS OWN aspect ratio instead; see "Photo frame sizing" below. (2) A photo can be rotated even when the user didn't flag it — always eyeball every photo before locking the sequence, not just the ones named as sideways. (3) When Neil says "remove photo X, end on the previous one instead", the fix is to drop it from the source list and let the timing regenerate (previous photo's scene now runs to the end) — don't just delete the scene and leave a gap or truncate the audio. -->
@@ -239,3 +240,11 @@ Confirm it's the right folder by reading its Drive ID
 gives. Copy the compressed file, named with the memento title as the family
 sees it (e.g. `A Pony Called Spoon.mp4`), not the project slug. Never save
 before he approves it.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.

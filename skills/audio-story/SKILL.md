@@ -11,6 +11,7 @@ description: >
   waveform and word-synced captions. Distinct from talking-head-recut and
   embedded-captions, which both start from video footage, not audio alone.
 ---
+<!-- v1.1 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.0 — 2026-09-25: Created from the first build, Vaughan & Sue Griffiths "A Date, No Cake & A Proposal" (Love Letters, Coffee & Cake / famous no-proposal story), built as the audio-only companion to the existing video-memento of the same clip. Reused the memento's exact title/end-card style (cream #f6efe1, charcoal #2d2926, rust #bf5700, Playfair Display + Inter) for brand consistency across the two formats. -->
 <!-- v1.1 — 2026-09-25: Neil rejected the first waveform treatment — a scrolling "conveyor belt" of bars sliding past a fixed centre playhead. Two corrections: (1) it read as constant motion with no felt link to the voice; (2) it was one flat block of solid rust, no shading. Replaced with a fixed mirrored equalizer (see "Building the waveform" below) — bars stay in place and spike up/down with real per-instant loudness, sit flat at true silence, and shade through a tan→rust colour tier by energy rather than one solid colour. Offered Neil 3 quick animated mockups (equalizer / breathing orb / radial pulse) before rebuilding, rather than guessing — he picked the equalizer. Worth doing that side-by-side step again for future style calls; it's cheap and avoids a second render/review cycle. -->
 <!-- v1.2 — 2026-09-25: Same build, second correction pass — captions felt misaligned with the audio and too rushed. Two fixes: (1) one-line chunks (~7 words) were too short-lived; regrouped to ~13-word, two-line chunks so each caption holds long enough to actually read. (2) The real misalignment cause was trusting each chunk's own last-word `end` timestamp to decide the fade-out — Whisper's per-word end times bake in trailing silence and drift, so a caption could hang past or cut before the words actually being spoken. Fixed by holding each caption until the NEXT chunk's `start` time instead (minus a small gap) — anchoring every transition to a real, spoken timestamp rather than an unreliable `end` value. See "Getting a transcript" and "Sync pattern" below. -->
@@ -185,3 +186,11 @@ ffmpeg -y -i "<raw render>.mp4" -vf "scale=1080:1920:flags=lanczos" \
   "<slug>_whatsapp.mp4"
 ```
 Send the compressed file to Neil by default; keep the raw in `renders/`.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.

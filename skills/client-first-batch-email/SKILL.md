@@ -2,6 +2,7 @@
 name: client-first-batch-email
 description: Draft the "first batch of chapters is ready to listen" email a Me & My Old Man family gets partway through editing, once the first tranche of their audio documentary chapters is ready. Trigger on "draft the listening email for [family]", "first batch email for [family]", "chapters are ready, email the family", or when Neil shares a chapter/duration list (like a Riverside or editing tracker screenshot) and asks for the family email. Distinct from editor-briefing (internal, to the editor) and client-handover (end of project, consent/referral) — this is the mid-project "go and listen" email to the family itself.
 ---
+<!-- v1.1 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.0 — created 2026-09-28 -->
 
 ## When to use
@@ -68,3 +69,11 @@ Neil
 ## Delivery
 
 Create as a Gmail draft (never send outright — Neil always sends client-facing drafts himself after reviewing). Report back in one or two lines: which family, which chapters, and the draft link. No recap of the reasoning.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.

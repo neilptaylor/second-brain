@@ -23,14 +23,15 @@ Used by the editor-briefing skill's Step 7 (draft handoff email). Keyed by the
 - Email: studioabhi.pawar@gmail.com
 - Signs replies as "Abhi"
 - Style: "Hi Abhi," greeting. State family/session name + briefing link ("is
-  here"). Quote the rate below in USD (or GBP equivalent if that's what's
-  been used in a given thread — check recent thread history if unsure). If a
+  here"). Always quote the fee in GBP and link his rate card every time
+  (Neil, 3 Nov 2026): a 1hr Family Wrap-Up is £26, "per your rate card", with
+  the rate card Doc linked below. If a
   V1 deadline applies, state it. Close with "Please confirm receipt." Sign
   off "Thanks,\nNeil".
 - Rate card (fixed rate, per file):
   - 1hr Child Briefing: $25 / £19
   - 2hr Parent Life Story: $60 / £45
-  - 1hr Family Wrap-Up / Multi-Child 1hr Briefing: $25
+  - 1hr Family Wrap-Up / Multi-Child 1hr Briefing: £26 (set by Neil, 3 Nov 2026; the card itself shows $25)
   - 1h30 Family Wrap-Up: $30
   - Full card: https://docs.google.com/document/d/1qJ8EGHxS9LilcoWP6ksIYJUllT-CJ2ORqyVo1WElucA/edit
 

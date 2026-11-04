@@ -3,6 +3,7 @@ name: "weekly-action-plan"
 description: "Me & My Old Man daily and weekly planning skill. Runs in three modes: (1) SUNDAY EVENING — generates the full weekly plan from CRM and growth strategy; (2) WEEKDAY MORNING — generates a daily briefing with top 3 priorities and Gmail triage; (3) END OF DAY — ingests voice note transcript, logs what happened, sets tomorrow's priorities. Use this skill whenever Neil asks for his weekly plan, daily briefing, or wants to log end-of-day notes."
 ---
 
+<!-- v1.3 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.2 — 2026-07-15: Mode 1 template locked to April action-plan format (Real Talk, Done =, Stop List, Kill Switches, Scoreboard); sales calls = discovery calls -->
 <!-- v1.3 — 2026-07-17: Dashboard money tiles — cross-check Airtable Lead Status before reading a low Xero invoiced figure as "nothing billed"; some clients pay via Stripe and won't show cleanly in Xero yet -->
 <!-- v1.4 — 2026-07-17: Neil prefers the dashboard as a Cowork artifact, not a raw HTML file link. Moved to mcp__cowork__create_artifact / update_artifact with a fixed id ("mmom-mission-control") instead of the old claude.ai/code/artifact URL -->
@@ -374,3 +375,10 @@ A good daily briefing: Three actions. One "if you only do one thing." Inbox clea
 
 A good EOD log: The voice note is captured, the day is recorded, tomorrow has a clear number one.
 
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.
