@@ -21,6 +21,7 @@ Style, applies everywhere including plain chat replies:
 - British English, British spelling, pounds sterling.
 - No "nothing salesy" style disclaimers. The disclaimer is itself salesy.
 - Never name sales gurus or frameworks in client-facing drafts. Use the thinking, drop the label.
+- Say "passed" or "passed away", never "died" or "dead". Say "craft", never "cut", for what Neil does to a recording. Neil's own wording only, never alter a client's verbatim quote.
 - Google Docs are built as HTML (`<h1>`/`<h2>` for Title/Heading, `<b>` for bold, `<ul><li>` for lists), never as markdown text uploaded as plain text. Drive's plain-text upload renders `#` and `**` as literal characters on the page instead of formatting.
 
 Facts:
@@ -29,6 +30,8 @@ Facts:
 - Never write in Neil's voice without reading `knowledge/voice/VOICE_PROFILE_Neil_Taylor.md` first.
 - The A to D option labels are internal. Families see Hero Story, Family Documentary, Full Chorus.
 - Never invent, composite or embellish a family story. Every story used is real.
+- Families, hours and countries come only from the Total Hours, Families & Countries tracker (https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), mirrored in `knowledge/offer/business-stats.md`. Open the tracker before quoting any figure, never use one from memory, an old draft or a SKILL.md.
+- Any copy about Snapshot (any channel) starts by reading `knowledge/voice/VOC_Snapshot.md` in full and uses the guests' own words from it. Never invent a Snapshot quote.
 - Never invent a client name, a date, a number or a testimonial. If a fact is missing, ask.
 - Never fill an unclear brief with generic content. Ask Neil instead.
 
@@ -50,6 +53,7 @@ Facts:
 |---|---|
 | Anything in Neil's voice | `knowledge/voice/VOICE_PROFILE_Neil_Taylor.md` |
 | Customer language, objections, pain | `knowledge/voice/VOC_Intelligence_System.md` |
+| Anything about Snapshot | `knowledge/voice/VOC_Snapshot.md` |
 | Quoting, proposals, packaging | `knowledge/offer/pricing.md` |
 | Sales calls and objection handling | `knowledge/offer/sales-call-scripts.md` |
 | Identity, beliefs, positioning | `README.md` |

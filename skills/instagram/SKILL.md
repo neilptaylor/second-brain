@@ -2,6 +2,8 @@
 name: instagram
 description: "Create Instagram content in Neil Taylor's voice for Me & My Old Man. Use this skill whenever Neil asks to write, draft, create, or brainstorm Instagram content — including Reel scripts, carousel posts, captions, or DM copy. Also trigger when he shares a topic, story, or idea and wants it turned into Instagram content, or when he mentions 'Reel', 'carousel', 'caption', 'DM', 'IG', or 'Instagram'. If he says 'make this into a Reel' or 'write a carousel about X', this is the skill to use."
 ---
+<!-- v1.3 — 2026-11-04: Snapshot copy must read knowledge/voice/VOC_Snapshot.md first (Neil). -->
+<!-- v1.2 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.1, 2026-09-23: lifted the ban on "snapshot". Snapshot is now a product name, so the word is fine to use. -->
 
 # Instagram Skill — Neil Taylor / Me & My Old Man
@@ -278,3 +280,15 @@ If yes: deliver it.
 If no: find the specific domestic detail that's missing and add it. That's always the fix.
 
 Specifically: if there's no dishwasher, no twelve-minute phone call, no fluffy tufts of hair — there's no Neil yet. Swap the vague for the specific. Trust the scene.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.
+
+## Snapshot copy
+
+Any copy about Snapshot (a post, email, page, slide, carousel, pitch, newsletter line, DM) starts by reading `knowledge/voice/VOC_Snapshot.md` in full. Use the guests' own words from it, verbatim and attributed, for why they did it, who it is for, the price and length feedback, and how they describe it. Never invent a Snapshot quote, and never use a guest's words in client-facing copy without Neil's yes on that quote.

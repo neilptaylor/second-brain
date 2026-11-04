@@ -2,6 +2,8 @@
 name: hustle
 description: "Neil's one skill for every follow-up he owes, in two halves. SALES / LEAD GEN (prospects in the Airtable CRM, the chase ladder, LinkedIn Asking Engine DMs, calls, proposals, lapsed re-opens) and NETWORK (referrals, clients' testimonials and referral pages, PR and press, partnerships, collabs, events, old-pals replies, connectors). Runs a cross-source sweep of Airtable, Gmail, Trello and Calendar, then returns who needs what, what stage they are at and a draft. Invoke with 'hustle' or '/follow-ups'. Also use for 'who's due', 'run the pipeline', 'follow-ups today', 'what's outstanding', 'cleanse the list', 'who's gone quiet', 'what do I send', 'chase [name]', 'nudge', 'park it', 'go/no-go', 're-open [lead]', 'referral ask', 'thank you email', 'welcome email for [new client]', 'WhatsApp voice note for', 'LinkedIn outreach', 'today's five', 'PR chase', 'pitch [journalist/outlet]', 'events I should apply to', 'chase [organiser]', or any DM, pitch or press message. Replaces the old follow-up and sales-hustle skills."
 ---
+<!-- v2.3 — 2026-11-04: Snapshot copy must read knowledge/voice/VOC_Snapshot.md first (Neil). -->
+<!-- v2.2 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v2.1, 2026-10-28: cards live on the M&MOM board (This Week / Backlog), not the Inbox; Airtable gets Last Action, Last Action date, Next Action Date, Next Line every run. Neil: "i can't see them. make updates in to airtable". -->
 <!-- v2.0, 2026-10-28: one open Trello card per live person, Last contact rebuilt from Gmail/screengrabs every sweep, morning queue first, Last Action written back to Airtable. Neil: missed chases on Dougie and Petts (London Welsh) because Airtable showed no last contact or next date. -->
 <!-- v1.1, 2026-10-21: sweep step 3 now checks Gmail Sent before asking whether a Trello card went. Neil: "Dont ask me on katy evans, check gmail!!" -->
@@ -103,3 +105,15 @@ Every parked Sales lead also gets a Google Calendar reminder at 9am on its date,
 - Quote an exact figure or TARGET in a message (a range, only when asked, is fine), or apologise for a number.
 - Write a closing line that claims a decision the other person is making.
 - Log a correction late: when Neil corrects output from this skill, log it in `knowledge/lessons.md` the same turn and edit the right file in this folder.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.
+
+## Snapshot copy
+
+Any copy about Snapshot (a post, email, page, slide, carousel, pitch, newsletter line, DM) starts by reading `knowledge/voice/VOC_Snapshot.md` in full. Use the guests' own words from it, verbatim and attributed, for why they did it, who it is for, the price and length feedback, and how they describe it. Never invent a Snapshot quote, and never use a guest's words in client-facing copy without Neil's yes on that quote.

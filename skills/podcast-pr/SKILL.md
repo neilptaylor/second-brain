@@ -1,10 +1,12 @@
 ---
-name: mmom-podcast-pr
+name: podcast-pr
 description: "Me & My Old Man podcast and PR engine. Use this skill whenever Neil is pitching himself to a podcast, journalist, or newsletter; preparing for a recorded appearance; or repurposing an appearance afterwards. Triggers: 'podcast outreach', 'pitch me to', 'guest brief', 'prep for [show/host]', 'I'm on [podcast] next week', 'PR email', 'journalist', 'press', 'two-pager', and after an appearance: 'turn this episode into posts', 'repurpose the podcast', 'clips from the interview', 'newsletter featuring the episode'. One skill for the whole loop: get booked → show up sharp → squeeze every drop afterwards."
 ---
 
 # MMOM Podcast & PR Engine
 
+<!-- v1.3 — 2026-11-04: Snapshot copy must read knowledge/voice/VOC_Snapshot.md first (Neil). -->
+<!-- v1.2 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.1 — 2026-09-22: Replaced hardcoded families/hours figures with a pointer to knowledge/offer/business-stats.md, the new single source of truth (updated by new-client each time a client is won). -->
 
 Podcasts are Neil's highest-leverage channel: one hour of him talking naturally produces a month of content in his real voice. This skill runs the full loop in three modes. Detect the mode from context; ask if unclear.
@@ -117,3 +119,15 @@ Don't force this step — a show with no distinct audience angle doesn't need a 
 - Neil pitches as a peer with a story, never as "a founder disrupting the memoir space".
 - One ask per message. One plug per episode.
 - Always sense-check any pricing or offer figures against the most recently dated VOC/offer doc before including them in a brief — don't carry forward a figure from an older brief without checking.
+
+## Track-record numbers
+
+Families, hours and countries come from the [Total Hours, Families & Countries tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), copied into `knowledge/offer/business-stats.md`. Never quote them from memory, from an old draft or from a figure written in this file. Open the tracker, compare it with business-stats.md, and if they differ tell Neil before using either.
+
+## Word choices (Neil, 2 Nov 2026)
+
+In anything written as Neil, say "passed" or "passed away", never "died" or "dead": "died" is too confronting. Say "craft", never "cut", for what he does to a recording: the work is craft, art and connection, and "cut" sounds forensic and clinical. This is Neil's own wording only. Never alter a client's or prospect's verbatim quote, and an editor brief may still say "cut" for a literal edit.
+
+## Snapshot copy
+
+Any copy about Snapshot (a post, email, page, slide, carousel, pitch, newsletter line, DM) starts by reading `knowledge/voice/VOC_Snapshot.md` in full. Use the guests' own words from it, verbatim and attributed, for why they did it, who it is for, the price and length feedback, and how they describe it. Never invent a Snapshot quote, and never use a guest's words in client-facing copy without Neil's yes on that quote.

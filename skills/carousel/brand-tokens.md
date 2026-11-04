@@ -1,6 +1,6 @@
 # MMOM brand tokens for Paper
 
-Shared reference for the `mmom-carousel` and `mmom-visual` skills. Pulled directly from `~/.claude/proposal-system/proposal-light.css` — the same light/cream system used in proposals — so carousels, visuals, and proposals all look like one brand.
+Shared reference for the `carousel` and `visual` skills. Pulled directly from `~/.claude/proposal-system/proposal-light.css` — the same light/cream system used in proposals — so carousels, visuals, and proposals all look like one brand.
 
 Always read [Neil's voice profile](/Users/neiltayloradmin/Library/CloudStorage/GoogleDrive-neil@meandmyoldman.co.uk/My%20Drive/Mega%20Claude%20Cowork/About%20Me/VOICE_PROFILE_Neil_Taylor.md) before writing any copy that goes on a slide — banned words, tone, "we" not "you", etc. all apply here exactly as they do in proposals and posts.
 
