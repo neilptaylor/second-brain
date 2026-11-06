@@ -75,7 +75,7 @@ Confirmed by Neil 22 September 2026. Anchor means the struck-through "usually" p
 
 **Snapshot is priced at £300.** Neil settled this on 22 September 2026 after seeing the margin. At 1.5 hours of session time plus an hour of his own editing, full cost is £145. £250 would have given 42.0%, under the 50% minimum. £290 is the exact floor. £300 gives **51.7%** and is the clean number. The £750 anchor stays.
 
-**Snapshot delivery terms, set by Neil 29 September 2026.** The deliverable is about an hour of edited audio, back within 7 days. Always say "within 7 days", never "a week" or "three working days". Video is an add-on at £50. That clears the 50% minimum only if the video takes an hour or less of Neil's time at the £25/hr ops rate. If it regularly takes two, the price should be £100. The "handful of short video clips" is no longer promised. The referral reward is still a free Snapshot (£750 anchor) for the referrer, and the £50 charity donation stays.
+**Snapshot delivery terms, set by Neil 29 September 2026.** The deliverable is about an hour of edited audio, back within 7 days. Always say "within 7 days", never "a week" or "three working days". Video is an add-on at £50. That clears the 50% minimum only if the video takes an hour or less of Neil's time at the £25/hr ops rate. If it regularly takes two, the price should be £100. The "handful of short video clips" is no longer promised. The referral reward is still a free Snapshot (£750 anchor) for the referrer, and the £50 charity donation stays. SUPERSEDED 6 Nov 2026: no charity donation, referral rules in christmas-2026-offer.md.
 
 **Snapshot founding five: £99, set by Neil 2 October 2026.** The first five Snapshot buyers pay £99, video included, in return for a 30-minute feedback call (a 2-minute video testimonial plus 20 minutes of feedback). They also commit to a 30-minute pre-session form and the 1.5-hour session within two weeks of saying yes. The offer closes Friday 16 October 2026 or when five are booked. This is below the £145 full cost, so treat it as marketing spend and cap it hard at five. The public price stays £300, with video at £50 extra. The deliverable is framed as "the story of your year": about an hour, fully produced, audio and video. Parked idea: an annual Snapshot recorded the week before the client's birthday and delivered on the day. It is teased in the drip only, and is not for sale until the founding five have been delivered.
 
@@ -89,16 +89,19 @@ Confirmed by Neil 22 September 2026. Anchor means the struck-through "usually" p
 
 ## Snapshot, set by Neil 4 November 2026 (supersedes every Snapshot figure above)
 
-From the founding five feedback (Laura, Sam, Geoff, Emma). Full working: Drive `Snapshot/01 Founding Five/04 Testimonial, Feedback & Referral/Snapshot: proposition and pricing (4 Nov 2026)`.
+Full working: Drive `Snapshot/01 Founding Five/04 Testimonial, Feedback & Referral/`, "Snapshot: proposition and pricing V3" and "feedback analysis V3" (5 Nov 2026). The V2s are in that folder's `old/` subfolder, marked SUPERSEDED.
 
-- **Shape:** one hour, not 1.5. A 5-minute prep video goes out with the form. Quick-fire round moves out of the hour. Neil's questions stay in the edit by default, "just my voice" on request.
-- **Deliverable:** about 45 minutes of crafted audio, three short video clips (one is the photo of the year), the transcript, within 7 days. Clips are included, the £50 video add-on is dropped.
-- **Full cost: £100** (1 session hour at £80, production through Claude at £20). Cost Model V10 Bolt-Ons row 8 and the Snapshot tab still show 1.5 hrs, £145, £300: not yet updated.
-- **A Snapshot: £249**, 59.8%.
-- **One for you, one to give: £399** for two, the second as a gift card with the friend's name on it, 14 days to book. 49.9%, £1 under the floor (£400 clears). Neil to confirm the exception.
-- **Every year: £199 a year**, offered at delivery only, not as a headline. 49.7%, £1 under the floor (£200 clears). Neil to confirm the exception.
-- **Free with a documentary booked by 31 December** (/christmas).
-- Not settled: rollover credit toward a documentary, Front Row figures on the new cost.
+- **Shape (locked):** one hour, a prep video with the form (tech check, what Snapshot is, how the hour runs), quick-fire five minutes on an on-screen timer, three clips (one is the photo of the year), about an hour of audio, transcript, within 7 days, then a 15-minute check-in to hand it over.
+- **Interview and edit (Neil, 5 Nov 2026, after Emma and Geoff's feedback calls):** Neil's own voice stays in, short questions, guests no longer repeat the question back. Every audio opens with the same one-minute prologue in Neil's voice, recorded once. No change to cost or price. Emma's price answers (£150, too much at £199) are logged as a data point, not acted on. Working in "Snapshot: proposition and pricing V3".
+- **Full cost: £120** (1.25 session hrs at £80 including the check-in, 0.8 ops hrs at £25). Cost Model V10 Bolt-Ons row 8 updated 4 Nov.
+- **Two prices only.** A Snapshot **£249** (51.8%). **Any one after that, for you or to give: £199** (39.7%; 49.7% if the check-in counts as selling time). On the page: "A Snapshot £249. Add one to give, £199." No named bundle, no yearly plan, no direct debit. Month 11 reminder email, they pay £199 when they book.
+- **Personalised gift card:** a coupon the guest forwards, one card per named friend, with a QR code. Friend gets **£30 off** (pays £219, 45.2%). The guest pays nothing and gets nothing back. Valid one month. No code: a reduced-price payment link on an unlisted page. (Founder's Five were told everyone else's friends get £15, so they feel special. Neil's choice, 4 Nov. In practice it's £30 for all.)
+- **Founder's Five (all six), set 4 Nov:** their next one or one to give is **£199**, same as everyone, paid when they book. Their gift cards give friends **£30 off** (£219, 45.2%) until **Tuesday 1 December 2026**, No codes: friends pay through an unlisted page, /snapshot-f5k, with a £219 Revolut link (https://checkout.revolut.com/pay/80476132-2dd7-4e18-9f5c-96d07029f3d6) and a "who sent you" field. Page brief in scratch/snapshot-2026-11-04/06; not built yet, Lovable out of credits 4 Nov. The Stripe test codes are unused. Documentary: £249 off until 31 January 2027, via the discovery call (calendly.com/meandmyoldman/30min-family-story-discovery-session).
+- **2 Snapshot Bundle £399, set by Neil 5 Nov 2026:** two Snapshots, one for you and one with a name on the card to give, as on /christmas. Effectively £150 for the second, under the 50% floor. Not yet margin-checked against Cost Model V10.
+- **Rollover (everyone else):** book a parent's documentary within a month of the Snapshot, the full £249 comes off.
+- **Free with a documentary booked by Wednesday 23 December 2026**, for everyone including referred friends (changed 6 Nov from 31 December). Full Christmas and referral rules: `knowledge/offer/christmas-2026-offer.md`.
+- Dropped: "just my voice" +£30 (Neil's questions stay in, the option isn't offered), the £459 pair, £229 yearly, giver rewards. Front Row parked.
+- Snapshot is the low-ticket way into the documentary. Keep Neil's time on it to the hour, the review and the check-in.
 
 ## Price band rules
 
