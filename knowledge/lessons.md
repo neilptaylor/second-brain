@@ -587,3 +587,5 @@ A lapsed lead who has said no to recording their parent (Adrian Gregory, Rupert 
 [2026-11-10] CORRECTION (proposal, Petts V3→V4, Neil): add Prepare / Share / Listen / Reflect stages to the approach slides; drop the "For everyone" arrow; core box must sit in the same place on slides 6 and 7; the options table mentioned Mementos before the deck had explained it. | RULE: proposal skill v4.1.
 
 [2026-11-10] CORRECTION (proposal, Petts V4, Neil): stage bars belong under the graphics, not above. | RULE: proposal skill v4.1, stage row sits under the core box.
+
+[2026-11-10] SKILL (proposal v4.2, Neil): consolidated the slides 5 to 8 layout and the bonuses approach from the decision paper into one house-template section, Petts V4.

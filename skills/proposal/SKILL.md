@@ -13,6 +13,7 @@ description: Generates a personalised Me & My Old Man sales proposal HTML file f
 
 <!-- v3.1 — 2026-09-29: Snapshot taken out of proposals entirely, per Neil. It is offered at handover (referral reward) and via the Past Clients drip, never on a deck. -->
 
+<!-- v4.2 — 2026-11-10: one house-template section (Petts V4): slides 5 to 8 four-stage build, slide 9, bonuses policy from the decision paper, next steps, PDF check. Replaces the Petts V2 to V4 rule blocks. -->
 <!-- v4.1 — 2026-11-10: Prepare / Share / Listen / Reflect stage labels on every approach slide; no over-arrow; options row says "A bonus, shown on the next page". -->
 <!-- v4.0 — 2026-11-10: bonuses not extras (Mementos and grandchildren never priced, V10.14 D prices); over-arrow stops on the core's top edge; Listen back stage between core and wrap-up; Mementos as the bonus slide; next steps four lines. -->
 <!-- v3.9 — 2026-11-10: Petts V1→V2. Reflection guides left of the children with an arrow over to the core; decision point and small grandchildren on one slide; options as a tick/dash table; Mementos slide from Raf V5; hours from the tracker's Total row every time. -->
@@ -29,35 +30,55 @@ You generate a bespoke 6–12 slide HTML sales proposal for Neil Taylor's family
 
 ---
 
-## Bonuses, not extras (Neil, 10 Nov 2026, overrides every older extras rule below)
+## House template, from 10 Nov 2026: Petts V4
 
-- **No priced extras on any deck.** One all-in price per option, from `pricing.md` (D now £4,200 one parent, £8,200 two parents, V10.14).
-- **Grandchildren voice notes** are included wherever there are grandchildren, in every option, mentioned lightly and never priced. A ✓ row on the options table, and a short line on the approach slide. Never a separate grandchildren pricing slide.
-- **Mementos is the bonus on the top option.** Options table row "Bonus: Mementos Package" (– for lower options, ✓ for the top). Then the next slide is the bonus slide, directly after the options and before the guarantee: header "And with [top option], a bonus.", the three Raf V5 tiles, "1 montage memento, 3 waveform mementos, for Dad, and the same for Mum", £299 large, "per parent, all in. Yours free with [top option], until [price-hold date]." The bonus expires with the price hold.
-- Template: `20261110 Jonathan Pettemerides/20261110 Jonathan Pettemerides Proposal V3.html`.
+Build every new deck from `03 Sale/02 Sales Call/20261110 Jonathan Pettemerides/20261110 Jonathan Pettemerides Proposal V4.html` (and its PDF). Copy its CSS, markup and the two small scripts before `</body>` (stage labels, `data-stage`). These rules override anything older below.
 
-## Rules from the Petts V4 (2026-11-10)
+### Approach slides: the four-stage build (slides 5 to 8)
 
-- **Stage labels on every approach slide**, in one row under the graphic (30px below the core box), each a small peach caps label under a thin line spanning its part: **Prepare** (reflection guides, plus the children once they appear), **Share** (the dashed core box), **Listen** (the headphones, "Listen back"), **Reflect** (the family wrap-up). Show only the stages the slide has: the core slide has Share and Listen; the reflection guides slide adds Prepare; the children slides have all four. Built by the stage script in Petts V4 (`data-stage` attributes).
-- **No "For everyone" over-arrow.** Too much graphic. (Replaces the Petts V2/V3 arrow rules.)
-- **The core box sits in the same place on every approach slide.** On the reflection guides slide the guides box sits at the far left, where it sits once the children arrive, with a long arrow to the core.
-- **Options table never names a bonus before it is explained.** The bonus row reads "A bonus, shown on the next page" (– / ✓). The bonus slide then explains it. Price first, then the bonus.
-- Template: `20261110 Jonathan Pettemerides/20261110 Jonathan Pettemerides Proposal V4.html`.
+The same graphic builds up over four slides. The core box sits in exactly the same place on every one, so only new pieces appear.
 
-## Rules from the Petts V3 (2026-11-10)
+| Slide | Shows | Stage bar underneath |
+|---|---|---|
+| 5 The core ("The part that never changes.") | Dashed core box: parent figures on strands of three 2hr bubbles (104px) → Listen back | Share · Listen |
+| 6 Reflection guides ("Nobody walks in cold.") | Guides box at the far left, long arrow → core → Listen back | Prepare · Share · Listen |
+| 7 Children together ("And here's where it gets interesting.") | Guides box → children in one large circle (doc badge) → core → Listen back → Family wrap-up | Prepare · Share · Listen · Reflect |
+| 8 Children separately ("...and even richer.") | As 7, with each child in their own circle | Prepare · Share · Listen · Reflect |
 
-- **"For everyone" over-arrow** runs from the top of the reflection guides box and its arrowhead stops exactly on the top edge of the dashed core box. It never drops inside the box.
-- **Listen back stage** between the core box and the family wrap-up, on every slide that shows the wrap-up: a small headphones line icon, no box, label "Listen back", sub-line "At home, in your own time.", arrows either side. Make room by letting the core box size to its content (`.core{flex:0 1 auto}`), parents to the left, bubbles at 104px.
-- **Next steps: four steps at most, one short sub-line each.** No quotes on the next steps slide.
-- **Breathing room:** on two-column comparison text, break the second phrase onto its own line rather than let columns crowd; leave clear space above a quote.
+- **Reflection guides sit to the left of the children**, with a small arrow into them. Prepare covers both.
+- **Listen back:** a headphones line icon, no box, label "Listen back", sub-line "At home, in your own time.", small arrows either side. It sits between the core box and the wrap-up, never inside the box. The core box sizes to its content (`.core{flex:0 1 auto}`) with the parents to the left, to make room.
+- **Family wrap-up** sits under Reflect, sub-line "All four of you." (or however many).
+- **Stage bars go under the graphic**, in one row 30px below the core box: a thin peach line spanning each part, a small peach caps label under it. Only the stages that slide has.
+- **No over-arrows, no "For everyone" label.** Keep the graphic quiet.
+- One parent means one strand, never an empty second one. Siblings are drawn the same size, a sister with long hair.
+- "What that means" benefits on the right, top-aligned, one line each, building slide to slide (older lines greyed, the new one dark).
 
-## Rules from the Petts V2 (2026-11-10)
+### Slide 9: decision point, plus small grandchildren
 
-- **Reflection guides box, whenever children appear on an approach slide:** it sits to the LEFT of the children, with a small arrow into them, and a line with an arrowhead running over the top of the slide into the dashed core box, labelled "For everyone". The guides go to the parents and the children. Build it as in `20261110 Jonathan Pettemerides/20261110 Jonathan Pettemerides Proposal V2.html` (`.lead--rg`, `.over`, and the small positioning script before `</body>`).
-- **Decision point plus grandchildren on one slide** when the grandchildren are a small feature (one young child, voice notes only): together-or-separately on the left as a decision point with the buyer's own quote, grandchildren on the right with the figures kept and the copy cut to two lines. Never oversell a single toddler's voice note.
-- **Options slide is a tick/dash table** (copy `.otab` from Raf V5). Header is the plain choice in large type ("Together", "Separately") with the product name small underneath; never introduce Family Documentary or Full Chorus for the first time there in small print. Include a "What that gives you" row that says the benefit of the dearer option in words (each sibling heard in full, each parent given an hour all about them), the chapter difference, and one "All in" price per column. No copy repeated in both columns.
-- **Mementos slide copies Raf V5** (`.mp2`): montage memento tile, waveform memento tile, and the story clip tile. Right side: "1 montage memento, 3 waveform mementos", "for Dad, and the same for Mum", £299 large, "per parent, all in. Included with [top option]."
-- **Track record numbers:** open the Total Hours tracker every time and use the Total row (379.5 on 10 Nov 2026, so "375+"). Never reuse a figure from an earlier deck or business-stats.md.
+- Left: "Decision point", "Together, or one at a time?", two short cards (second phrase on its own line, so the columns breathe), the buyer's own quote with clear space above it.
+- Right: grandchildren, kept light when it is one or two young children: two lines of copy, the figures kept, "Included." Never oversell a toddler's voice note.
+
+### Pricing and bonuses (decision paper "Mementos and grandchildren, extras or bonuses", 10 Nov 2026)
+
+Policy, taken from the paper and Cost Model V10.14:
+
+- **No priced extras on any deck, ever.** Every option shows one all-in number from `pricing.md` (D now carries the bonuses: £4,200 one parent, £8,200 two parents).
+- **Price first, then the bonus.** Present the options and their prices, then reveal the bonus on its own slide. Never discount; add the bonus instead.
+- **Grandchildren voice notes** are included in every option where there are grandchildren. A ✓ row on the table, a light line on slide 9, never a price.
+- **Mementos is the bonus on the top option only.** It is what makes the top option the obvious pick, so it never goes on lower options.
+- **Bonuses expire with the price hold.** Always say the date.
+
+Slides:
+
+- **Options slide: tick/dash table** (`.otab`). Headers are the plain choice in large type ("Together", "Separately") with the product name small underneath and a "Recommended" tag on the one you'd pick. Rows: chapters, who is interviewed, "What that gives you" (the benefit of the dearer option in words: each sibling heard in full, each parent given an hour all about them), the included items as ticks, then **"A bonus, shown on the next page"** (– / ✓), then one "All in" price per column. Never name the Mementos before the bonus slide explains them. Price-hold date top right.
+- **Bonus slide, straight after the options:** "And with [top option], a bonus." Three tiles (montage memento, waveform memento, story clip). Right side: "1 montage memento, 3 waveform mementos", "for Dad, and the same for Mum", £299 large, "per parent, all in. Yours free with [top option], until [price-hold date]."
+- Then the guarantee, then next steps.
+
+### Next steps and numbers
+
+- **Four steps at most, one short sub-line each, no quotes on the slide.**
+- **Families, hours, countries:** open the Total Hours tracker every time and use its Total row (379.5 on 10 Nov 2026, so "375+"). Never reuse a figure from an earlier deck or `business-stats.md`.
+- **PDF:** print each slide as a 1920x1080 flex column, render every page to an image and check it before sending; check the HTML's div tags balance per slide, or later slides run together.
 
 ## Rules from the Raf Gomes V3 (2026-10-30)
 
