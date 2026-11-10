@@ -13,6 +13,7 @@ description: Generates a personalised Me & My Old Man sales proposal HTML file f
 
 <!-- v3.1 — 2026-09-29: Snapshot taken out of proposals entirely, per Neil. It is offered at handover (referral reward) and via the Past Clients drip, never on a deck. -->
 
+<!-- v4.1 — 2026-11-10: Prepare / Share / Listen / Reflect stage labels on every approach slide; no over-arrow; options row says "A bonus, shown on the next page". -->
 <!-- v4.0 — 2026-11-10: bonuses not extras (Mementos and grandchildren never priced, V10.14 D prices); over-arrow stops on the core's top edge; Listen back stage between core and wrap-up; Mementos as the bonus slide; next steps four lines. -->
 <!-- v3.9 — 2026-11-10: Petts V1→V2. Reflection guides left of the children with an arrow over to the core; decision point and small grandchildren on one slide; options as a tick/dash table; Mementos slide from Raf V5; hours from the tracker's Total row every time. -->
 <!-- v3.8 — 2026-10-30: no ring or free-Mementos box on the options slide; Mementos slide explains first, audiogram plus video-clip thumbnail; grandchild figure sizes. -->
@@ -34,6 +35,14 @@ You generate a bespoke 6–12 slide HTML sales proposal for Neil Taylor's family
 - **Grandchildren voice notes** are included wherever there are grandchildren, in every option, mentioned lightly and never priced. A ✓ row on the options table, and a short line on the approach slide. Never a separate grandchildren pricing slide.
 - **Mementos is the bonus on the top option.** Options table row "Bonus: Mementos Package" (– for lower options, ✓ for the top). Then the next slide is the bonus slide, directly after the options and before the guarantee: header "And with [top option], a bonus.", the three Raf V5 tiles, "1 montage memento, 3 waveform mementos, for Dad, and the same for Mum", £299 large, "per parent, all in. Yours free with [top option], until [price-hold date]." The bonus expires with the price hold.
 - Template: `20261110 Jonathan Pettemerides/20261110 Jonathan Pettemerides Proposal V3.html`.
+
+## Rules from the Petts V4 (2026-11-10)
+
+- **Stage labels on every approach slide**, in one row above the graphic, each a small peach caps label over a thin line spanning its part: **Prepare** (reflection guides, plus the children once they appear), **Share** (the dashed core box), **Listen** (the headphones, "Listen back"), **Reflect** (the family wrap-up). Show only the stages the slide has: the core slide has Share and Listen; the reflection guides slide adds Prepare; the children slides have all four. Built by the stage script in Petts V4 (`data-stage` attributes).
+- **No "For everyone" over-arrow.** Too much graphic. (Replaces the Petts V2/V3 arrow rules.)
+- **The core box sits in the same place on every approach slide.** On the reflection guides slide the guides box sits at the far left, where it sits once the children arrive, with a long arrow to the core.
+- **Options table never names a bonus before it is explained.** The bonus row reads "A bonus, shown on the next page" (– / ✓). The bonus slide then explains it. Price first, then the bonus.
+- Template: `20261110 Jonathan Pettemerides/20261110 Jonathan Pettemerides Proposal V4.html`.
 
 ## Rules from the Petts V3 (2026-11-10)
 
