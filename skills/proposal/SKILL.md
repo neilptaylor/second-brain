@@ -38,7 +38,7 @@ You generate a bespoke 6–12 slide HTML sales proposal for Neil Taylor's family
 
 ## Rules from the Petts V4 (2026-11-10)
 
-- **Stage labels on every approach slide**, in one row above the graphic, each a small peach caps label over a thin line spanning its part: **Prepare** (reflection guides, plus the children once they appear), **Share** (the dashed core box), **Listen** (the headphones, "Listen back"), **Reflect** (the family wrap-up). Show only the stages the slide has: the core slide has Share and Listen; the reflection guides slide adds Prepare; the children slides have all four. Built by the stage script in Petts V4 (`data-stage` attributes).
+- **Stage labels on every approach slide**, in one row under the graphic (30px below the core box), each a small peach caps label under a thin line spanning its part: **Prepare** (reflection guides, plus the children once they appear), **Share** (the dashed core box), **Listen** (the headphones, "Listen back"), **Reflect** (the family wrap-up). Show only the stages the slide has: the core slide has Share and Listen; the reflection guides slide adds Prepare; the children slides have all four. Built by the stage script in Petts V4 (`data-stage` attributes).
 - **No "For everyone" over-arrow.** Too much graphic. (Replaces the Petts V2/V3 arrow rules.)
 - **The core box sits in the same place on every approach slide.** On the reflection guides slide the guides box sits at the far left, where it sits once the children arrive, with a long arrow to the core.
 - **Options table never names a bonus before it is explained.** The bonus row reads "A bonus, shown on the next page" (– / ✓). The bonus slide then explains it. Price first, then the bonus.

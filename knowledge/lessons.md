@@ -585,3 +585,5 @@ A lapsed lead who has said no to recording their parent (Adrian Gregory, Rupert 
 [2026-11-10] DECISION + CORRECTION (proposal, Petts V2→V3, Neil): implemented the "extras or bonuses" decision paper: Mementos and grandchildren are bonuses, never priced; D LIST up £200 per parent (V10.14, pricing.md). Deck fixes: the "For everyone" arrow went inside the core box, it must stop on its top edge; add a Listen back stage (headphones) between the core and the family wrap-up; slide 9 was cramped; Mementos slide reframed as the top option's bonus; next steps cut to four, one sub-line each, no quote. | RULE: proposal skill v4.0.
 
 [2026-11-10] CORRECTION (proposal, Petts V3→V4, Neil): add Prepare / Share / Listen / Reflect stages to the approach slides; drop the "For everyone" arrow; core box must sit in the same place on slides 6 and 7; the options table mentioned Mementos before the deck had explained it. | RULE: proposal skill v4.1.
+
+[2026-11-10] CORRECTION (proposal, Petts V4, Neil): stage bars belong under the graphics, not above. | RULE: proposal skill v4.1, stage row sits under the core box.
