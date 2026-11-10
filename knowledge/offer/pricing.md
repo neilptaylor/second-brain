@@ -5,6 +5,17 @@ Sheet: `1vN5YckOTYgne0yppRkfm2jYBjPp1ff6ug8gWntLeS8k`
 
 This supersedes the Bronze / Silver / Gold tiers in `README.md`, and it supersedes the earlier £1,800 / £2,500 / £3,500 / £4,000 ladder.
 
+## Bonuses, not extras (Neil, 10 November 2026, supersedes every Mementos and Grandchildren price below)
+
+Decided from the decision paper "Mementos and grandchildren, extras or bonuses" (Drive, 10 Nov 2026). Cost Model V10.14.
+
+- **No priced extras on any deck.** Every option shows one all-in number.
+- **Mementos is a bonus with option D** (the top option of any grid): 1 montage memento and 3 waveform mementos per parent. Shown value **£299 per parent**, always "included", never charged. Explained on its own slide after the options. Cost £95 per parent, now inside the D price.
+- **Grandchildren voice notes are a bonus** wherever there are grandchildren, in any option. Mentioned lightly, never priced. Cost about £63 a family, inside D, absorbed in A to C.
+- **D LIST raised £200 per parent to carry them:** one parent £4,200 / £4,500 / £4,800, two parents £8,200 / £8,800 / £9,400. Margins at LIST 61.2% to 64.6%. D-2 floors £3,700 and £7,300.
+- **Bonus expiry:** the bonuses hold until the deck's price-hold date.
+- Exception: Petts (Pettemerides, 10 Nov 2026) was priced on the call at £6,600 / £7,800 before this change and stays there (62.7% at the new cost).
+
 ## The ladder, one parent (LIST, per parent)
 
 | Option | What they're buying | LIST | Standalone value |
@@ -12,7 +23,7 @@ This supersedes the Bronze / Silver / Gold tiers in `README.md`, and it supersed
 | A | Solo, no child interview | £2,400 | £7,000 |
 | B | Solo, buyer interviewed | £3,150 | £8,500 |
 | C | Children batched, one session | £3,350 | £11,000 |
-| D | Children individually, 2 children baseline | £4,000 | £13,000 |
+| D | Children individually, 2 children baseline, Mementos and grandchildren included | £4,200 | £13,000 |
 
 Option D adds £300 per child above the baseline of 2. Value uplift £1,000 per extra child.
 
@@ -23,9 +34,9 @@ Option D adds £300 per child above the baseline of 2. Value uplift £1,000 per 
 | A | 1 | £4,700 |
 | B | 1 | £6,200 |
 | C | 2 to 4 | £6,600 |
-| D | 2 | £7,800 |
-| D | 3 | £8,400 |
-| D | 4 | £9,000 |
+| D | 2 | £8,200 |
+| D | 3 | £8,800 |
+| D | 4 | £9,400 |
 
 Every two-parent LIST is exactly 2.5% off double the one-parent LIST, rounded up to the nearest £100. Say this to families: two-parent pricing includes a flat 2.5% multi-parent saving versus two separate documentaries.
 
