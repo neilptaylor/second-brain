@@ -2,6 +2,8 @@
 
 Paste as one message when the list is ready. Nothing here is sent yet.
 
+**Checked on the live site, 11 Nov:** 2, 3, 4, 7, 8 and 13 are live (/snapshot shows only the hero film and "snapshot-testimonial-montage-v2.mp4", £199; /christmas has "across their whole life" and "grown-up son or daughter", no slot line). 5 and 6 look done (both pages run "snapshot-christmas-hero-clean-audio.mp4"). 1 not checked. Still to paste: 9, 10, 11, then 14 to 18 if not already done.
+
 1. **/refer share message link.** In the share message used by the Email, WhatsApp and Copy the message buttons, replace https://www.meandmyoldman.co.uk with https://www.meandmyoldman.co.uk/?utm_source=referral&utm_medium=referral&utm_campaign=homepage&utm_content=client (UTM tracker H20). Keep the rest of the message exactly as it is. Update christmasReferral.shareUrl and its test to match.
 2. **/christmas, remove the slot line.** Delete "Christmas places: I'm recording 20 Snapshots before Christmas. After that, gift cards book from January." The card goes under the tree and recording happens in January, so a slot count makes no sense.
 3. **/christmas, Neil's note.** Change "either right now or the last seventy years" to "either right now or across their whole life". Not every parent is seventy.

@@ -126,6 +126,34 @@ Details in the first comment.
 
 ---
 
+## 9. You and Ed, "Is Neil doing this on purpose?"
+Reel: `neil-and-ed-1-on-purpose.mp4` (31s)
+
+Ed got to our call before I did.
+
+He'd already put his phone on airplane mode. So he just sat there. Waiting. Thinking.
+
+And wondered if I'd done it on purpose.
+
+I hadn't. But I'm keeping it.
+
+Details in the first comment.
+
+---
+
+## 10. You and Ed, a present for a 50th
+Reel: `neil-and-ed-2-a-50th-present.mp4` (53s)
+
+Ed's wife turned 50 this year. Lots of their friends are about to.
+
+His idea, not mine: nobody books an hour to look at their own life. But they'd love being given one.
+
+Christmas first. Then the 50ths.
+
+Details in the first comment.
+
+---
+
 **First comment (LinkedIn):** An hour to look at your year, in your own voice, for you and the kids. Gift cards for Christmas here: https://meandmyoldman.co.uk/christmas
 
 ---
