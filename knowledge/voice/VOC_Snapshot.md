@@ -10,6 +10,13 @@ Voice of customer for the Snapshot product only. Started 16 October 2026. The ma
 - Pain about their year goes in only when it explains why they want it captured.
 - Every Snapshot run adds to it: new quotes under the themes, a line in Patterns if something repeats, a row in the Source log.
 
+## How we describe it (Neil, 4 November 2026)
+
+It's about them, not Neil. Lead with their life, not "an hour with me".
+
+- Use: "An hour to take a snapshot of your life right now and capture your stories, in your voice, for you and for the kids who'll one day ask." (Neil, 4 Nov: "capture your stories, in your voice", not "crafted into your own voice".)
+- Avoid leading with "one hour with me", "I ask, you talk" or anything that makes Neil the subject. He can appear further down, in the how-it-works part.
+
 ## Why now
 
 - "why wait till you're 70 when you're like, you remember things, but you don't remember the actual finite details of living it in the moment" (Emma Fletcher, 09:58)
@@ -171,7 +178,9 @@ Voice of customer for the Snapshot product only. Started 16 October 2026. The ma
 
 ## After listening back: the feedback calls and survey
 
-Added 4 November 2026. What guests said once they had heard their edit. Sources: the "how it went" calls with Sam Ulph and Laura Heaton (Riverside transcripts, timestamps are the call's own) and the "Your Snapshot: how it went" survey. Geoff Griffiths and Emma Fletcher have a survey row only, no call yet. Laura's survey did not submit (the ranking question blocked her), so her answers come from the call. The opening five minutes of Laura's call are a private conversation and are not used.
+Added 4 November 2026, Emma and Geoff's calls added 5 November 2026. What guests said once they had heard their edit. Sources: the "how it went" calls with Sam Ulph, Laura Heaton, Geoff Griffiths and Emma Fletcher (Riverside transcripts, timestamps are the call's own) and the "Your Snapshot: how it went" survey. Laura's survey did not submit (the ranking question blocked her), so her answers come from the call. The opening five minutes of Laura's call are a private conversation and are not used. Riverside writes Geoff as "Jeff" in places; the quotes below keep Riverside's text except where it names him. On Emma's call Neil mentions in passing that she is his sister.
+
+**Decisions Neil took after the four calls (5 November 2026):** the session is 60 minutes; a video goes out beforehand with the tech check, what Snapshot is and how the hour runs; a templated one-minute prologue in Neil's voice goes at the front of every audio (Geoff's idea); Neil goes back to his normal interview style with his own voice in, short questions, no repeating the question back. Emma's price answers are a data point only, Neil is not acting on them.
 
 ### Value, and why it is deferred
 
@@ -191,6 +200,23 @@ Added 4 November 2026. What guests said once they had heard their edit. Sources:
 - "Talking about the photos of the year. I could just hear how happy I was and how much it mean to me" (Geoff Griffiths, survey)
 - "I think capturing some of the querks and family jokes" (Sam Ulph, survey)
 - "I really like how I describe the kids now. And I think they'll be really chuffed with that" (Laura Heaton, call 14:57)
+- "And listening back to it, I realised it was totally the right time, because I actually listened back to it whilst packing up my old house and... got super emotional" (Emma Fletcher, call 00:59)
+- "it just kind of it helped me sort of end that bit and move yeah kind of helped me move on" (Emma Fletcher, call 00:59)
+- "it felt like the wrong time because I was so busy, but actually it was totally the right time because those are the times that I think you try and forget because you think, no, that's too stressful, but actually those are the times you need to remember" (Emma Fletcher, call 02:28)
+- "Those are the points where you dig deep and you find more about yourself, I think, and how resilient you actually are." (Emma Fletcher, call 02:28)
+- "when I then listened back to it, I'd really forgotten all the things I'd said ... if I'd forgotten after a week what I'd said, you know, 20 years down the line, there's absolutely no way I'd remember." (Emma Fletcher, call 03:07)
+- "Those mornings that you have every single... feels like every single morning of the same conversation that you tell your children to get your shoes on, to get dressed ... You think, I'm never gonna forget that because I say it so often. But I absolutely will." (Emma Fletcher, call 04:22)
+- "the little details of how tricky it was to get them out of the house when they were eight, four and two. And I managed to add a bit of humour to it, which I know the children will love listening back to" (Emma Fletcher, call 04:22)
+- "Listening back to myself actually gave me strength. think the time I'm, the period of time I'm in right now seems very hectic, seems very like I'm failing and I'm dropping loads of plates, but actually, yeah, listening back to it made me realise that I'm not" (Emma Fletcher, call 24:55)
+- "obviously now they don't care what I'm thinking or feeling, but in the future I think they will." (Emma Fletcher, call 24:55)
+- "it was like listening to a podcast basically." (Emma Fletcher, call 08:11)
+- "it's an enjoyable thing to do. Because I think if you're talking, if you're sitting down and talking about yourself for that length of time in any other context, you're probably a bit of a lunatic" (Geoff Griffiths, call 00:21)
+- "I felt like I talked loads and I couldn't really remember what I had sort of said. So listening back was really interesting." (Geoff Griffiths, call 00:21)
+- "my favorite part of the deliverable for sure was the photo based element ... I could hear in my own voice when I was listening back about how amazing that time was." (Geoff Griffiths, call 38:32)
+- "I'm really excited about like my kids, for example, listening to that in the future because they're too young to really understand it and comprehend it at the moment." (Geoff Griffiths, call 38:32)
+- "You don't get the chance to talk about everything in such a detailed and in-depth way in day-to-day life." (Geoff Griffiths, call 39:16)
+- "certainly learned a fair amount about myself at the same time" (Geoff Griffiths, call 39:16)
+- "the reason I did this was because we had done the one with dad and I saw the value of talking through things and guided conversations." (Geoff Griffiths, call 37:45, the bridge from Me & My Old Man)
 
 ### Who it is for
 
@@ -201,6 +227,12 @@ Added 4 November 2026. What guests said once they had heard their edit. Sources:
 - "because we kept it so broad and because we did older stuff and current stuff, I could sense when I was listening to it, I'm gonna bloody love this when I'm older" (Laura Heaton, call 07:35)
 - "I am excited about how much more accessible it is. ... the children could literally sit down and listen to that and be absolutely fine and love it." (Laura Heaton, call 12:11 and 12:27, against her longer Me & My Old Man recording, which she has not yet played to them)
 - "Why wouldn't we just s take a video of each other and ask each other questions about our kids?" (Sam Ulph, call 17:58, quoting Tiff)
+- "I think I flipped between who I was doing it for ... that's the door that you walk through on the whole thing, isn't it? That's basically the big thing at the top of the exercise." (Geoff Griffiths, call 08:06)
+- "talking about River and Rapi, those two bits, I was like, that is amazing. Like that's what I want out this. And the other stuff was like, we talked about the work stuff. I like, don't care. ... My kids don't care about that." (Geoff Griffiths, call 07:30)
+- "if they tick the box of like, this is for me. I think everything that then follows ... is probably slightly different if they take the box off this is for my kids or for my wife" (Geoff Griffiths, call 08:36 and 09:04)
+- "if I did one where it was just about me and selling the business, I would want to do a whole separate one on my family, right? So like, I'd buy two." (Geoff Griffiths, call 09:24)
+- "If it was like family. I only really talked about twice. That was the thing I noticed." (Geoff Griffiths, call 19:54; Neil: "It's happened in all of them actually.")
+- "I didn't talk about Rafi being born. ... fuck, I've just missed the stuff." (Geoff Griffiths, call 20:24)
 
 ### Time, length and the hour
 
@@ -213,6 +245,16 @@ Added 4 November 2026. What guests said once they had heard their edit. Sources:
 - "It's time and it's, I'm cleaning hockey boots. I'm taking the kids to rugby." (Laura Heaton, call 32:25)
 - "I'm very much a no prepper in go great." (Laura Heaton, call 16:53, on a five-minute video beforehand; "I never want homework")
 - "if I'd been cold, never met you, I'd probably want the human interaction first." (Laura Heaton, call 17:22)
+- "It felt like 10 minutes, it didn't feel like an hour and half." (Emma Fletcher, call 03:07)
+- "the time of talking for an hour and a I mean, that's just whiz-by. That's just a cup of tea" (Emma Fletcher, call 03:07)
+- "if I spoke for an hour and half, I think an hour would be bit quick. But if you're taking me, I don't know how much of that hour and a half was you explaining the beginning bit." (Emma Fletcher, call 12:17)
+- "keeping it to an hour, it's a difficult, it's like right on the cusp, right? ... I think the key is that structure thing." (Geoff Griffiths, call 10:04)
+- "maybe it's like the first time someone does it, it's an hour and a half and then it's an hour because they understand the drill." (Geoff Griffiths, call 10:04)
+- "If I did it again, I would talk to you less. Right. I'd be like, because I'm trained." (Geoff Griffiths, call 10:50)
+- "I was like, [Geoff], stop talking. Like, [Geoff], we get it. Like, move on." (Geoff Griffiths, call 11:33, listening back)
+- Geoff on structure before the hour: "there's 12 months horizontally, and then the big areas of life vertically, and you just scribble. A bit like what Dad had to do for his." (call 02:56); "There's something to scaffolding basically to work with." (call 03:26); "the pre-form, the categories were, they're not my cat. They like your categories." (call 05:59); "you can't access the nuance with a radio button" (call 06:45)
+- Geoff on the playback: "it's like playing back the brief in a way. ... you've got one hour. So it's going to be 20 minutes on that, 10 minutes on that." (call 04:38)
+- Emma on the deep listening intro: "I think I'd say don't miss that out because it explains your silence. But I think it's quite good that I don't remember it because it's not about you and your stories, it's about me and my stories." (call 07:14)
 - Survey, "Say the session were one hour instead": Sam "Yes, an hour would be plenty", Geoff "Yes, an hour would be plenty", Emma "Probably, but it might feel rushed".
 - Survey, 90 minutes at the time: Sam "Too long, I was flagging by the end", Geoff "About right", Emma "It flew by, I could have kept going".
 - Survey, the edit's length (just over an hour): Sam "About right", Geoff "Too long, I drifted in places", Emma "About right".
@@ -229,6 +271,19 @@ Added 4 November 2026. What guests said once they had heard their edit. Sources:
 - "I think people who are more nervous or less used to it would prefer the interview style because you've got to have that in the back of your head whilst you're answering." (Laura Heaton, call 23:37)
 - "like if you'd done this with my dad or my mum, they might have been quite stressed by that." (Laura Heaton, call 24:10)
 - "I would put it in the person's court" (Laura Heaton, call 25:32, on offering both styles)
+- "I don't think it didn't lack anything because you weren't there. And I don't think it would necessarily add anything if you were." (Emma Fletcher, call 09:06)
+- "if it's easier for you not to do it, then don't do it. If it makes it easier to do it, then do it." (Emma Fletcher, call 10:50)
+- "If people found it awkward to say the sentence, how I felt was this, then ... obviously adding you in there asking the question." (Emma Fletcher, call 11:11)
+- "I think it's just quite an unnatural thing to do. ... I think it'd be better with the questions, because it just contextualizes it and it makes it feel a bit more ... normal." (Geoff Griffiths, call 00:21)
+- "I don't think you should be written out of it, in a way." (Geoff Griffiths, call 12:17)
+- "You remember someone having a two-way conversation." (Geoff Griffiths, call 12:47, on Emily's recording of his grandmother)
+- "maybe you record like a one time thing, that's an intro to what's going on." (Geoff Griffiths, call 13:24)
+- "you encapsulate the why ... Because again, that's the most powerful bit of the whole thing is why you're doing it." (Geoff Griffiths, call 13:47)
+- "all of it is about the context that's set at the beginning ... And that solves everything, in my opinion" (Geoff Griffiths, call 16:23)
+- "I don't think you need to write yourself out of it. ... the fact that you are in it is because someone's chosen to do something... Really nice and that's how it should be." (Geoff Griffiths, call 16:23)
+- "even if the intro is literally a one and done recording, so it's completely anonymized, but contextualized ... That separates you, right? You're in it, but you're not in it." (Geoff Griffiths, call 19:10)
+- Geoff on chapters: "you can basically have the questions as the chapters. But again, it's a format constraint" (call 16:23)
+- Neil's own reasons for going back (Emma call 09:20 and Geoff call 14:30): the silent style meant he could not bridge or reassure, felt less like empathising, and made him watch the clock; nobody asked for his voice to be taken out.
 
 ### Price and gifting
 
@@ -239,6 +294,15 @@ Added 4 November 2026. What guests said once they had heard their edit. Sources:
 - "pass this on to a friend and they get 20 quid off kind of thing. Those referral things work so well in our portfolio companies." (Laura Heaton, call 29:55)
 - "get one and one at a discount" (Laura Heaton, call 33:56, on a bundle: "three almost feels too much"; she would have made Edd do one)
 - "I would have forced it on him if it hadn't been this package" (Laura Heaton, call 34:25)
+- "I think 150 is probably what I would pay basically ... if I had more money then you know maybe I would gift someone something for 200 pounds" (Emma Fletcher, call 21:10). Data point only, Neil is not acting on it.
+- "I think I'm more likely to pay for it more, yeah, for myself. I'd pay more than for a gift" (Emma Fletcher, call 21:54)
+- "Maybe Chris, but would probably not a friend." (Emma Fletcher, call 22:05, on buying one for someone else)
+- "it's a very different thing to whatever else you get. So I think there's more of a premium there. ... You kind of have to do it to understand it." (Geoff Griffiths, call 26:42)
+- "it would be worth it on the right cadence ... it's essentially 20 quid a month, 18 quid a month, whatever. If you think about it as a subscription type thing." (Geoff Griffiths, call 27:33)
+- "I 100 quid, was like, yeah, obviously, let's do it. ... And I've drunk the Kool-Aid." (Geoff Griffiths, call 27:33)
+- Bundle: "I think that's a big leap if you haven't done one." "you've to take a chunk off it financially to make it worthwhile for someone to give you the money now." (Geoff Griffiths, call 32:33 and 33:30)
+- Gifting: "say like they've just sold their business ... Or they've been through a big thing" (Geoff Griffiths, call 34:35); "as a wedding gift ... the story of someone's relationship up to the point of getting married" (call 35:04); "big milestones ... decade birthday" (call 35:43)
+- "I was thinking about my schoolmates, I don't know how to start the conversation with them. ... How do I almost pitch it to them?" (Geoff Griffiths, call 33:58)
 
 ### How often, and what comes next
 
@@ -247,6 +311,10 @@ Added 4 November 2026. What guests said once they had heard their edit. Sources:
 - "it would be probably chapters in the kids' life, right? So I'd probably want to do this when, I don't know, Agnes is 15 and Arthur's 12, 13. And then maybe, you know, when Agnes leaves for uni" (Laura Heaton, call 30:27)
 - "I think this 100 % opens the door for the bigger package." (Laura Heaton, call 31:05)
 - "I would definitely like to do again in the year and every year. On my own or with you." (Emma Fletcher, survey)
+- "I'm planning to do it once a year myself, even if you didn't offer it ... yearly is probably pretty good or six months." (Emma Fletcher, call 22:13)
+- "I've set it for the October ... get the kids back to school, remember the summer that's just been" (Emma Fletcher, call 22:43)
+- "it would make more sense in February every year if it is my birthday. That kind of makes sense because it's an obvious point in time." (Geoff Griffiths, call 31:15)
+- "I was thinking back 12 months from October. was like, what's that? That's not a year." (Geoff Griffiths, call 31:15)
 
 ### The product itself
 
@@ -257,8 +325,54 @@ Added 4 November 2026. What guests said once they had heard their edit. Sources:
 - "does that recording take me immediately back to being in my house right now in terms of my life right now? No, because it's further stretched out" (Laura Heaton, call 10:28, on "Snapshot" as a name and the typical-weekend question)
 - Survey, production quality: Sam and Geoff "I noticed, it didn't matter", Emma "I didn't notice anything". Geoff: "My congestion!"
 - Sam on the jump cuts: "I think a lot of the jump cuts would have been solved by not having to repeat the question." (call 29:37)
+- Quick-fire, Emma: "you get people's actual honest response rather than a thought out thoughtful ... your personality comes out maybe a bit more in those quick thoughts" (call 13:25)
+- Quick-fire, Geoff: "the quick fire, I didn't think it was as good as the other stuff." (call 21:11); "an hour and 15 of listening ... and then at the end it's like, bang, bang, bang, bang" (call 21:33)
+- Clips: Emma had not watched any of them ("I listened to it, but I didn't do the video clips", call 15:42). Neil: "Someone else missed them as well." (call 19:27)
+- Photo clip, Geoff: "I love the photo ones, yeah, they were great. ... I would like the whole thing to have the photos" (call 23:36); "the whole audio with relevant photos would be lovely, a lot of work on all fronts" (call 23:49)
+- Transcript, Geoff: "I like the transcript. ... if you did one of these every year, and then in 20 years' time, you've got essentially a context layer to... Talk to Dad." (call 25:02 and 25:32)
+- Hearing himself, Geoff: "the edits is just getting more and more congested in my nose ... It's more me. It's like a me thing." (call 23:49)
 
-### Survey: structured answers
+#### Ed Finley's feedback call (11 November 2026)
+
+Riverside project "Ed Finley Snapshot Feedback", recording `01fc0e45-1aa7-49fd-a444-119ddceebb34`, 49:20. Guest track labelled "Ed". No survey row; his price answers were read out by Neil from the form at 28:06. Testimonial prompts at 43:59 to 47:02.
+
+**The experience**
+- "I like being in that moment of talking and reflecting and doing it. And I think it does take a while to kind of settle in." (call 01:14)
+- "there's a level of self consciousness which pops up ... Sometimes you're thinking, am I talking too much? ... have I moved off topic?" (call 01:42)
+- "there is that kind of liberation and freedom you get from just talking" (call 02:42)
+- "you are looking at yourself on the computer" (call 04:54); "if you can take the option away that the person isn't looking at themselves ... I think you'll become a bit more relaxed" (call 07:27)
+- On the wait before Neil joined, phone already on airplane mode: "is Neil doing this on purpose? but it was quite good ... just sitting there and just thinking and just going, right, I've shut everything down now." (call 08:50 and 09:50)
+- "I know what Neil's doing and it didn't quite work for me with repeating the question or kind of rephrasing the question." (call 11:41)
+- "the editing without you in it felt a little bit odd" (call 12:37); "your voice is really good so it's quite calm and relaxing ... I would have kept your voice in it." (call 13:30)
+- "it's about your connection ... sometimes you laugh because you think something's funny ... You're really good at building that rapport." (call 21:33)
+- Prompts: "having those sort of prompts and guidance sometimes can actually really, can really help" (call 04:10); a pre-agreed split would have "certainly would have helped rein it in and given it a bit more structure" (call 18:29). His split: a third kids, a third him, a third "fun, interesting stuff" (call 25:46).
+- Quick-fire: "I think you should definitely, definitely keep that in" (call 27:50); idea: a few at the start "so it relax" (call 27:04).
+- Listening back: "Better than I thought it would be." (call 19:06); "the quality of the recording ... was really good" (call 19:34)
+- What he was most glad to get down: "Talking about the boys" (call 22:31); "if you did this every year ... compare it year on year, like what stage you're at with the kids, because it goes so quickly" (call 22:58 and 23:30)
+- "it is living. You're just kind of out there doing it and, and you're making mistakes ... And it's good for them to hear it." (call 24:25)
+- Packaging: "when I downloaded the audio, it's just a kind of, all it is is just the play button" (call 41:08); "Like we all love packaging ... It can be half the present." (call 41:36)
+
+**Price**
+- Form: price guess without Founding Five "one fifty to two hundred pounds"; starts to feel too much at "two four nine" (Neil reading Ed's answers, call 28:06).
+- "it's something that you kind of do every year ... if the price becomes quite significant over that period of time, you're just like, well, that's quite expensive to do that every year." (call 28:42 and 29:10)
+- "what people see it, the receiving end at my end is an hour. ... But like the truth of it is it's got everything else that goes with it" (call 29:10)
+- "80 quid or a hundred quid or whatever it is for a spa or a massage is, is not cheap, right?" (call 32:48)
+- "if you just said, it's 200 quid once a year ... In reality, it's not, it's not a huge amount of huge amount of money for what you get" (call 34:11)
+- "is it something people would spend that money on themselves for or is it something is it more of a gift thing?" (call 34:39)
+- "It's something I would definitely do once a year, like with you. But as you say, I'm already bought into it" (call 35:00)
+- On 60 minutes: "an hour makes sense. Like an hour is a reasonable thing. People can fit an hour into the day." (call 39:41); "I agree with Sam on that" (call 42:21)
+- "there's got to be a real prompt to do it. and that's why maybe a gift is the other ... this would be a perfect gift for someone's 50th" (call 48:24)
+- "we're in that circle now ... lots of people in our friend, friendship group ... turning 50" (call 49:04)
+- "I guess it's just that price point ... But the recurring thing, the once a year, I, I like that" (call 47:02)
+
+**Testimonial takes (asked for, 43:59 onwards)**
+- "the best thing about this experience was having the time to reflect on life and the past year, which you don't often get to do. And it's really valuable and uplifting just to be able to think and reflect and have space and time to do that." (call 44:03)
+- "life's just so busy being a dad of three and married and working that you very rarely get to sit for a period of time and have that mindfulness and sort of reflection on life and then come away with something where you can listen back to it in the future as well as pass it down to the kids." (call 44:43)
+- "Since I've listened back to the snapshot, the thing that has stayed with me has been how quickly life goes and builds up pace, the older you seem to get. And having that ability to sit back for an hour to reflect on it is really valuable." (call 45:20)
+- "I really enjoyed the experience of sitting there in an unpressured space to be slightly self-indulgent about my life and those around me." (call 45:49)
+- "I can't wait to listen back to this in 10 years time and listen to my stulturing voice and relive the year that my wife turned 50 and we seem to be going a million miles an hour juggling everything but ... managed to take this time out to reflect on the year and listen to what we were actually going through because otherwise I'd have completely forgotten about it." (call 46:11 and 46:40)
+
+## Survey: structured answers
 
 | | Sam Ulph | Geoff Griffiths | Emma Fletcher | Laura Heaton |
 |---|---|---|---|---|
@@ -273,6 +387,8 @@ Added 4 November 2026. What guests said once they had heard their edit. Sources:
 | Who they would give one to | "A friend for Xmas or a parent. George, Bert of Leo" | Em | Chris | Thomas (call) |
 
 Geoff's and Emma's rankings are complete. Sam's are 3, 2, 1, 4, 5 in the survey's column order, Geoff's 1, 2, 5, 4, 3, Emma's 1, 5, 3, 2, 4.
+
+**Correction from the calls (5 Nov):** Geoff and Emma both ranked back to front (5 as best). Read the right way round, Geoff: the hour of audio 1, the video clips 2, the polish 3, the session 4, the deep listening chat 5 ("the audio was the most it was the best bit", call 22:50). Emma: the session 1, the polish 2, the hour of audio 3, the clips 4 (she had not watched them), the deep listening chat 5 ("So reverse it", call 15:18). So nobody ranks the deep listening chat first; two of three put it last. The Rank 1 and Rank 5 rows in the table above are as submitted, not as meant.
 
 ## Patterns across interviewees
 
@@ -289,6 +405,9 @@ Six interviewees so far, so these are leads to test, not patterns yet.
 - Ed adds a first: the quick round and Neil's closing chat were the fun, "it went really quickly". Worth testing as the proof point that it is not heavy.
 - Edd is the first to name his partner as a listener ("probably for Laura because we will each get a snapshot of what is going on in each other's heads"), and the first whose wish-I-could-ask is his wife. He also sets himself against his own father, who worked late every day ("Never got picked up by him from work"): the dad-who-is-there version, same pull as Sam and Ed.
 - Laura is the partner half of the pair: Edd named her as a listener and she, recorded six days later, describes the Snapshot as "a mini therapy session with a lovely memento". She is the first to name the mechanism of forgetting in the senses (a perfume that takes her back to her room at 12) and the first to say she has held back her Me & My Old Man recording from her children because the grandparents are getting older. Her listener is the children at 10 and 12, "what they will know about now".
+- After listening back (5 Nov, four calls): the guests forget what they said within a week (Emma, Geoff, Sam), and that is the proof of the value. Nobody asked for Neil's voice to be taken out; Geoff and Sam wanted the questions in, Emma and Laura did not mind either way. The deep listening chat is the least valued part once the rankings are read the right way round. Two of four missed or skipped the clips. Family gets crowded out by work and the year's events unless the hour is steered (Geoff; Neil: "It's happened in all of them").
+
+- Ed's call (11 Nov) makes it five of five who want Neil's voice in or do not mind. Ed is the third to put the ceiling at or under £249 (Emma £199, Ed £249; Sam and Geoff £299). His reason is new: a yearly thing gets judged as a yearly bill. He also names the gift as the trigger ("there's got to be a real prompt") and the 50th birthday as the next occasion after Christmas.
 
 ## Source log
 
@@ -301,5 +420,16 @@ Six interviewees so far, so these are leads to test, not patterns yet.
 | Edd Heaton | 23 Oct 2026 | Riverside "Edd Heaton | Snapshot", raw transcript in Drive `Snapshot/01 Founding Five/03 Clients - Internal/Edd Heaton/` | Founding Five. Guest track labelled "Edd". Aged 43, wife Laura, Agnes (12) and Arthur (10). Senior lawyer and managing director level at BT (12 years). Recorded the day he got back from Disneyland Paris. No direct mention of Me & My Old Man. |
 | Sam Ulph (feedback call) | 3 Nov 2026 | Riverside transcript `sam-ulph-snapshot-feedback.txt`, Drive `Snapshot/01 Founding Five/03 Clients - Internal/Sam Ulph/` (`1UYBosYjLlSdDDYO5HOdWX6K7G9hPH2F-`) | "How it went" call. Guest track labelled "Sam". |
 | Laura Heaton (feedback call) | 4 Nov 2026 | Riverside "Laura Heaton - Snapshot Feedback - transcript.txt", Drive `Snapshot/01 Founding Five/03 Clients - Internal/Laura Heaton/` (`1qKnZwNVa1SwKoAxmDDL6NxSNGVdy6fOw`) | "How it went" call. The first five minutes are a private conversation and are not used. Her survey never submitted. |
+| Geoff Griffiths (feedback call) | 5 Nov 2026 | Riverside "Geoff \| Snapshot Feedback" (project "Snapshot Feedback"), transcript `geoff-snapshot-feedback.txt`, 41:14 | "How it went" call. Guest track labelled "Geoff". Testimonial asked for at 37:23. |
+| Emma Fletcher (feedback call) | 5 Nov 2026 | Riverside "Emma \| Snapshot Feedback" (project "Snapshot Feedback"), transcript `emma-snapshot-feedback.txt`, tracks 25:56 | "How it went" call. Guest track labelled "Emma Fletcher". Recording runs on to 8:25:53 with nothing after 25:56. Testimonial takes at 00:59 to 05:54 and 24:55. |
+| Ed Finley (feedback call) | 11 Nov 2026 | Riverside project "Ed Finley Snapshot Feedback" (`6af44eeafa4485bda54a5e06`), recording `01fc0e45-1aa7-49fd-a444-119ddceebb34`, 49:20 | "How it went" call. Price: guess £150 to £200, too much at £249. Testimonial takes 44:03 to 46:40. |
 | Survey: Sam, Geoff, Emma | 2 to 3 Nov 2026 | Google Form "Your Snapshot: how it went", responses sheet `1_ON-p1WUqSHJ5ZIR8ljhU-fwmjK1u-0iwXieGMpo-qY`, three rows | Sam 2 Nov 21:51, Geoff 3 Nov 14:57, Emma 3 Nov 19:19. No row for Laura, Edd or Ed. |
 | Laura Heaton | 29 Oct 2026 | Riverside "Laura Heaton | Snapshot", raw transcript in Drive `Snapshot/01 Founding Five/03 Clients - Internal/Laura Heaton/` | Founding Five. Guest track labelled "Laura". Aged 43, husband Edd (also a Founding Five guest), Agnes (12) and Arthur (10). Runs tax products comms at work. Has done Me & My Old Man with her parents and brother. Neil's connection dropped several times, his track is in pieces, hers is complete. |
+
+## Approved testimonials
+
+- Sam Ulph, written only, no video, approved 4 Nov 2026: "I cried and I laughed and I thought it was really cool."
+- Laura Heaton, video OK: 50-second soundbite from her feedback call (35:52), in `04 Testimonial, Feedback & Referral`.
+- Emma Fletcher, Neil's picks for the landing page, 5 Nov 2026 (not yet cleared with Emma): "the school run" (feedback call 04:22), "gave me strength" (feedback call 24:55), and her original Snapshot testimonial ("that's exactly why I need to do it now... I can tell the story"). In `04 Testimonial, Feedback & Referral/Testimonial clips (for review)/`.
+- Geoff Griffiths, Neil's picks, 5 Nov 2026 (not yet cleared with Geoff): "why I did it" (feedback call 37:45, pauses removed) and "the photos, time and space" (38:32 joined to 39:57, ends "So it's great"). Same folder. Unused takes are in its `not used/` subfolder.
+- 5 Nov 2026: Neil approved all of the above, plus Emma's "the wrong time" and "forgotten in a week" clips, for /snapshot. Built in the Lovable preview the same day (copy deck v6, `scratch/snapshot-2026-11-04/03-copy-deck-snapshot-page.md`), not published. Emma and Geoff still to say yes.
