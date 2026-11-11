@@ -36,3 +36,5 @@ Paste as one message when the list is ready. Nothing here is sent yet.
 16. **/snapshot Questions, "How is this different from the family documentary?"** No change needed.
 17. **/christmas.** Snapshot card to £199 launch price with £249 struck through and the same "next 10, until Wednesday 23 December" line; remove the £399 pair and its button; one button "Give a Snapshot, £199"; add the refund line.
 18. **/snapshot-f5k.** £219 to £169 (keep £249 struck through), "Tuesday 1 December" to "Wednesday 23 December", swap in the new £169 Revolut link. [Neil: create the link.]
+
+**Sent 11 Nov, 16:40:** 9, 10 (seven Ed quotes), 11 and 15 went to Lovable in one message. Built in preview, not published. 15 needed nothing: "A one-minute introduction I record for you personally" already covers it. Old montage v2 removed from the CDN.
