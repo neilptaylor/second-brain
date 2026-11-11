@@ -15,13 +15,15 @@ Paste as one message when the list is ready. Nothing here is sent yet.
 
 Ed has not yet cleared any of these. Get his yes before pasting 9 to 12.
 
-9. **/snapshot and /christmas, "What people say" montage.** Replace "Snapshot testimonial montage v2" with v3, which adds Ed Finley (Geoff, Laura, Emma, Ed). [Neil: build v3 from Ed's clips 1 and 4, upload, add link.]
+9. **/snapshot and /christmas, "What people say" video.** Replace the current "What They Say" video with the new 96-second version, which adds Ed Finley (order: Laura, Emma, Geoff, Laura, Ed, Emma). Same poster style, nothing autoplays, preload metadata only. File: "20261111 Snapshot What They Say Video v2 - captioned (with Ed).mp4" in Drive `Snapshot & Xmas/03 Snapshot & Christmas Videos (9 Nov)/`, built 11 Nov. Supersedes prompt 4's montage. [Neil: upload to Lovable and drop the link here.]
 10. **/snapshot, pull quotes from Ed.** Add these as short text quotes, styled like the existing Geoff quote in "What you get", each with "Ed, dad of three" underneath:
     - Under the "Shorter than parents' evening" heading: "An hour makes sense. People can fit an hour into the day."
     - In "Why now", after the first paragraph: "How quickly life goes and builds up pace, the older you seem to get."
     - In "What you get", under the audio line: "Better than I thought it would be."
     - In "Questions", under "What if I don't know what to say?": "An unpressured space to be slightly self-indulgent about my life and those around me."
     - In "Close", above the button: "Otherwise I'd have completely forgotten about it."
+    - In "What it isn't", as the section's quote: "Having the time to reflect on life and the past year, which you don't often get to do."
+    - In "The bigger story" band, under the heading: "Something where you can listen back to it in the future as well as pass it down to the kids."
 11. **/christmas, gift card section.** Add one text quote from Ed: "I can't wait to listen back to this in 10 years' time and relive the year that my wife turned 50." with "Ed, dad of three" underneath.
 12. **/snapshot, price line under "A Snapshot, £249" (only if Neil says yes, see analysis V4).** Add a second line in smaller type: "£199 every year after." Reverses the 5 Nov call to keep it off the page.
 
