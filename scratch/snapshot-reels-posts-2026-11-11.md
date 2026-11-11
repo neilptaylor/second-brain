@@ -1,7 +1,6 @@
 # Snapshot reels: posts for Instagram and LinkedIn (11 Nov 2026)
 
-Eight reels, two per guest, in Drive `04 Testimonial, Feedback & Referral/Reels for Insta and LinkedIn (11 Nov, for review)/`. Each post works on both. LinkedIn: link in the first comment. Instagram: link in bio. Link: https://meandmyoldman.co.uk/christmas (Nov to Christmas rule). Nobody has cleared these yet: Ed, Emma and Geoff need a yes before anything goes out.
-
+Eight reels, two per guest, in Drive `04 Testimonial, Feedback & Referral/Reels for Insta and LinkedIn (11 Nov, for review)/`. Each post works on both. LinkedIn: link in the first comment. Instagram: link in bio. Link: https://meandmyoldman.co.uk/christmas (Nov to Christmas rule).
 ---
 
 ## 1. Ed, "I'd have completely forgotten about it"

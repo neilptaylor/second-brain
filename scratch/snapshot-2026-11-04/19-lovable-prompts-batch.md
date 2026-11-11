@@ -15,8 +15,6 @@ Paste as one message when the list is ready. Nothing here is sent yet.
 
 ## Added 11 Nov 2026, after Ed Finley's feedback call
 
-Ed has not yet cleared any of these. Get his yes before pasting 9 to 12.
-
 9. **/snapshot and /christmas, "What people say" video.** Replace the current "What They Say" video with the new 96-second version, which adds Ed Finley (order: Laura, Emma, Geoff, Laura, Ed, Emma). Same poster style, nothing autoplays, preload metadata only. File: "20261111 Snapshot What They Say Video v2 - captioned (with Ed).mp4" in Drive `Snapshot & Xmas/03 Snapshot & Christmas Videos (9 Nov)/`, built 11 Nov. Supersedes prompt 4's montage. [Neil: upload to Lovable and drop the link here.]
 10. **/snapshot, pull quotes from Ed.** Add these as short text quotes, styled like the existing Geoff quote in "What you get", each with "Ed, dad of three" underneath:
     - Under the "Shorter than parents' evening" heading: "An hour makes sense. People can fit an hour into the day."
