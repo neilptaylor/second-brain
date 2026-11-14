@@ -66,6 +66,13 @@ a.who{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--muted
 .err{color:var(--bad);font-size:13px;margin-top:10px;min-height:1em}
 .empty{color:var(--muted);font-size:14px}
 [hidden]{display:none!important}
+td input,td select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:100%}
+td input.notes{width:100%;min-width:160px}td input.num{width:56px;text-align:right}td input.who{width:110px}
+td input:focus,td select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+td.saved input,td.saved select{border-color:var(--good)}td.failed input,td.failed select{border-color:var(--bad)}
+.addbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.addbar input,.addbar select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+button.x{padding:0 8px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -126,6 +133,19 @@ a.who{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--muted
     <div id="board-summary"></div>
     <label class="sub"><input type="checkbox" id="show-done"> Show finished edits</label>
     <div class="scroll"><table id="edits"></table></div>
+    <div id="board-msg" class="sub" style="min-height:1.4em;margin-top:8px"></div>
+    <div class="addbar" id="addbar" hidden>
+      <strong>Add a session</strong>
+      <select id="add-family"></select>
+      <input id="add-who" placeholder="Who (Mum, Chuck, Family)" size="18">
+      <select id="add-type"></select>
+      <input id="add-num" type="number" min="1" placeholder="#" style="width:60px">
+      <select id="add-editor"></select>
+      <button id="add-go">Add</button>
+      <span class="muted">or</span>
+      <input id="new-family" placeholder="New family surname" size="18">
+      <button id="new-family-go">Add family</button>
+    </div>
   </section>
 </div>
 
@@ -151,7 +171,8 @@ const yearStart = today.slice(0, 4) + "-01-01";
 const monthStart = today.slice(0, 7) + "-01";
 const EDIT_STATUS = {tbc:"TBC", to_schedule:"To schedule", to_record:"To record", to_brief:"To brief", to_edit:"To edit", to_feedback:"With Neil for feedback", complete:"Complete"};
 const EDIT_ORDER = ["to_brief","to_edit","to_feedback","to_record","to_schedule","tbc","complete"];
-let isAdmin = true, editRows = [];
+let isAdmin = true, editRows = [], editorList = [], projectList = [];
+const SESSION_TYPES = ["1hr Child Briefing","1hr Child","2hr Parent Life Story Recording","Wrap Up","Other"];
 const STAGES = [["new","New"],["contacted","Contacted"],["engaged","Engaged"],["in_discussion","In discussion"],["discovery","Discovery"],["sales_call","Sales call"],["proposal","Proposal"]];
 
 async function show() {
@@ -184,7 +205,8 @@ async function load() {
     isAdmin = admins.length > 0;
     document.querySelectorAll("#kpis, .grid").forEach(el => el.hidden = !isAdmin);
     $("board-title").textContent = isAdmin ? "Production" : "Your edits";
-    editRows = await q(db.from("edits").select("who,session_type,session_number,status,session_at,notes,project:projects(family_name,status),editor:editors(name)"));
+    editRows = await q(db.from("edits").select("id,project_id,editor_id,who,session_type,session_number,status,session_at,notes,project:projects(family_name,status),editor:editors(name)"));
+    if (isAdmin) { editorList = await q(db.from("editors").select("id,name").order("name")); projectList = await q(db.from("projects").select("id,family_name").order("family_name")); fillAddBar(); }
     renderEdits();
     if (!isAdmin) { $("asof").textContent = "Updated " + new Date().toLocaleString("en-GB", {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"}); return; }
     const [roster, deals, invoices, payments, projects, snaps] = await Promise.all([
@@ -258,18 +280,83 @@ function render({ roster, deals, invoices, payments, projects, snap }) {
     : `<p class="empty">No families in production.</p>`;
 }
 
+const opt = (v, t, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(t)}</option>`;
+const toLocal = (iso) => { if (!iso) return ""; const d = new Date(iso); const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 16); };
+
 function renderEdits() {
   const showDone = $("show-done").checked;
   const rows = editRows.filter(e => showDone || e.status !== "complete")
     .sort((a, b) => (a.project?.family_name || "").localeCompare(b.project?.family_name || "") || (a.session_number || 0) - (b.session_number || 0));
   const counts = EDIT_ORDER.filter(k => k !== "complete").map(k => [k, editRows.filter(e => e.status === k).length]).filter(([, n]) => n);
-  const summary = counts.map(([k, n]) => `<span class="pill">${EDIT_STATUS[k]}: ${n}</span>`).join("");
-  $("edits").innerHTML = rows.length
-    ? `<tr><th>Family</th><th>Who</th><th>Session</th>${isAdmin ? "<th>Editor</th>" : ""}<th>Status</th><th>Session date</th></tr>` + rows.map(e =>
-      `<tr><td><strong>${esc(e.project?.family_name)}</strong></td><td>${esc(e.who)}</td><td>${esc(e.session_type)}</td>${isAdmin ? `<td>${esc(e.editor?.name || "")}</td>` : ""}<td><span class="pill ${e.status === "to_edit" || e.status === "to_brief" ? "due" : ""}">${EDIT_STATUS[e.status] || esc(e.status)}</span></td><td>${e.session_at ? short(e.session_at.slice(0, 10)) : ""}</td></tr>`).join("")
-    : `<tr><td class="empty">Nothing open.</td></tr>`;
-  $("board-summary").innerHTML = summary;
+  $("board-summary").innerHTML = counts.map(([k, n]) => `<span class="pill">${EDIT_STATUS[k]}: ${n}</span>`).join("");
+  const statusSel = (e) => `<select data-f="status">${Object.entries(EDIT_STATUS).map(([k, t]) => opt(k, t, e.status === k)).join("")}</select>`;
+  const head = isAdmin
+    ? `<tr><th>Family</th><th>Who</th><th>Session</th><th>#</th><th>Editor</th><th>Status</th><th>Session date</th><th>Notes</th><th></th></tr>`
+    : `<tr><th>Family</th><th>Who</th><th>Session</th><th>Status</th><th>Session date</th><th>Notes</th></tr>`;
+  const body = rows.map(e => isAdmin
+    ? `<tr data-id="${e.id}"><td><strong>${esc(e.project?.family_name)}</strong></td>
+        <td><input class="who" data-f="who" value="${esc(e.who)}"></td>
+        <td><select data-f="session_type">${SESSION_TYPES.concat(SESSION_TYPES.includes(e.session_type) ? [] : [e.session_type]).map(t => opt(t, t, t === e.session_type)).join("")}</select></td>
+        <td><input class="num" data-f="session_number" type="number" min="1" value="${e.session_number ?? ""}"></td>
+        <td><select data-f="editor_id">${opt("", "TBC", !e.editor_id)}${editorList.map(x => opt(x.id, x.name, x.id === e.editor_id)).join("")}</select></td>
+        <td>${statusSel(e)}</td>
+        <td><input data-f="session_at" type="datetime-local" value="${toLocal(e.session_at)}"></td>
+        <td><input class="notes" data-f="notes" value="${esc(e.notes)}"></td>
+        <td><button class="x" data-del title="Delete this session">×</button></td></tr>`
+    : `<tr data-id="${e.id}"><td><strong>${esc(e.project?.family_name)}</strong></td><td>${esc(e.who)}</td><td>${esc(e.session_type)}</td>
+        <td>${statusSel(e)}</td><td>${e.session_at ? short(e.session_at.slice(0, 10)) : ""}</td>
+        <td><input class="notes" data-f="notes" value="${esc(e.notes)}"></td></tr>`).join("");
+  $("edits").innerHTML = rows.length ? head + body : `<tr><td class="empty">Nothing open.</td></tr>`;
 }
+
+function fillAddBar() {
+  $("addbar").hidden = false;
+  $("add-family").innerHTML = projectList.map(p => opt(p.id, p.family_name)).join("");
+  $("add-type").innerHTML = SESSION_TYPES.map(t => opt(t, t)).join("");
+  $("add-editor").innerHTML = opt("", "Editor TBC") + editorList.map(x => opt(x.id, x.name)).join("");
+}
+
+const flash = (td, ok, msg) => { td.classList.remove("saved", "failed"); td.classList.add(ok ? "saved" : "failed"); $("board-msg").textContent = ok ? "Saved." : "Couldn't save: " + msg; if (ok) setTimeout(() => td.classList.remove("saved"), 1500); };
+
+$("edits").addEventListener("change", async (ev) => {
+  const el = ev.target, f = el.dataset.f, tr = el.closest("tr");
+  if (!f || !tr) return;
+  const row = editRows.find(r => r.id === tr.dataset.id);
+  let v = el.value;
+  if (f === "session_number") v = v === "" ? null : Number(v);
+  else if (f === "session_at") v = v ? new Date(v).toISOString() : null;
+  else if (f === "editor_id") v = v || null;
+  else if (f === "notes") v = v.trim() || null;
+  const { error } = await db.from("edits").update({ [f]: v }).eq("id", row.id);
+  flash(el.closest("td"), !error, error && error.message);
+  if (error) return;
+  row[f] = v;
+  if (f === "editor_id") row.editor = editorList.find(x => x.id === v) ? { name: editorList.find(x => x.id === v).name } : null;
+  if (f === "status") { $("board-summary").innerHTML = ""; renderEdits(); }
+});
+$("edits").addEventListener("click", async (ev) => {
+  if (!ev.target.matches("[data-del]")) return;
+  const row = editRows.find(r => r.id === ev.target.closest("tr").dataset.id);
+  if (!confirm(`Delete ${row.project?.family_name} / ${row.who} / ${row.session_type}? This can't be undone.`)) return;
+  const { error } = await db.from("edits").delete().eq("id", row.id);
+  if (error) { $("board-msg").textContent = "Couldn't delete: " + error.message; return; }
+  editRows = editRows.filter(r => r.id !== row.id); renderEdits(); $("board-msg").textContent = "Deleted.";
+});
+$("add-go").onclick = async () => {
+  const who = $("add-who").value.trim();
+  if (!who) { $("board-msg").textContent = "Add who it is first (Mum, Chuck, Family)."; return; }
+  const rec = { project_id: $("add-family").value, who, session_type: $("add-type").value, session_number: $("add-num").value ? Number($("add-num").value) : null, editor_id: $("add-editor").value || null, status: "tbc" };
+  const { data, error } = await db.from("edits").insert(rec).select("id,project_id,editor_id,who,session_type,session_number,status,session_at,notes,project:projects(family_name,status),editor:editors(name)").single();
+  if (error) { $("board-msg").textContent = "Couldn't add: " + error.message; return; }
+  editRows.push(data); $("add-who").value = ""; $("add-num").value = ""; renderEdits(); $("board-msg").textContent = "Added.";
+};
+$("new-family-go").onclick = async () => {
+  const name = $("new-family").value.trim();
+  if (!name) return;
+  const { error } = await db.from("projects").insert({ family_name: name, status: "in_production", started_on: today });
+  if (error) { $("board-msg").textContent = "Couldn't add: " + error.message; return; }
+  $("new-family").value = ""; projectList = await q(db.from("projects").select("id,family_name").order("family_name")); fillAddBar(); $("board-msg").textContent = name + " added. Now add their sessions.";
+};
 $("show-done").onchange = renderEdits;
 
 db.auth.onAuthStateChange(() => {});
