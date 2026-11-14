@@ -33,6 +33,7 @@ Facts:
 - Families, hours and countries come only from the Total Hours, Families & Countries tracker (https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit), mirrored in `knowledge/offer/business-stats.md`. Open the tracker before quoting any figure, never use one from memory, an old draft or a SKILL.md.
 - Any copy about Snapshot (any channel) starts by reading `knowledge/voice/VOC_Snapshot.md` in full and uses the guests' own words from it. Never invent a Snapshot quote.
 - Never invent a client name, a date, a number or a testimonial. If a fact is missing, ask.
+- Any LinkedIn or WhatsApp screenshot or paste Neil shares is logged verbatim against the contact in Supabase the same turn (`touches.body`, see the hustle skill). Read `contact_conversation` before drafting to anyone.
 - Never fill an unclear brief with generic content. Ask Neil instead.
 
 ## The two corrections Neil makes most, pre-empt them
@@ -44,6 +45,7 @@ Facts:
 ## Deliverable defaults
 
 - Content: one strong draft, saved as `.md`, with two alternative opening hooks at the bottom. Neil swaps hooks far more often than he asks for a rewrite.
+- Any outreach or chase email gets its follow-up drafted in the same turn, written as if there was no reply, kept in Gmail drafts in the same thread with its send date. Neil sends the first one. Not needed for replies, thank-yous or editor handoffs.
 - Just do it, no plan needed: any single piece of routine content, a post, an email, a proposal run through its skill.
 - Plan and wait for a yes: multi-deliverable projects, client-facing work going out the same day, or anything with no skill or template to follow.
 
