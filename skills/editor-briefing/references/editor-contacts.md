@@ -35,7 +35,7 @@ Used by the editor-briefing skill's Step 7 (draft handoff email). Keyed by the
   - 1h30 Family Wrap-Up: $30
   - Full card: https://docs.google.com/document/d/1qJ8EGHxS9LilcoWP6ksIYJUllT-CJ2ORqyVo1WElucA/edit
 
-## Jody / Jodie (hello@jodie-taylor.com)
+## Jodie (hello@jodie-taylor.com). Spelt Jodie, never Jody (Neil, 14 Nov 2026)
 - Email: hello@jodie-taylor.com
 - Note: there is also an unrelated client/interviewee named "Jodie Taylor" —
   do not confuse the two. This editor's address is hello@jodie-taylor.com,
@@ -45,7 +45,7 @@ Used by the editor-briefing skill's Step 7 (draft handoff email). Keyed by the
   her rate separately, not per-email.** **Do NOT state a deadline unless Neil
   explicitly gives one for this email.** Close with "Please confirm receipt."
   Sign off "Thanks,\nNeil".
-- Working note: Jody edits directly in Riverside using its "magic audio" +
+- Working note: Jodie edits directly in Riverside using its "magic audio" +
   export flow, so she does not need raw files downloaded/attached separately
   — the Drive folder link and Riverside project link in the briefing doc are
   sufficient.

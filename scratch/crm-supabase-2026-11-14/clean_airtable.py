@@ -213,7 +213,7 @@ def build_contacts(records):
 E = dict(family="fldfvHJsC7EILNfpr", who="fldvMQG55QBjefTeB", type="fldO9gjgDbql5WTxC", editor="fldb3hwVVXTrSJDe5",
          status="fldvpwgWDhllOGcFI", at="fld45cYDJmVOHqsUN", notes="fldXvqZ69gzIsTUok", onboarding="fldsktc2WaO7qUA40",
          budget="fldkwKKo5CMi5ARjw", payment="fldcX3odPQ8YCbT06")
-EDITORS = {"Vuk": "Vuk", "Abhi": "Abhi", "Jodie": "Jody"}
+EDITORS = {"Vuk": "Vuk", "Abhi": "Abhi", "Jodie": "Jodie"}
 EDIT_STATUS = {"TBC": "tbc", "To Schedule": "to_schedule", "To Record": "to_record", "To Brief": "to_brief",
                "To Edit": "to_edit", "To Feedback": "to_feedback", "COMPLETE": "complete"}
 PAY = {"WIP": "wip", "Pending Invoice": "pending_invoice", "Pending Payment": "pending_payment", "Paid": "paid",
@@ -249,7 +249,6 @@ def build_edits(records):
             session_at=ev(r, "at"), budget_pence=pence, budget_text=budget,
             payment_status=PAY.get(ev(r, "payment")), onboarding=ev(r, "onboarding"), notes=notes))
         if ed == "Jodie":
-            pass  # Airtable spells the editor "Jodie"; the brief and editor-contacts say Jody.
     key = collections.Counter((e["family"], e["who"], e["session_type"], e["session_number"]) for e in edits)
     for k, n in key.items():
         if n > 1:
@@ -357,7 +356,7 @@ def main():
         actions.append(dict(id=uid("action", c["id"]), contact_id=c["id"], deal_id=c.get("deal_id"), due_on=due,
                             channel=CHANNEL.get(c["channel"]), title=title, draft=c["next_line"], status="open"))
 
-    editors = [dict(id=uid("editor", n), name=n) for n in ("Vuk", "Abhi", "Jody")]
+    editors = [dict(id=uid("editor", k), name=n) for k, n in (("Vuk", "Vuk"), ("Abhi", "Abhi"), ("Jody", "Jodie"))]  # id key kept from the first import
     ed_id = {e["name"]: e["id"] for e in editors}
     for e in edits:
         e["editor_id"] = ed_id.get(e["editor"])
@@ -426,7 +425,7 @@ def main():
              f"- Projects: {len(projects)}. Edits: {len(edits)}.", "",
              f"- Next action dates that clashed across the three Airtable date fields: {sum(1 for c in contacts if any(f.startswith('next action dates clashed') for f in c['flags']))} contacts. The latest date was kept; each row's needs_review field lists the dates.",
              f"- Kit subscribers matched to an Airtable contact: {sum(1 for c in contacts if c['kit_subscriber_id'] and c['airtable_ids'])}.",
-             "", "Airtable's editor \"Jodie\" is imported as \"Jody\".", "",
+             "",
              "## Rows to check by eye", ""]
     for c in sorted(contacts, key=lambda c: (c["last_name"] or "", c["first_name"] or "")):
         shown = [f for f in c["flags"] if not f.startswith(("next action dates clashed", "no email", "in Kit, not in Airtable"))]

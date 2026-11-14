@@ -2,6 +2,7 @@
 name: hustle
 description: "Neil's one skill for every follow-up he owes, in two halves. SALES / LEAD GEN (prospects in the Supabase CRM, the chase ladder, LinkedIn Asking Engine DMs, calls, proposals, lapsed re-opens) and NETWORK (referrals, clients' testimonials and referral pages, PR and press, partnerships, collabs, events, old-pals replies, connectors). Runs a cross-source sweep of Supabase, Gmail, Trello and Calendar, then returns who needs what, what stage they are at and a draft. Invoke with 'hustle' or '/follow-ups'. Also use for 'who's due', 'run the pipeline', 'follow-ups today', 'what's outstanding', 'cleanse the list', 'who's gone quiet', 'what do I send', 'chase [name]', 'nudge', 'park it', 'go/no-go', 're-open [lead]', 'referral ask', 'thank you email', 'welcome email for [new client]', 'WhatsApp voice note for', 'LinkedIn outreach', 'today's five', 'PR chase', 'pitch [journalist/outlet]', 'events I should apply to', 'chase [organiser]', or any DM, pitch or press message. Replaces the old follow-up and sales-hustle skills."
 ---
+<!-- v2.10 — 2026-11-14: Google Doc step dropped, Lead Gen list and Supabase are the record. Channel is settled before any draft (email preferred where the person already uses it, LinkedIn and WhatsApp drafted on the card). (Neil) -->
 <!-- v2.9 — 2026-11-14: Supabase (project qzyriepsoxfcnziydobk) is the long list and the record; hustle reads lead_gen_due and deals_without_action and writes touches, actions and deal stage on every "sent". Airtable is read-only backup until cut-over. The Google Doc step stays until Neil says yes to dropping it. -->
 <!-- v2.8 — 2026-11-14: cards built outside a hustle run (from old hustle files or Airtable) are checked against Gmail first on the next run before any draft is sent (Neil). -->
 <!-- v2.7 — 2026-11-14: Sales cards due within 7 days live in the new "Lead Gen" list on the M&MOM board (the board no longer has a "This Week" list). Search before creating, move rather than duplicate. Supabase read/write and dropping the Google Doc step are staged, not live (CRM build, see scratch/crm-supabase-2026-11-14/). -->
@@ -93,9 +94,14 @@ One table per half, then the drafts. No preamble.
 
 Order inside each half: due today and overdue, then waiting on them, then dated ("no action until [date]"), then nurture and lapsed as names only. Every person is in the table. A person with nothing due is listed as "no action until [date]", never left out. Anyone Neil names mid-run goes into the same table.
 
+**Channel first, before a word is drafted** (Neil, 14 Nov 2026). For each person, settle which channel the next message goes on: the channel of the last two-way exchange (newest `touches` row with `direction 'in'`, the Gmail thread, or what Neil says), then the card's channel. Email is preferred when the person already talks to Neil by email, because Claude can draft it in the thread and pre-draft the follow-up with its send date. If the conversation lives on LinkedIn or WhatsApp, the message goes there: never move someone to email just because it is easier for Claude. If the channel is unclear, ask in the batched screengrab line, do not guess. Then draft for that channel:
+- Email: Gmail draft in the existing thread, follow-up drafted in the same turn with its send date. Schedule-sending only after Neil says yes to that exact text.
+- LinkedIn: draft in the card. When LinkedIn drafting through Chrome is live, put it in the LinkedIn message box for Neil to press send.
+- WhatsApp: draft in the card, with the due date as the reminder. Neil sends by hand.
+
 Draft every message that is due today or overdue, grouped by channel, in the friend or lead voice, with two alternative openers on the main ones. Where a draft already exists (Trello card, Gmail draft, `scratch/`), point at it and do not rewrite it. Save drafts as `.md`, never leave one only in chat.
 
-After the table, save the same list as a Google Doc (HTML) named "Hustle list, D Mon YYYY" in the Drive folder "00 Hustle" (folder id 1oK49aNWqHQV6pJF8Q2kmCFqq7qZTPj-a, https://drive.google.com/drive/folders/1oK49aNWqHQV6pJF8Q2kmCFqq7qZTPj-a), and give Neil the link.
+No Google Doc. The Lead Gen list on the M&MOM board and Supabase are the record (v2.10, Neil: "this new system blows it out the water").
 
 End Sales with the reconciliation line, counted from Supabase `deals`: "N deals = LIVE a + NURTURE b + LAPSED c + closed d". A miss shows up as a sum that doesn't add. End with the data fixes found (duplicate rows, stale call times, obsolete reminders) as a list, and do them only when Neil says.
 

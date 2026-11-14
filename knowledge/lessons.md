@@ -14,6 +14,12 @@ Imported from the Drive Cowork folder on 22 September 2026. 34 entries, May to S
 
 ## Log
 
+[2026-11-14] CORRECTION (cross-cutting, from Neil): the editor is spelt Jodie, never Jody. I wrote Jody in the CRM import and the editor-briefing contacts card had "Jody / Jodie". | RULE: Jodie everywhere (Supabase editors row, editor-briefing contacts, any email or brief). She is the editor at hello@jodie-taylor.com; Jodie Taylor the interviewee is a different person.
+
+[2026-11-14] CORRECTION (skill hustle v2.10, from Neil): before drafting, settle the channel. Email is preferred because Claude can draft in the thread and pre-draft the follow-up, but Neil also talks to people on LinkedIn and WhatsApp, and the message has to go where the conversation is. | RULE: channel first for every person (last two-way exchange, then the card); email drafts in Gmail with the follow-up, LinkedIn and WhatsApp drafts on the card; ask in the batched line when unclear.
+
+[2026-11-14] DECISION (skill hustle v2.10, from Neil): the "Hustle list" Google Doc in 00 Hustle is dropped. The Lead Gen list and Supabase are the record. Lead Gen cards: as many as are due, Neil expects a handful a day.
+
 [2026-11-14] MISTAKE (scheduled tasks, found during the CRM build): discovery-session-crm-logger and weekly-sales-tracker both pointed at the dead Airtable base app077Z4RXX1PShzN, the one questions-lead-crm-logger had flagged as dead on 10 Sep, so bookings were not reaching the CRM and the tracker had no pipeline data. Brownie's 11 Nov booking only showed up in a run summary. | RULE: when one task's notes say a base, sheet or ID is dead, search every other task and skill for it the same day. All CRM tasks now write to Supabase through private.log_lead.
 
 [2026-11-14] DECISION (skill hustle v2.9, CRM build): Supabase project MMOM (qzyriepsoxfcnziydobk, London) is now the long list. hustle reads lead_gen_due and deals_without_action and writes touches, actions and deal stage on every "sent". Airtable is a read-only backup until Neil sets the cut-over date. | RULE: never write Airtable from hustle; a new lead goes into Supabase, and Neil is told it also needs an Airtable row only while lead-source-sync still reads Airtable.
