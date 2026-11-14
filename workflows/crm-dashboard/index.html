@@ -66,9 +66,15 @@ a.who{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--muted
 .err{color:var(--bad);font-size:13px;margin-top:10px;min-height:1em}
 .empty{color:var(--muted);font-size:14px}
 [hidden]{display:none!important}
-td input,td select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:100%}
-td input.notes{width:100%;min-width:160px}td input.num{width:56px;text-align:right}td input.who{width:110px}
-td input:focus,td select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+#edits{font-size:13px}
+#edits th,#edits td{padding:4px 5px;white-space:nowrap}
+#edits td.nw{white-space:normal}
+#edits input,#edits select{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:2px 4px;max-width:100%}
+#edits input:focus,#edits select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+#edits .w-who{width:78px}#edits .w-num{width:34px;text-align:right}#edits .w-date{width:62px}#edits .w-type{width:92px}#edits .w-ed{width:70px}#edits .w-st{width:96px}#edits .w-fam{width:84px}
+#edits input.notes{width:100%;min-width:150px}
+#edits thead tr.filters th{padding-top:0;border-bottom:1px solid var(--line);text-transform:none;letter-spacing:0}
+#edits thead tr.filters input,#edits thead tr.filters select{background:var(--card);color:var(--muted)}
 td.saved input,td.saved select{border-color:var(--good)}td.failed input,td.failed select{border-color:var(--bad)}
 .addbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .addbar input,.addbar select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
@@ -132,7 +138,7 @@ button.x{padding:0 8px;color:var(--muted)}
     <h2 id="board-title">Production</h2>
     <div id="board-summary"></div>
     <label class="sub"><input type="checkbox" id="show-done"> Show finished edits</label>
-    <div class="scroll"><table id="edits"></table></div>
+    <div class="scroll"><table id="edits"><thead id="ehead"></thead><tbody id="ebody"></tbody></table></div>
     <div id="board-msg" class="sub" style="min-height:1.4em;margin-top:8px"></div>
     <div class="addbar" id="addbar" hidden>
       <strong>Add a session</strong>
@@ -169,10 +175,11 @@ const link = (href, cls, text, title) => `<a class="${cls}" href="${href}" targe
 const today = new Date().toISOString().slice(0, 10);
 const yearStart = today.slice(0, 4) + "-01-01";
 const monthStart = today.slice(0, 7) + "-01";
-const EDIT_STATUS = {tbc:"TBC", to_schedule:"To schedule", to_record:"To record", to_brief:"To brief", to_edit:"To edit", to_feedback:"With Neil for feedback", complete:"Complete"};
-const EDIT_ORDER = ["to_brief","to_edit","to_feedback","to_record","to_schedule","tbc","complete"];
+const EDIT_STATUS = {tbc:"TBC", to_schedule:"To schedule", to_record:"To record", to_brief:"To brief", to_edit:"To edit", to_feedback:"Feedback", complete:"Complete", paid:"Paid"};
+const EDIT_ORDER = ["to_brief","to_edit","to_feedback","to_record","to_schedule","tbc","complete","paid"];
+const DONE = ["complete","paid"];
 let isAdmin = true, editRows = [], editorList = [], projectList = [];
-const SESSION_TYPES = ["1hr Child Briefing","1hr Child","2hr Parent Life Story Recording","Wrap Up","Other"];
+const SESSION_TYPES = ["1hr Ch","2hr Parent","1hr Wrap Up","Other"];
 const STAGES = [["new","New"],["contacted","Contacted"],["engaged","Engaged"],["in_discussion","In discussion"],["discovery","Discovery"],["sales_call","Sales call"],["proposal","Proposal"]];
 
 async function show() {
@@ -205,9 +212,9 @@ async function load() {
     isAdmin = admins.length > 0;
     document.querySelectorAll("#kpis, .grid").forEach(el => el.hidden = !isAdmin);
     $("board-title").textContent = isAdmin ? "Production" : "Your edits";
-    editRows = await q(db.from("edits").select("id,project_id,editor_id,who,session_type,session_number,status,session_at,notes,project:projects(family_name,status),editor:editors(name)"));
+    editRows = await q(db.from("edits").select("id,project_id,editor_id,who,session_type,session_number,status,session_at,v1_on,deadline_on,notes,project:projects(family_name,status),editor:editors(name)"));
     if (isAdmin) { editorList = await q(db.from("editors").select("id,name").order("name")); projectList = await q(db.from("projects").select("id,family_name").order("family_name")); fillAddBar(); }
-    renderEdits();
+    renderHead(); renderEdits();
     if (!isAdmin) { $("asof").textContent = "Updated " + new Date().toLocaleString("en-GB", {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"}); return; }
     const [roster, deals, invoices, payments, projects, snaps] = await Promise.all([
       q(db.from("hustle_roster").select("name,email,stage,bucket,due_on,channel,title,draft,trello_card_id,gmail_draft_id,card_missing,unchecked,action_missing,last_touch_on,last_touch_channel").order("due_on", { ascending: true, nullsFirst: true })),
@@ -281,32 +288,60 @@ function render({ roster, deals, invoices, payments, projects, snap }) {
 }
 
 const opt = (v, t, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(t)}</option>`;
-const toLocal = (iso) => { if (!iso) return ""; const d = new Date(iso); const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 16); };
+const MONTHS = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const pad = (n) => String(n).padStart(2, "0");
+const localYMD = (v) => { if (!v) return ""; if (v.length === 10) return v; const d = new Date(v); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+const fmtD = (v) => { const y = localYMD(v); return y ? Number(y.slice(8)) + "-" + MON[Number(y.slice(5, 7)) - 1] : ""; };
+function parseD(t) {
+  t = t.trim().toLowerCase();
+  if (!t) return null;
+  const m = t.match(/^(\d{1,2})[\s\-\/\.]*([a-z]{3,}|\d{1,2})(?:[\s\-\/\.]*(\d{2,4}))?$/);
+  if (!m) return undefined;
+  const day = Number(m[1]);
+  const mon = /^\d+$/.test(m[2]) ? Number(m[2]) - 1 : MONTHS.indexOf(m[2].slice(0, 3));
+  if (mon < 0 || mon > 11 || day < 1 || day > 31) return undefined;
+  let yr = m[3] ? Number(m[3]) : new Date().getFullYear();
+  if (m[3] && yr < 100) yr += 2000;
+  if (!m[3] && (new Date() - new Date(yr, mon, day)) / 864e5 > 90) yr += 1;
+  return yr + "-" + pad(mon + 1) + "-" + pad(day);
+}
+const filt = {};
+const matches = (e) => {
+  const txt = { family: e.project?.family_name, who: e.who, num: e.session_number, session: fmtD(e.session_at), v1: fmtD(e.v1_on), deadline: fmtD(e.deadline_on) };
+  for (const [k, v] of Object.entries(txt)) { const f = (filt[k] || "").toLowerCase(); if (f && !String(v ?? "").toLowerCase().includes(f)) return false; }
+  if (filt.type && e.session_type !== filt.type) return false;
+  if (filt.editor && (filt.editor === "none" ? e.editor_id : e.editor_id !== filt.editor)) return false;
+  if (filt.status ? e.status !== filt.status : (DONE.includes(e.status) && !$("show-done").checked)) return false;
+  return true;
+};
+
+function renderHead() {
+  const ti = (k, cls) => `<th><input class="${cls}" data-filter="${k}" placeholder="filter" value="${esc(filt[k] || "")}"></th>`;
+  const se = (k, cls, opts) => `<th><select class="${cls}" data-filter="${k}">${opt("", "All", !filt[k])}${opts.map(([v, t]) => opt(v, t, filt[k] === v)).join("")}</select></th>`;
+  const edOpts = [["none", "TBC"]].concat(editorList.map(x => [x.id, x.name]));
+  $("ehead").innerHTML = `<tr><th>Family</th><th>Who</th><th>Type</th><th>#</th>${isAdmin ? "<th>Editor</th>" : ""}<th>Status</th><th>Session</th><th>V1</th><th>Deadline</th>${isAdmin ? "<th></th>" : ""}</tr>
+    <tr class="filters">${ti("family", "w-fam")}${ti("who", "w-who")}${se("type", "w-type", SESSION_TYPES.map(t => [t, t]))}${ti("num", "w-num")}${isAdmin ? se("editor", "w-ed", edOpts) : ""}${se("status", "w-st", Object.entries(EDIT_STATUS))}${ti("session", "w-date")}${ti("v1", "w-date")}${ti("deadline", "w-date")}${isAdmin ? "<th></th>" : ""}</tr>`;
+}
 
 function renderEdits() {
-  const showDone = $("show-done").checked;
-  const rows = editRows.filter(e => showDone || e.status !== "complete")
-    .sort((a, b) => (a.project?.family_name || "").localeCompare(b.project?.family_name || "") || (a.session_number || 0) - (b.session_number || 0));
-  const counts = EDIT_ORDER.filter(k => k !== "complete").map(k => [k, editRows.filter(e => e.status === k).length]).filter(([, n]) => n);
-  $("board-summary").innerHTML = counts.map(([k, n]) => `<span class="pill">${EDIT_STATUS[k]}: ${n}</span>`).join("");
-  const statusSel = (e) => `<select data-f="status">${Object.entries(EDIT_STATUS).map(([k, t]) => opt(k, t, e.status === k)).join("")}</select>`;
-  const head = isAdmin
-    ? `<tr><th>Family</th><th>Who</th><th>Session</th><th>#</th><th>Editor</th><th>Status</th><th>Session date</th><th>Notes</th><th></th></tr>`
-    : `<tr><th>Family</th><th>Who</th><th>Session</th><th>Status</th><th>Session date</th><th>Notes</th></tr>`;
+  const rows = editRows.filter(matches)
+    .sort((a, b) => (a.project?.family_name || "").localeCompare(b.project?.family_name || "") || (a.session_type === "1hr Wrap Up") - (b.session_type === "1hr Wrap Up") || (a.session_number || 0) - (b.session_number || 0));
+  const counts = EDIT_ORDER.filter(k => !DONE.includes(k)).map(k => [k, editRows.filter(e => e.status === k).length]).filter(([, n]) => n);
+  $("board-summary").innerHTML = counts.map(([k, n]) => `<span class="pill">${EDIT_STATUS[k]}: ${n}</span>`).join("") + `<span class="muted" style="font-size:12px"> showing ${rows.length}</span>`;
+  const statusSel = (e) => `<select class="w-st" data-f="status">${Object.entries(EDIT_STATUS).map(([k, t]) => opt(k, t, e.status === k)).join("")}</select>`;
+  const dateIn = (f, e, editable) => editable ? `<input class="w-date" data-f="${f}" value="${fmtD(e[f])}" placeholder="–">` : fmtD(e[f]);
   const body = rows.map(e => isAdmin
     ? `<tr data-id="${e.id}"><td><strong>${esc(e.project?.family_name)}</strong></td>
-        <td><input class="who" data-f="who" value="${esc(e.who)}"></td>
-        <td><select data-f="session_type">${SESSION_TYPES.concat(SESSION_TYPES.includes(e.session_type) ? [] : [e.session_type]).map(t => opt(t, t, t === e.session_type)).join("")}</select></td>
-        <td><input class="num" data-f="session_number" type="number" min="1" value="${e.session_number ?? ""}"></td>
-        <td><select data-f="editor_id">${opt("", "TBC", !e.editor_id)}${editorList.map(x => opt(x.id, x.name, x.id === e.editor_id)).join("")}</select></td>
-        <td>${statusSel(e)}</td>
-        <td><input data-f="session_at" type="datetime-local" value="${toLocal(e.session_at)}"></td>
-        <td><input class="notes" data-f="notes" value="${esc(e.notes)}"></td>
+        <td><input class="w-who" data-f="who" value="${esc(e.who)}"></td>
+        <td><select class="w-type" data-f="session_type">${SESSION_TYPES.concat(SESSION_TYPES.includes(e.session_type) ? [] : [e.session_type]).map(t => opt(t, t, t === e.session_type)).join("")}</select></td>
+        <td><input class="w-num" data-f="session_number" type="number" min="1" value="${e.session_number ?? ""}"></td>
+        <td><select class="w-ed" data-f="editor_id">${opt("", "TBC", !e.editor_id)}${editorList.map(x => opt(x.id, x.name, x.id === e.editor_id)).join("")}</select></td>
+        <td>${statusSel(e)}</td><td>${dateIn("session_at", e, true)}</td><td>${dateIn("v1_on", e, true)}</td><td>${dateIn("deadline_on", e, true)}</td>
         <td><button class="x" data-del title="Delete this session">×</button></td></tr>`
-    : `<tr data-id="${e.id}"><td><strong>${esc(e.project?.family_name)}</strong></td><td>${esc(e.who)}</td><td>${esc(e.session_type)}</td>
-        <td>${statusSel(e)}</td><td>${e.session_at ? short(e.session_at.slice(0, 10)) : ""}</td>
-        <td><input class="notes" data-f="notes" value="${esc(e.notes)}"></td></tr>`).join("");
-  $("edits").innerHTML = rows.length ? head + body : `<tr><td class="empty">Nothing open.</td></tr>`;
+    : `<tr data-id="${e.id}"><td><strong>${esc(e.project?.family_name)}</strong></td><td>${esc(e.who)}</td><td>${esc(e.session_type)}</td><td>${e.session_number ?? ""}</td>
+        <td>${statusSel(e)}</td><td>${fmtD(e.session_at)}</td><td>${dateIn("v1_on", e, true)}</td><td>${fmtD(e.deadline_on)}</td></tr>`).join("");
+  $("ebody").innerHTML = body || `<tr><td class="empty" colspan="10">Nothing matches.</td></tr>`;
 }
 
 function fillAddBar() {
@@ -318,21 +353,29 @@ function fillAddBar() {
 
 const flash = (td, ok, msg) => { td.classList.remove("saved", "failed"); td.classList.add(ok ? "saved" : "failed"); $("board-msg").textContent = ok ? "Saved." : "Couldn't save: " + msg; if (ok) setTimeout(() => td.classList.remove("saved"), 1500); };
 
+$("ehead").addEventListener("input", (ev) => { const k = ev.target.dataset.filter; if (k) { filt[k] = ev.target.value; renderEdits(); } });
 $("edits").addEventListener("change", async (ev) => {
-  const el = ev.target, f = el.dataset.f, tr = el.closest("tr");
+  const el = ev.target, f = el.dataset.f, tr = el.closest("tbody tr");
+  if (el.dataset.filter) { filt[el.dataset.filter] = el.value; renderEdits(); return; }
   if (!f || !tr) return;
   const row = editRows.find(r => r.id === tr.dataset.id);
   let v = el.value;
   if (f === "session_number") v = v === "" ? null : Number(v);
-  else if (f === "session_at") v = v ? new Date(v).toISOString() : null;
   else if (f === "editor_id") v = v || null;
-  else if (f === "notes") v = v.trim() || null;
+  else if (f === "notes" || f === "who") v = v.trim() || (f === "who" ? row.who : null);
+  else if (f === "v1_on" || f === "deadline_on" || f === "session_at") {
+    const d = parseD(v);
+    if (d === undefined) { flash(el.closest("td"), false, "date like 14-Dec"); return; }
+    if (f === "session_at" && d) { const old = row.session_at ? new Date(row.session_at) : null; const [y, m, dd] = d.split("-").map(Number); v = new Date(y, m - 1, dd, old ? old.getHours() : 9, old ? old.getMinutes() : 0).toISOString(); }
+    else v = d;
+    el.value = fmtD(v);
+  }
   const { error } = await db.from("edits").update({ [f]: v }).eq("id", row.id);
   flash(el.closest("td"), !error, error && error.message);
   if (error) return;
   row[f] = v;
   if (f === "editor_id") row.editor = editorList.find(x => x.id === v) ? { name: editorList.find(x => x.id === v).name } : null;
-  if (f === "status") { $("board-summary").innerHTML = ""; renderEdits(); }
+  if (f === "status") renderEdits();
 });
 $("edits").addEventListener("click", async (ev) => {
   if (!ev.target.matches("[data-del]")) return;
@@ -346,7 +389,7 @@ $("add-go").onclick = async () => {
   const who = $("add-who").value.trim();
   if (!who) { $("board-msg").textContent = "Add who it is first (Mum, Chuck, Family)."; return; }
   const rec = { project_id: $("add-family").value, who, session_type: $("add-type").value, session_number: $("add-num").value ? Number($("add-num").value) : null, editor_id: $("add-editor").value || null, status: "tbc" };
-  const { data, error } = await db.from("edits").insert(rec).select("id,project_id,editor_id,who,session_type,session_number,status,session_at,notes,project:projects(family_name,status),editor:editors(name)").single();
+  const { data, error } = await db.from("edits").insert(rec).select("id,project_id,editor_id,who,session_type,session_number,status,session_at,v1_on,deadline_on,notes,project:projects(family_name,status),editor:editors(name)").single();
   if (error) { $("board-msg").textContent = "Couldn't add: " + error.message; return; }
   editRows.push(data); $("add-who").value = ""; $("add-num").value = ""; renderEdits(); $("board-msg").textContent = "Added.";
 };
