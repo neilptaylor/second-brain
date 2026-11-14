@@ -51,6 +51,9 @@ tr:last-child td{border-bottom:0}
 .pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--tint);color:var(--muted);margin:1px 4px 1px 0;white-space:nowrap}
 .pill.due{background:var(--accent-soft);color:var(--accent)}
 .pill.flag{background:transparent;border:1px solid var(--warn);color:var(--warn)}
+a.pill{text-decoration:none}a.pill:hover{border-color:var(--accent);color:var(--accent)}
+a.who{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--muted)}a.who:hover{color:var(--accent)}
+.pill.link{border:1px solid var(--line)}
 .muted{color:var(--muted)}
 .bar-row{display:grid;grid-template-columns:120px 1fr 32px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
 .bar{height:10px;background:var(--tint);border-radius:6px;overflow:hidden}
@@ -131,6 +134,11 @@ const gbp = (p) => "£" + Math.round((p || 0) / 100).toLocaleString("en-GB");
 const day = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"}) : "";
 const short = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", {day:"numeric", month:"short"}) : "";
 const who = (c) => c ? [c.first_name, c.last_name].filter(Boolean).join(" ") : "";
+const BOARD = "https://trello.com/b/xCJOiLq7/mmom";
+const card = (id) => "https://trello.com/c/" + encodeURIComponent(id);
+const gmail = (q) => "https://mail.google.com/mail/u/0/#search/" + encodeURIComponent(q);
+const xero = (id) => "https://go.xero.com/AccountsReceivable/View.aspx?InvoiceID=" + encodeURIComponent(id);
+const link = (href, cls, text, title) => `<a class="${cls}" href="${href}" target="_blank" rel="noopener"${title ? ` title="${esc(title)}"` : ""}>${text}</a>`;
 const today = new Date().toISOString().slice(0, 10);
 const yearStart = today.slice(0, 4) + "-01-01";
 const monthStart = today.slice(0, 7) + "-01";
@@ -163,9 +171,9 @@ async function load() {
   $("asof").textContent = "Loading…";
   try {
     const [roster, deals, invoices, payments, projects, snaps] = await Promise.all([
-      q(db.from("hustle_roster").select("name,stage,bucket,due_on,channel,title,card_missing,unchecked,action_missing,last_touch_on,last_touch_channel").order("due_on", { ascending: true, nullsFirst: true })),
+      q(db.from("hustle_roster").select("name,email,stage,bucket,due_on,channel,title,draft,trello_card_id,gmail_draft_id,card_missing,unchecked,action_missing,last_touch_on,last_touch_channel").order("due_on", { ascending: true, nullsFirst: true })),
       q(db.from("deals").select("id,stage,value_pence,won_on,contact:contacts(first_name,last_name)")),
-      q(db.from("invoices").select("number,total_pence,amount_paid_pence,status,due_on,issued_on,contact:contacts(first_name,last_name)")),
+      q(db.from("invoices").select("xero_invoice_id,number,total_pence,amount_paid_pence,status,due_on,issued_on,contact:contacts(first_name,last_name)")),
       q(db.from("payments").select("paid_on,amount_pence").gte("paid_on", yearStart)),
       q(db.from("projects").select("family_name,status,started_on,delivered_on")),
       q(db.from("weekly_snapshots").select("week_start,cash_in_bank_pence").order("week_start", { ascending: false }).limit(1)),
@@ -199,12 +207,15 @@ function render({ roster, deals, invoices, payments, projects, snap }) {
 
   $("chase").innerHTML = due.length ? `<tr><th>Who</th><th>Next</th><th>Due</th></tr>` + due.map(r => {
     const flags = [
-      r.action_missing ? '<span class="pill flag">no next step</span>' : "",
-      r.card_missing ? '<span class="pill flag">no card</span>' : "",
-      r.unchecked ? '<span class="pill flag">check Gmail first</span>' : "",
+      r.action_missing ? link(BOARD, "pill flag", "no next step", "Open the board") : "",
+      r.card_missing ? link(BOARD, "pill flag", "no card", "Open the board to add one") : "",
+      r.unchecked ? link(r.email ? gmail(r.email) : (r.trello_card_id ? card(r.trello_card_id) : BOARD), "pill flag", "check Gmail first", r.email ? "Search Gmail for " + r.email : "No email on file: opens the card") : "",
+      r.gmail_draft_id && r.email ? link(gmail("in:drafts " + r.email), "pill link", "Gmail draft") : "",
+      r.trello_card_id ? link(card(r.trello_card_id), "pill link", "card", r.draft || "") : "",
     ].join("");
     const last = r.last_touch_on ? `<div class="muted" style="font-size:12px">last: ${short(r.last_touch_on)}${r.last_touch_channel ? ", " + esc(r.last_touch_channel) : ""}</div>` : "";
-    return `<tr><td><strong>${esc(r.name)}</strong>${last}</td>
+    const nm = r.trello_card_id ? link(card(r.trello_card_id), "who", esc(r.name), "Open the Trello card") : esc(r.name);
+    return `<tr><td><strong>${nm}</strong>${last}</td>
       <td>${esc(r.title || "")} ${r.channel ? `<span class="pill">${esc(r.channel)}</span>` : ""}<div>${flags}</div></td>
       <td class="num">${r.due_on ? `<span class="pill ${r.bucket === "due" ? "due" : ""}">${r.due_on < today ? "overdue " : ""}${day(r.due_on)}</span>` : ""}</td></tr>`;
   }).join("") : `<tr><td class="empty">Nothing due this week.</td></tr>`;
@@ -222,7 +233,7 @@ function render({ roster, deals, invoices, payments, projects, snap }) {
   ).join("") : `<tr><td class="empty">No wins with a date yet.</td></tr>`;
 
   $("owed").innerHTML = unpaid.length ? `<tr><th>Invoice</th><th>Who</th><th>Due</th><th class="num">Owed</th></tr>` + unpaid.sort((a, b) => (a.due_on || "").localeCompare(b.due_on || "")).map(i =>
-    `<tr><td>${esc(i.number)}</td><td>${esc(who(i.contact)) || '<span class="muted">not matched</span>'}</td><td>${i.due_on < today ? '<span class="pill due">overdue</span> ' : ""}${short(i.due_on)}</td><td class="num">${gbp(i.total_pence - i.amount_paid_pence)}</td></tr>`
+    `<tr><td>${i.xero_invoice_id ? link(xero(i.xero_invoice_id), "who", esc(i.number), "Open in Xero") : esc(i.number)}</td><td>${esc(who(i.contact)) || '<span class="muted">not matched</span>'}</td><td>${i.due_on < today ? '<span class="pill due">overdue</span> ' : ""}${short(i.due_on)}</td><td class="num">${gbp(i.total_pence - i.amount_paid_pence)}</td></tr>`
   ).join("") : `<tr><td class="empty">Nothing owed.</td></tr>`;
 
   $("production").innerHTML = making.length
