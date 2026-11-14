@@ -5,6 +5,12 @@
 -- them and the projects those edits belong to. Claude's server-side work uses the
 -- service role key, which bypasses RLS and must never go in a web page.
 
+-- Whatever "Automatically expose new tables" was set to at project creation,
+-- nothing created from here on is granted to the anon (public) key.
+alter default privileges in schema public revoke all on tables from anon;
+alter default privileges in schema public revoke all on sequences from anon;
+alter default privileges in schema public revoke all on functions from anon;
+
 create extension if not exists citext;
 create extension if not exists pgcrypto;
 
@@ -320,3 +326,7 @@ select e.id, p.family_name, e.who, e.session_type, e.session_number, e.status, e
 from edits e join projects p on p.id = e.project_id left join editors ed on ed.id = e.editor_id;
 
 grant select on lead_gen_due, deals_without_action, my_edits to authenticated;
+
+-- Final lock, after every table and view exists: the anon key gets nothing.
+revoke all on all tables in schema public from anon;
+revoke all on all functions in schema public from anon;
