@@ -2,6 +2,7 @@
 name: hustle
 description: "Neil's one skill for every follow-up he owes, in two halves. SALES / LEAD GEN (prospects in the Supabase CRM, the chase ladder, LinkedIn Asking Engine DMs, calls, proposals, lapsed re-opens) and NETWORK (referrals, clients' testimonials and referral pages, PR and press, partnerships, collabs, events, old-pals replies, connectors). Runs a cross-source sweep of Supabase, Gmail, Trello and Calendar, then returns who needs what, what stage they are at and a draft. Invoke with 'hustle' or '/follow-ups'. Also use for 'who's due', 'run the pipeline', 'follow-ups today', 'what's outstanding', 'cleanse the list', 'who's gone quiet', 'what do I send', 'chase [name]', 'nudge', 'park it', 'go/no-go', 're-open [lead]', 'referral ask', 'thank you email', 'welcome email for [new client]', 'WhatsApp voice note for', 'LinkedIn outreach', 'today's five', 'PR chase', 'pitch [journalist/outlet]', 'events I should apply to', 'chase [organiser]', or any DM, pitch or press message. Replaces the old follow-up and sales-hustle skills."
 ---
+<!-- v2.12 — 2026-11-14: every LinkedIn or WhatsApp screenshot or paste Neil shares is logged verbatim against the contact (touches.body), and contact_conversation is read before any draft. Deals on a campaign with no send date stay off the roster. (Neil) -->
 <!-- v2.11 — 2026-11-14: the sweep starts from the Supabase view hustle_roster (every open action plus every live deal), never from the Lead Gen list; actions.checked_on marks a draft rebuilt from source; cards are TLDR (Last / Next / Draft, blank line between, channel in the title); "look only" mode. Neil, after the 14 Nov run missed Lex Scott, Sam Compagnoni, Keith Smith and the cold leads. -->
 <!-- v2.10 — 2026-11-14: Google Doc step dropped, Lead Gen list and Supabase are the record. Channel is settled before any draft (email preferred where the person already uses it, LinkedIn and WhatsApp drafted on the card). (Neil) -->
 <!-- v2.9 — 2026-11-14: Supabase (project qzyriepsoxfcnziydobk) is the long list and the record; hustle reads lead_gen_due and deals_without_action and writes touches, actions and deal stage on every "sent". Airtable is read-only backup until cut-over. The Google Doc step stays until Neil says yes to dropping it. -->
@@ -89,7 +90,7 @@ Run all of this before saying a word. Then answer once: who, what stage, what th
 4. **Calendar and Calendly.** Booked calls against reality. A call the guest declined or moved is stale. Flag it and fix the row. Propose real times from the diary, never bracketed placeholders.
 5. **The other trackers**, for Network: the PR sheet "MMOM PR Outreach Master v2" (rows with Next Action today or earlier, P1 first), the Events sheet "Speaking Priorities: Mass Awareness" (Tier P1 Now with nothing actioned or stalled, by Score), and the Asking Engine sheet for the next five unsent rows.
 6. **Fathom and Drive** for held calls, and `scratch/` for drafts already written.
-7. **WhatsApp, LinkedIn and voice notes cannot be read.** Use the latest Supabase `touches` row and anything Neil has said or pasted this session. Ask once, in one batched list, never person by person. Say plainly which rows rest on that.
+7. **WhatsApp, LinkedIn and voice notes cannot be read.** Use the person's `contact_conversation` rows (verbatim `body` where Neil has shared the exchange) and anything Neil has said or pasted this session. Ask once, in one batched list, never person by person. Say plainly which rows rest on that.
 
 ## Output
 
@@ -100,6 +101,16 @@ One table per half, then the drafts. No preamble.
 `Who | Relationship | Channel | Stage and days since | What they need | Due`
 
 Order inside each half: due today and overdue, then waiting on them, then dated ("no action until [date]"), then nurture and lapsed as names only. Every person is in the table. A person with nothing due is listed as "no action until [date]", never left out. Anyone Neil names mid-run goes into the same table.
+
+**Every screenshot or paste gets logged, the same turn** (Neil, 14 Nov 2026: "if i ever share a screenshot or copy and paste of messages from LI or Whatsapp - i need these to be logged against that contact, so suggested responses are personalised and in-tune with previous conversations"). Whenever Neil shares LinkedIn or WhatsApp messages, in a hustle run or any other task, before anything else:
+1. Match the person in Supabase (name, nickname, phone). If it is not clear who it is, ask.
+2. Insert one `touches` row for the exchange: `channel` linkedin or whatsapp, `direction` from who spoke last, `occurred_on` the date of the last message (from the screenshot; if none shows, today and say so), `summary` one line, `body` the messages word for word with speaker and time on each line (`Jimmy, 6 Oct 19:20: ...`), `source_ref 'paste:<date>:<surname>'` or `'screengrab:<date>:<surname>'`, `created_by 'neil paste'`. Transcribe screenshots exactly, never paraphrase, never fix their spelling.
+3. Skip lines already in an earlier `body` for that person, so a screenshot that overlaps the last one adds only the new messages.
+4. Set the open action's `checked_on` to today, since the card has just been checked against the source.
+
+**Before drafting to anyone, read their conversation:** `select occurred_on, channel, direction, summary, body from contact_conversation where contact_id = '<id>' limit 10`. The draft answers what they last said, uses their words and the names they use, keeps any promise Neil made ("I'll touch base in Jan"), and never repeats an ask they have already answered.
+
+**Campaign deals** (a `campaigns` row with no `starts_on`) stay off `hustle_roster` and `deals_without_action`: the campaign's one card is the reminder. When Neil picks a send date, set `starts_on`, and every deal on it gets its own action and card that run.
 
 **Channel first, before a word is drafted** (Neil, 14 Nov 2026). For each person, settle which channel the next message goes on: the channel of the last two-way exchange (newest `touches` row with `direction 'in'`, the Gmail thread, or what Neil says), then the card's channel. Email is preferred when the person already talks to Neil by email, because Claude can draft it in the thread and pre-draft the follow-up with its send date. If the conversation lives on LinkedIn or WhatsApp, the message goes there: never move someone to email just because it is easier for Claude. If the channel is unclear, ask in the batched screengrab line, do not guess. Then draft for that channel:
 - Email: Gmail draft in the existing thread, follow-up drafted in the same turn with its send date. Schedule-sending only after Neil says yes to that exact text.
