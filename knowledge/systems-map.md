@@ -34,7 +34,7 @@ The business runs in stages in `Shared drives/Systems`. This maps each stage to 
 
 ## Lead source tracking (added 6 Oct 2026)
 
-- **Airtable Full CRM is the master.** Every lead gets `Lead Source` (dropdown: LW Email Campaign, LinkedIn Engagement, LinkedIn Inbound, DM Outbound, Instagram Inbound, Lead Magnet (107 Questions), Kit Newsletter, Podcast, Referral, Talk / Event, Google, Press / Magazine, Other) and `Knows Me` (Knows personally, Knew of me, Stranger). Channel and relationship are separate on purpose: an old contact who came via a LinkedIn post is LinkedIn Inbound + Knows personally.
+- **Airtable Full CRM was the master until 14 Nov 2026** (now a frozen backup, see "CRM: Supabase" below; the field definitions here still apply to the Supabase columns of the same name). Every lead gets `Lead Source` (dropdown: LW Email Campaign, LinkedIn Engagement, LinkedIn Inbound, DM Outbound, Instagram Inbound, Lead Magnet (107 Questions), Kit Newsletter, Podcast, Referral, Talk / Event, Google, Press / Magazine, Other) and `Knows Me` (Knows personally, Knew of me, Stranger). Channel and relationship are separate on purpose: an old contact who came via a LinkedIn post is LinkedIn Inbound + Knows personally.
 - Tick-boxes `Discovery Call`, `Sales Call`, `Won` carry each lead's funnel. Back-filled from the Sales Conversion tab.
 - `Referred By` holds the referrer name or publication.
 - `Contact Type` (added 6 Oct 2026): Client family (parents, siblings, partners on a client project) and Test rows are not leads and are left off the Lead Source tab. Blank means Lead. A client's buyer is a Lead with Won ticked. Kit's Seg: Past Clients and Seg: In Progress tags are the client list to check new rows against.
@@ -49,3 +49,15 @@ All under `https://calendly.com/meandmyoldman/`. Individual slots hyperlink as `
 
 - `15min-connect`, `20min-connect`, `30min-connect`: the "connect" set, for friends and network (Vinesy, 7 Oct). Use `30min-connect` as the open-diary link at the end of a friend email.
 - `20min-family-story-discovery-session`, `30min-family-story-discovery-session`: discovery calls for leads.
+
+## CRM: Supabase (live 14 Nov 2026)
+
+The CRM moved off Airtable on 14 Nov 2026. Build notes and import files: `scratch/crm-supabase-2026-11-14/README.md`.
+
+- **Database:** Supabase project MMOM, id `qzyriepsoxfcnziydobk`, London (eu-west-2), free plan, Neil's account. Claude reaches it through the Supabase connector (`execute_sql`). Tables: contacts, deals, touches, actions, campaigns, projects, edits, editors, invoices, payments, weekly_snapshots. Row-level security is on for every table and the public key reads nothing.
+- **Trello is where Neil works leads:** list "Lead Gen", first on the M&MOM board, one card per lead due within 7 days. Supabase is the record, Trello is the surface. Each open action carries its `trello_card_id`.
+- **Logging a lead:** every automation uses `private.log_lead(...)` (find or create by email, deal, touch, open action, no duplicates).
+- **Kit:** two-way sync every night at 02:15 (Supabase cron job `kit-sync-nightly`, edge function `kit-sync`, source in `workflows/supabase/functions/kit-sync/`). Kit to Supabase: every subscriber's id, state and tags; new subscribers become leads. Supabase to Kit: a deal stage adds a segment tag (discovery, sales call or proposal adds "Seg: In Sales"; won in the last 60 days adds "Seg: In Progress"). Tagging is in **dry-run** until Neil confirms neither tag starts a Kit automation; the would-be tags are logged in `private.kit_tag_log`. Tags are never removed. Runs are logged in `private.kit_sync_runs`.
+- **Backup:** every Sunday 18:00 the `crm-weekly-backup` task exports every table as gzipped JSON to Google Drive, `Mega Claude Cowork/Claude Outputs/CRM Backups/`, keeping the last 12. The database password sits in the Mac Keychain item `mmom-supabase-db` (a copy is in Neil's Passwords app); scripts in `workflows/crm-backup/`. The free plan has no automatic backups, so this is the only one.
+- **Scheduled tasks on Supabase:** fathom-transcript-filer, discovery-session-crm-logger, inbound-weekly-scan, lead-source-sync, weekly-sales-tracker, crm-weekly-backup, xero-weekly-pull (Sundays 17:00, Xero read-only into invoices, payments and weekly_snapshots). They only run while the Mac is on and the app open; the Kit sync runs inside Supabase and does not need the Mac.
+- **Airtable cut-over: Mon 30 Nov 2026** (set by Claude, Neil had no view). Until then Airtable is a frozen backup that nothing writes to. On that date, if Neil has worked from Lead Gen for two weeks without needing Airtable, Claude asks him for the yes to archive Airtable, the Client Sales Analysis sheet and the three Production Tracker sheets. Nothing is deleted without that yes.

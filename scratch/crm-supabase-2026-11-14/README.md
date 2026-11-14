@@ -23,10 +23,12 @@ Loaded into a real Postgres (PGlite) with Supabase's auth stubbed: 711 contacts 
 - Scheduled tasks on Supabase: fathom-transcript-filer, discovery-session-crm-logger, inbound-weekly-scan, lead-source-sync, weekly-sales-tracker, crm-weekly-backup (new, Sundays 6pm). questions-lead-crm-logger is not scheduled; the Kit sync replaces it.
 - Skills on Supabase: hustle v2.9, inbound v1.3.
 
-## Still to decide
+## Decided since
 
-- The Airtable cut-over date. Until then Airtable is the backup and nothing writes to it from the new side.
-- How many Lead Gen cards a day, and how many minutes. Today there are 17, 12 of them overdue.
+- Airtable cut-over: Mon 30 Nov 2026 (see knowledge/systems-map.md). Lead Gen cards: as many as are due, a handful a day (Neil).
+- Kit two-way sync live nightly at 02:15, tagging in dry-run.
+
+## Still to decide
 - `review.md`: 56 contacts to check by eye (possible swapped names, same-name pairs, merged rows). None blocks the import.
 
 ## Staged hustle change (v2.9, goes live once Supabase is connected and Neil says yes to dropping the Google Doc)
