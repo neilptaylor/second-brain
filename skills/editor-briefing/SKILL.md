@@ -1,8 +1,11 @@
 ---
 name: editor-briefing
-description: "Creates an Editor Briefing doc for a client editing session at Me & My Old Man, links it to the Drive editing folder and the matching recording (Riverside or Zoom), reformats the raw transcript into a clean Google Doc and .md file, proposes chapter titles from the transcript (fixed formula for a Child Briefing or Wrap Up, 3-4 house-style options for a Parent Session), fills in the music track for each chapter and logs each selected track against its chapter in the music tracking sheet, flips the session's Status/Onboarding fields in Airtable, and drafts the Gmail handoff to the assigned editor. Also handles interviewer prep: after the last child in a family is recorded, it builds an Interview Briefing for the parent's Session 1 from all children's transcripts; after a parent's Session 1, it builds a follow-up briefing for Session 2, and so on for later sessions. Use whenever Neil says \"brief the editor for [family/interviewee] session [n]\", \"create the briefing doc for [name]\", \"set up Ch[x]&[y] briefing\", or names a family + chapters + session number for handing a recording to an editor. Trigger even on terse asks like \"briefing for Jim Kumar S2\" — ask for missing pieces rather than skipping."
+description: "Creates an Editor Briefing doc for a client editing session at Me & My Old Man, links it to the Drive editing folder and the matching recording (Riverside or Zoom), reformats the raw transcript into a clean Google Doc and .md file, proposes chapter titles from the transcript (fixed formula for a Child Briefing or Wrap Up, 3-4 house-style options for a Parent Session), fills in the music track for each chapter and logs each selected track against its chapter in the music tracking sheet, moves the session's status on in the Supabase production record, and drafts the Gmail handoff to the assigned editor. Also handles interviewer prep: after the last child in a family is recorded, it builds an Interview Briefing for the parent's Session 1 from all children's transcripts; after a parent's Session 1, it builds a follow-up briefing for Session 2, and so on for later sessions. Use whenever Neil says \"brief the editor for [family/interviewee] session [n]\", \"create the briefing doc for [name]\", \"set up Ch[x]&[y] briefing\", or names a family + chapters + session number for handing a recording to an editor. Trigger even on terse asks like \"briefing for Jim Kumar S2\" — ask for missing pieces rather than skipping."
 ---
 
+<!-- v1.15 — 2026-11-14: Step 4 uses the short session types, sets deadline_on, and knows the paid status and v1_on. -->
+<!-- v1.14 — 2026-11-14: Step 4 now updates the Supabase edits row (status, editor, session date, doc link) instead of Airtable. Editors see their own rows on the dashboard. -->
+<!-- v1.13 — 2026-11-12: added Step 4b, move the family's hours from tracker columns I-K into C-E (where they are counted) and refresh business-stats.md. -->
 <!-- v1.12 — 2026-11-03: Abhi's handover always states the GBP fee and links his rate card (editor-contacts.md). Wrap Up commentary names which people share a Riverside track and notes the high-quality tracks go in the Drive folder. -->
 <!-- v1.11 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.10 — 2026-10-05: Titles section moved to the bottom of the doc and
@@ -81,7 +84,9 @@ step, in each editor's own established style.
    Google Doc and .md file saved in the session folder
 3b. Propose chapter titles and write them into the doc
 3c. Log every chosen track in tab 2 ("Family - Selected Tracks") of the music sheet
-4. Update the Airtable Editor Pipeline
+4. Update the production record in Supabase
+4b. Move the family's hours into the counted columns of the Total Hours tracker,
+   then refresh business-stats.md
 5. Check whether this triggers an interviewer briefing (last child session, or
    parent S1, S2, S3...) and build it if so
 6. Draft the Gmail handoff to the assigned editor
@@ -419,30 +424,65 @@ Write the chosen titles (or the options, for a Parent Session) into the
 Step 2, replacing the `Ch[x] TBC` placeholders.
 
 
-## Step 4: Update the Airtable Editor Pipeline
+## Step 4: Update the production record (Supabase)
 
-Base: **M&MOM Database**, table: **Editor Pipeline**. Find the row matching the
-family name + interviewee + session type (e.g. Family Name = "Kumar", Interviewee =
-"Jim", Session Type matching the chapters/session you're briefing).
+Since 14 Nov 2026 the record is Supabase (project `qzyriepsoxfcnziydobk`),
+table `edits`, reached with the Supabase connector's `execute_sql`. Airtable's
+Editor Pipeline is a frozen backup until the 30 Nov 2026 cut-over: do not
+write to it. The editor sees this row on their own login, so keep it right.
 
-Update:
-- **Status** → `To Edit` (it was previously `To Schedule`, `To Record`, etc. —
-  moving to "To Edit" reflects that the editor now has what they need). When
-  writing to this field via the Airtable update tool, pass the option's plain
-  name as a string (e.g. `"To Edit"`), not an `{id: ...}` object — the field
-  update fails to parse otherwise.
-- **Onboarding** → `TBC` if it's currently blank (this field tracks onboarding
-  status separately and defaults to TBC once a session enters the pipeline)
+Find the row: `edits` joined to `projects` on `family_name`, matched on `who`
+(the interviewee's first name, or "Family" for the Wrap Up) and `session_type`
+("1hr Ch", "2hr Parent", "1hr Wrap Up") / `session_number` (parent sessions are 1, 2, 3, not chapter numbers, so Ch3&4
+is `session_number` 1).
 
-If you can't find a matching row, don't create one blind — tell Neil so he can
-check the family/session naming in Airtable. Note: Airtable's Session Type field
-uses generic labels like "2hr Parent S1/S2/S3", not chapter numbers — a session
-Neil describes by chapter (e.g. "Ch3&4") may map to "2hr Parent S1" in Airtable.
-If the Drive folder naming and Airtable session dates/types don't obviously agree
-with what Neil described (e.g. the row's logged Session Date is a different day
-than the actual recording), don't block on it — update the row that matches on
-family + interviewee + session type, and flag the date mismatch to Neil in
-Step 7 rather than guessing which row to update or skipping the update entirely.
+```sql
+select e.id, e.who, e.session_type, e.session_number, e.status, e.session_at, ed.name editor
+from edits e join projects p on p.id = e.project_id
+left join editors ed on ed.id = e.editor_id
+where p.family_name = 'Kumar' and e.who = 'Jim';
+```
+
+Update, using `update edits set ... where id = '...'`:
+- `status` to `'to_edit'` (enum `edit_status`: `tbc`, `to_schedule`, `to_record`,
+  `to_brief`, `to_edit`, `to_feedback`, `complete`, `paid`).
+- `editor_id` to the assigned editor's `editors.id` if it is still null.
+- `session_at` to the recording date if it is blank.
+- `deadline_on` to the V1 deadline if Neil gives one for the handoff email.
+  The editor (or Neil) sets `v1_on` when V1 arrives.
+- Put the briefing doc link in `notes` so the editor can find it from their
+  own view, keeping anything already there.
+
+If you can't find a matching row, don't create one blind: tell Neil so he can
+check the family and session naming. If the row's `session_at` is a different
+day from the actual recording, update the row anyway and flag the mismatch in
+Step 7. If the family has no `projects` row at all, tell Neil and point to the
+new-client skill.
+
+## Step 4b: Move the hours into the counted columns (Total Hours tracker)
+
+New clients are logged with their planned hours parked in columns I to K of the
+[Total Hours tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit)
+(tab "Total Hrs": I = Child, J = Parent, K = Wrap Up). Only columns C to E on the
+same row (C = Child, D = Parent, E = Wrap Ups) feed the Sub-Total, Total and the
+footer "Total Hours", so hours do not count until they are moved across.
+
+When you brief a family:
+1. Open the tracker and find the family's row (match the Family column in A to B).
+2. Move that row's hours from I to C, J to D and K to E (cut, not copy: leave I to K
+   empty on that row afterwards). Keep any hours already sitting in C to E, and
+   never overwrite a different figure without telling Neil. If a column is blank
+   in I to K, leave the matching C to E cell alone.
+3. Read back the Sub-Total and the footer "Total Hours" so you can quote the new
+   total in Step 7.
+4. Refresh `knowledge/offer/business-stats.md` from the tracker (families = rows
+   with a family name, hours = footer Total Hours rounded to the nearest 10,
+   countries = the Country # sub-total), and update its date line. Do this here
+   even if another prompt normally does it, so the file never lags the tracker.
+   If the figures already match, say "business-stats already current" in Step 7.
+
+If the family has no row, or the hours are not in I to K, tell Neil rather than
+guessing the hours.
 
 ## Step 5: Check for an interviewer briefing
 
@@ -454,14 +494,14 @@ automatically — don't ask Neil first, just do it and tell him in Step 7. If
 Neil tells you a separate Interview Briefing for this exact session was
 already created independently (e.g. earlier the same day), skip this step —
 don't duplicate it. If Neil explicitly says not to build it yet (e.g. because
-another child hasn't been interviewed yet even though Airtable/Drive suggest
+another child hasn't been interviewed yet even though Supabase/Drive suggest
 this is the last one), skip it and say so plainly in Step 7 — don't second-guess him.
 
 ### Case A: This was the last child session in the family
 
 Check both places, since either alone can be stale:
 
-- **Airtable**: pull every Editor Pipeline row with the same Family Name. Look
+- **Supabase**: pull every `edits` row for the family (`projects.family_name`). Look
   at the children (Parent/Child or Session Type will tell you who's a child vs
   a parent) and check whether all of them now have a session recorded/briefed
   (Status of `To Edit` or further along, not still `To Schedule`/`To Record`).
@@ -470,7 +510,7 @@ Check both places, since either alone can be stale:
   recorded, so this isn't the last one.
 
 Only proceed if both checks agree every child is done. If they disagree (e.g.
-Airtable shows a child still "To Record" but there's a Drive folder for them, or
+Supabase shows a child still `to_record` but there's a Drive folder for them, or
 vice versa), don't guess — flag the mismatch to Neil in Step 6 instead of
 building the briefing.
 
@@ -529,7 +569,7 @@ Don't run the `referral-landing-page` skill yourself as part of this one — jus
 
 This step always runs — don't ask Neil first, just draft it and mention it in
 Step 7. Read `references/editor-contacts.md` for the recipient address and
-email style rules, matched against the `Editor` value on the Airtable row you
+email style rules, matched against the editor on the Supabase row you
 updated in Step 4.
 
 1. Resolve the editor's real email address from `editor-contacts.md`. If the
@@ -537,7 +577,7 @@ updated in Step 4.
    editor's name in past briefing-handoff subject lines to find their address
    — don't guess an address from a name pattern. Watch for name collisions:
    Neil has both editors and unrelated clients/interviewees who can share a
-   first name (e.g. an editor "Jody" vs. a client "Jodie Taylor"), confirm
+   first name (e.g. the editor Jodie vs. the interviewee Jodie Taylor), confirm
    the address by checking it against actual past briefing threads to that
    exact address before using it.
 2. Follow that editor's saved style exactly, including whether a rate and/or
@@ -575,7 +615,7 @@ updated in Step 4.
 Summarize what was created/updated: the doc link, the Drive folder link, the
 transcript Google Doc + .md links, whether the recording link needs to be
 added by hand (Riverside without Chrome access), the music tracks used (or
-left TBC), the Airtable status change (and any date/naming mismatch flagged),
+left TBC), the status change in Supabase (and any date/naming mismatch flagged),
 the Gmail draft created (recipient + subject), and — if applicable — the
 interviewer briefing you built (or the mismatch you flagged, or that Neil
 asked to hold it back), and — if this was a Wrap Up session — the referral-landing-page

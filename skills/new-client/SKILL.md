@@ -15,6 +15,9 @@ description: >
 <!-- v1.2 — 2026-07-24: Added Airtable Editor Pipeline logging step so upcoming sessions are tracked (TBC) from the moment a client closes, ahead of real dates. -->
 <!-- v1.3 — 2026-08-24: Added Music Selection Tracker Google Sheet logging step, so intro/outro picks are tracked per chapter and don't get duplicated within a family. -->
 <!-- v1.4 — 2026-09-22: Retranslated from Bronze/Silver/Gold to the A to D option ladder. Option A is the only one with no Wrap Up. B gets a buyer chapter, C gets one shared children chapter. -->
+<!-- v1.9 — 2026-11-14: session types shortened (1hr Ch, 2hr Parent, 1hr Wrap Up), added v1_on/deadline_on/paid status, and the prompt-driven session-dates step from Calendar and Calendly. -->
+<!-- v1.8 — 2026-11-14: production logging moved from Airtable and the Production Tracker sheet to Supabase (projects and edits), which drives the dashboard Production board and the editor logins. -->
+<!-- v1.7 — 2026-11-14: chapter titles are personalised. Child chapters read "ChN. [Name] & [Mum/Granny/Dad]"; use XX placeholders for parent chapter names not yet known, never invent one. Ask whether the family wants a grandchildren folder. Confirm the surname spelling before building. -->
 <!-- v1.5 — 2026-09-22: Added Family Hours & Countries Tracker logging step, and a step to refresh knowledge/offer/business-stats.md from it. business-stats.md is now the single source of truth every content skill reads its families/hours/countries figure from, so it must be kept current the moment a new client is won. -->
 
 <!-- v1.6 — 2026-10-16: Added Client Family Folder step (Shared drive Families/[Surname], five numbered folders as per the Master, link sharing set to Anyone with the link, Viewer) so the post-onboarding "everything you need to know" email can link to it. Also: families with two parent tracks (Sturgess) restart chapter numbering per parent and share one Wrap Up. -->
@@ -173,61 +176,74 @@ Master), not under Editing.
    the file as Restricted afterwards.
 5. Keep the folder link. The post-onboarding email uses it.
 
-## Log the pipeline (Airtable)
+## Log the pipeline (Supabase, the record)
 
-After building the Drive structure, log placeholder entries so upcoming
-sessions are tracked before real dates exist. Base "M&MOM Database"
-(`apprk3RUXdvZNJ8TF`), table "Editor Pipeline" (`tblWkRNY5rcvthBMs`). Use
-`create_records_for_table` with these field IDs:
-- `fldfvHJsC7EILNfpr` Family Name (the surname)
-- `fldvMQG55QBjefTeB` Interviewee (first name)
-- `fldO9gjgDbql5WTxC` Session Type — "1hr Child Briefing" or "2hr Parent
-  Life Story Recording"
-- `fldBeVYeozSiPiewg` Session Label — blank for children, "S1"/"S2"/"S3"
-  for each parent session
-- `fldvpwgWDhllOGcFI` Status — always "TBC" at this stage
-- `fldb3hwVVXTrSJDe5` Editor — the assigned editor, or "TBC" if not yet
-  decided
+Since 14 Nov 2026 the production record is Supabase (project
+`qzyriepsoxfcnziydobk`, tables `projects` and `edits`), reached with the
+Supabase connector's `execute_sql`. Airtable's Editor Pipeline and the
+Production Tracker Google Sheet are frozen backups until the 30 Nov 2026
+cut-over: do not write to them. The dashboard's Production board and each
+editor's own login read straight from these rows.
 
-Create one record per child chapter (Session Type "1hr Child Briefing") —
-**skip this entirely for Option A**, and for Option C create a single record
-for the batched session rather than one per child, same as the folder logic
-above — and one record
-per parent session confirmed with Neil (Session Type "2hr Parent Life Story
-Recording", one row per S.1/S.2/S.3 etc. — match however many sessions Neil
-confirmed for that parent, not always 3). Don't create a Wrap Up record
-here — that gets logged later, closer to when it's actually being
-scheduled, and never at all for Option A.
+First check the family is not already there: `select id from projects where
+family_name = '[Surname]'`. If it is, add only the missing edits.
 
-Real dates get filled in automatically later, triggered off Neil's
-calendar once the family's onboarding call happens (see the
-`onboarding-call-followup-scheduler` scheduled task) — you don't need to
-chase dates now.
+One `projects` row per family, one `edits` row per session:
 
-This Airtable table is a reliability backstop — it captures every session
-even if the step below can't run (e.g. no browser available). It is not
-what Neil looks at day to day.
+- `projects`: `family_name` (surname), `offer_shape` (the enum value for the
+  option, see `knowledge/offer/pricing.md`), `status` `'in_production'`,
+  `started_on` today. Link `buyer_contact_id` and `deal_id` when the won deal
+  exists in Supabase.
+- `edits`: `project_id`, `editor_id` (look up `editors.id` by name, Vuk,
+  Abhi or Jodie, leave null if TBC), `who` (first name, or "Family" for the
+  Wrap Up), `session_type`, `session_number`, `status` `'tbc'`.
+- `session_type` is one of "1hr Ch" (a child session), "2hr Parent" (a parent
+  session, with `session_number` 1, 2, 3), "1hr Wrap Up" or "Other". Same
+  chapter rules as the folders: **skip child rows entirely for Option A**, one
+  row for Option B and C, one per child for D, and **no Wrap Up row for Option
+  A**. For Option C one row for the batched child session with `who` = "Us".
+  The Wrap Up row is added with the others now so the board shows the whole
+  job, status `'tbc'`.
 
-## Also log it in the Production Tracker Google Sheet
+```sql
+with p as (
+  insert into projects (family_name, offer_shape, status, started_on)
+  values ('Surname', 'OFFER_SHAPE', 'in_production', current_date)
+  returning id
+)
+insert into edits (project_id, editor_id, who, session_type, session_number, status)
+select p.id, (select id from editors where name = 'Vuk'), v.who, v.session_type, v.session_number, 'tbc'
+from p, (values
+  ('Rafael', '1hr Ch', null::smallint),
+  ('Graca',  '2hr Parent', 1::smallint),
+  ('Family', '1hr Wrap Up', null::smallint)
+) as v(who, session_type, session_number);
+```
 
-Neil works from a Google Sheet, not Airtable, day to day. Since this skill
-runs in an attended session, also add the same rows directly to the
-Sheet via the browser (claude-in-chrome tools):
-`https://docs.google.com/spreadsheets/d/1LRQVumMLuagg2IUaIBDdwi9Kw4ufNrLhS983M9oto3g/edit`
-("Pipeline" tab). Columns in order: Family, Interviewee, Session Type,
-Session Label, Editor, Status, Session Date, Notes — same values as the
-Airtable rows above. Click the first empty row below the existing data
-(Ctrl+/Cmd+Down from A1 to jump to the last filled row, then move down
-one) and type each row's values across the columns. Leave Session Date
-blank (TBC). If the browser isn't available in this session, skip this
-step — the Airtable record is still there as a backstop, and it can be
-added to the Sheet later.
+Statuses an edit moves through (enum `edit_status`): `tbc`, `to_schedule`,
+`to_record`, `to_brief`, `to_edit`, `to_feedback`, `complete`, `paid`. Other
+date columns: `v1_on` (when the editor delivered V1) and `deadline_on` (V1
+deadline). Read the rows back and list them for Neil.
+
+### Session dates (only when Neil prompts, after the onboarding call)
+
+Don't chase dates at set-up. After the family's onboarding session, when Neil
+says something like "pull the dates for [family]", find the booked sessions in
+Neil's Google Calendar (and Calendly bookings, via the Calendly connector) by
+family surname and invitee names, match each to its `edits` row on `who` and
+type (parent sessions by order, S1 then S2 then S3), and set `session_at` to
+the start time. Move `to_schedule` rows that now have a date to `to_record`.
+Anything you can't match to a booking, leave blank and list for Neil. Never
+guess a date. The dashboard shows the date short, e.g. 14-Dec.
+
+Until the cut-over, also mirror the rows to the Production Tracker Google Sheet
+only if Neil asks; Supabase is the source of truth.
 
 ## Also log it in the Music Selection Tracker Google Sheet
 
 Neil tracks which intro/outro track has been chosen for each chapter so he
 doesn't reuse the same piece of music twice within one family's audio
-documentary. Once the Airtable Editor Pipeline rows above exist (correct
+documentary. Once the Supabase edits rows above exist (correct
 family surname and interviewee first name), add matching rows to the
 Music Selection Tracker Sheet:
 `https://docs.google.com/spreadsheets/d/1DtURDPqUp1rbz6lAGOY_WrCVeoo9l_JcXWJZOQ2fBTg/edit`
@@ -247,7 +263,7 @@ parent chapter-pair into its two chapter rows:
   `Last Name` = surname, `First Name` = parent's first name, `Chapter` =
   `ChN. [Old Man/Mum]` using whichever term Neil used for that parent (e.g.
   a `Ch3&4` session folder becomes two rows: `Ch3. Dad` and `Ch4. Dad`).
-- **Wrap Up**: skip for now, same as the Airtable step above — it gets
+- **Wrap Up**: skip for now, same as the Supabase step above — it gets
   logged later, closer to when it's actually scheduled, and never for
   Option A.
 
@@ -257,7 +273,7 @@ this family's existing `Last Name` entries so you don't create a duplicate
 row for a chapter that's already logged.
 
 Use the claude-in-chrome browser tools to edit this Sheet, same as the
-Production Tracker step above. If the browser isn't available in this
+browser steps above. If the browser isn't available in this
 session, skip this step and flag it clearly so Neil (or a later run) can
 add the rows once a browser is available.
 
@@ -286,7 +302,7 @@ Add one new row for this family:
   blank for UK families or repeat countries.
 
 Use the claude-in-chrome browser tools to edit this Sheet, same as the
-Production Tracker step above. If the browser isn't available in this
+browser steps above. If the browser isn't available in this
 session, skip this step and flag it clearly — the stats refresh below
 depends on it, so do it as soon as a browser is available.
 
@@ -312,14 +328,13 @@ won, using the tracker sheet you just updated:
 
 Do this even if the Sheet step above had to be skipped for lack of a
 browser — in that case, compute the new totals from what you just logged
-in Airtable/the Production Tracker instead, and flag that the Sheet itself
+in Supabase instead, and flag that the Sheet itself
 still needs the row added later.
 
 ## After building
 
 List back the full folder tree you created (chapter names, subfolder names,
-doc names) AND the pipeline rows you logged (Airtable and, if you managed
-it, the Production Tracker Sheet, the Music Selection Tracker Sheet, and
+doc names) AND the production rows you logged (Supabase, plus the Music Selection Tracker Sheet, and
 the Family Hours & Countries Tracker), plus the new families/hours/
 countries figures now in `business-stats.md`, so Neil can quickly eyeball
 all of it against what he asked for — this catches naming mistakes before
