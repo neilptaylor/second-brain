@@ -2,6 +2,7 @@
 name: hustle
 description: "Neil's one skill for every follow-up he owes, in two halves. SALES / LEAD GEN (prospects in the Airtable CRM, the chase ladder, LinkedIn Asking Engine DMs, calls, proposals, lapsed re-opens) and NETWORK (referrals, clients' testimonials and referral pages, PR and press, partnerships, collabs, events, old-pals replies, connectors). Runs a cross-source sweep of Airtable, Gmail, Trello and Calendar, then returns who needs what, what stage they are at and a draft. Invoke with 'hustle' or '/follow-ups'. Also use for 'who's due', 'run the pipeline', 'follow-ups today', 'what's outstanding', 'cleanse the list', 'who's gone quiet', 'what do I send', 'chase [name]', 'nudge', 'park it', 'go/no-go', 're-open [lead]', 'referral ask', 'thank you email', 'welcome email for [new client]', 'WhatsApp voice note for', 'LinkedIn outreach', 'today's five', 'PR chase', 'pitch [journalist/outlet]', 'events I should apply to', 'chase [organiser]', or any DM, pitch or press message. Replaces the old follow-up and sales-hustle skills."
 ---
+<!-- v2.8 — 2026-11-14: cards built outside a hustle run (from old hustle files or Airtable) are checked against Gmail first on the next run before any draft is sent (Neil). -->
 <!-- v2.7 — 2026-11-14: Sales cards due within 7 days live in the new "Lead Gen" list on the M&MOM board (the board no longer has a "This Week" list). Search before creating, move rather than duplicate. Supabase read/write and dropping the Google Doc step are staged, not live (CRM build, see scratch/crm-supabase-2026-11-14/). -->
 <!-- v2.6 — 2026-11-09: every run ends with the hustle list saved as a Google Doc in the Drive folder 00 Hustle, link in the closing message (Neil). -->
 <!-- v2.5 — 2026-11-06: every drafted message gets its follow-up drafted too, in Gmail drafts, with a send date (Neil). -->
@@ -54,6 +55,8 @@ Airtable is the long list. Trello is the queue Neil opens every morning. Airtabl
 - Email: search Gmail by the person's address and name. The newest message wins. If they spoke last and Neil hasn't replied, the card is due today.
 - LinkedIn or WhatsApp: cannot be read. If the card's last contact is LinkedIn/WhatsApp and older than its due date, ask Neil in one batched line: "Screengrab the latest for: X, Y, Z." Update the card from the screenshots.
 - Calls: Fathom and Calendar.
+
+**Cards made outside a hustle run are unchecked until a run checks them.** A card whose drafts came from an older hustle file or from Airtable (the 17 Lead Gen cards made on 14 Nov 2026 all say "not yet checked against Gmail") is checked first on the next run, before any new drafting: search Gmail for the person, rebuild Last contact, and rewrite or drop the draft if the thread has moved on. Then delete the "not yet checked" note from the card. Never let Neil send a draft from an unchecked card.
 
 **Gaps get fixed on the run, no asking:** a LIVE Airtable row with no open card gets one created (draft written from the last contact). A card for someone who has bought, said no or gone to Network is closed with a one-line comment. Then write back to Airtable every run: Last Action (one line), Last Action date, Next Action Date and Next Line so the long list stops drifting (this overrides the older "do not write Airtable" line below for that one field).
 

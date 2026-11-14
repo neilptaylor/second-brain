@@ -26,7 +26,7 @@ Loaded into a real Postgres (PGlite) with Supabase's auth stubbed: 711 contacts 
 - How many Lead Gen cards a day, and how many minutes. Today there are 17, 12 of them overdue.
 - `review.md`: 56 contacts to check by eye (possible swapped names, same-name pairs, merged rows). None blocks the import.
 
-## Staged hustle change (v2.8, goes live once Supabase is connected and Neil says yes to dropping the Google Doc)
+## Staged hustle change (v2.9, goes live once Supabase is connected and Neil says yes to dropping the Google Doc)
 
 Replace sweep step 1 (Airtable) with:
 
