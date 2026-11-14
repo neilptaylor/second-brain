@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MMOM CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{
+  --bg:#f9f5f0; --card:#fffdfa; --tint:#f3e9e1; --ink:#1c1612; --muted:#6e635b; --line:#e8e1d8;
+  --accent:#b8624a; --accent-soft:#f1dcd3; --good:#3f7a5a; --warn:#b07a1f; --bad:#a6402c;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16120f; --card:#201a16; --tint:#2a221d; --ink:#f3ece4; --muted:#b0a59b; --line:#3a302a;
+    --accent:#d98468; --accent-soft:#3a2720; --good:#7cbf97; --warn:#e0b25c; --bad:#e58a74;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16120f; --card:#201a16; --tint:#2a221d; --ink:#f3ece4; --muted:#b0a59b; --line:#3a302a;
+  --accent:#d98468; --accent-soft:#3a2720; --good:#7cbf97; --warn:#e0b25c; --bad:#e58a74;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2{font-family:Lora,Georgia,serif;font-weight:400;margin:0}
+h1{font-size:28px} h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:20px;margin-bottom:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.sub{color:var(--muted);font-size:13px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.kpi .value{font-family:Lora,serif;font-size:28px;margin-top:2px}
+.kpi .note{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:20px;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--tint);color:var(--muted);margin:1px 4px 1px 0;white-space:nowrap}
+.pill.due{background:var(--accent-soft);color:var(--accent)}
+.pill.flag{background:transparent;border:1px solid var(--warn);color:var(--warn)}
+.muted{color:var(--muted)}
+.bar-row{display:grid;grid-template-columns:120px 1fr 32px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bar{height:10px;background:var(--tint);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:6px}
+.names{color:var(--muted);font-size:12px;margin:-2px 0 8px 130px}
+#login{max-width:360px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+#login label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px}
+#login input{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#login button{margin-top:18px;width:100%;background:var(--accent);color:#fff;border-color:var(--accent);padding:10px}
+.err{color:var(--bad);font-size:13px;margin-top:10px;min-height:1em}
+.empty{color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="login" hidden>
+  <h1>Me &amp; My <em>Old Man</em></h1>
+  <p class="sub">CRM. Sign in to see the numbers.</p>
+  <form id="login-form">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+    <div class="err" id="login-err"></div>
+  </form>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <div>
+      <h1>Me &amp; My <em>Old Man</em></h1>
+      <div class="sub" id="asof"></div>
+    </div>
+    <div><button id="refresh">Refresh</button> <button id="signout">Sign out</button></div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <div>
+      <section>
+        <h2>Chase this week</h2>
+        <div class="scroll"><table id="chase"></table></div>
+      </section>
+      <section>
+        <h2>Won this year</h2>
+        <div class="scroll"><table id="won"></table></div>
+      </section>
+    </div>
+    <div>
+      <section>
+        <h2>Pipeline</h2>
+        <div id="pipeline"></div>
+      </section>
+      <section>
+        <h2>Owed to you</h2>
+        <div class="scroll"><table id="owed"></table></div>
+      </section>
+      <section>
+        <h2>In production</h2>
+        <div id="production"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://qzyriepsoxfcnziydobk.supabase.co";
+// Publishable key: safe in a public page. Every table is closed to anyone not signed in as an admin (row-level security).
+const SUPABASE_KEY = "sb_publishable_6UY1oieI-Gcb5-wBlwXUhA_yi-zZrVs";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const gbp = (p) => "£" + Math.round((p || 0) / 100).toLocaleString("en-GB");
+const day = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"}) : "";
+const short = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", {day:"numeric", month:"short"}) : "";
+const who = (c) => c ? [c.first_name, c.last_name].filter(Boolean).join(" ") : "";
+const today = new Date().toISOString().slice(0, 10);
+const yearStart = today.slice(0, 4) + "-01-01";
+const monthStart = today.slice(0, 7) + "-01";
+const STAGES = [["new","New"],["contacted","Contacted"],["engaged","Engaged"],["in_discussion","In discussion"],["discovery","Discovery"],["sales_call","Sales call"],["proposal","Proposal"]];
+
+async function show() {
+  const { data: { session } } = await db.auth.getSession();
+  $("login").hidden = !!session;
+  $("app").hidden = !session;
+  if (session) load();
+}
+
+$("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("login-err").textContent = "";
+  const { error } = await db.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
+  if (error) { $("login-err").textContent = "That didn't work: " + error.message; return; }
+  show();
+});
+$("signout").onclick = async () => { await db.auth.signOut(); show(); };
+$("refresh").onclick = () => load();
+
+async function q(promise) {
+  const { data, error } = await promise;
+  if (error) throw new Error(error.message);
+  return data || [];
+}
+
+async function load() {
+  $("asof").textContent = "Loading…";
+  try {
+    const [roster, deals, invoices, payments, projects, snaps] = await Promise.all([
+      q(db.from("hustle_roster").select("name,stage,bucket,due_on,channel,title,card_missing,unchecked,action_missing,last_touch_on,last_touch_channel").order("due_on", { ascending: true, nullsFirst: true })),
+      q(db.from("deals").select("id,stage,value_pence,won_on,contact:contacts(first_name,last_name)")),
+      q(db.from("invoices").select("number,total_pence,amount_paid_pence,status,due_on,issued_on,contact:contacts(first_name,last_name)")),
+      q(db.from("payments").select("paid_on,amount_pence").gte("paid_on", yearStart)),
+      q(db.from("projects").select("family_name,status,started_on,delivered_on")),
+      q(db.from("weekly_snapshots").select("week_start,cash_in_bank_pence").order("week_start", { ascending: false }).limit(1)),
+    ]);
+    render({ roster, deals, invoices, payments, projects, snap: snaps[0] });
+    $("asof").textContent = "Updated " + new Date().toLocaleString("en-GB", {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"});
+  } catch (err) {
+    $("asof").textContent = "Couldn't load: " + err.message;
+  }
+}
+
+function render({ roster, deals, invoices, payments, projects, snap }) {
+  const won = deals.filter(d => d.stage === "won" && d.won_on && d.won_on >= yearStart).sort((a, b) => b.won_on.localeCompare(a.won_on));
+  const live = deals.filter(d => STAGES.some(([k]) => k === d.stage));
+  const cashYear = payments.reduce((s, p) => s + p.amount_pence, 0);
+  const cashMonth = payments.filter(p => p.paid_on >= monthStart).reduce((s, p) => s + p.amount_pence, 0);
+  const unpaid = invoices.filter(i => i.status === "AUTHORISED" && i.total_pence > i.amount_paid_pence);
+  const owed = unpaid.reduce((s, i) => s + i.total_pence - i.amount_paid_pence, 0);
+  const making = projects.filter(p => p.status === "in_production");
+  const due = roster.filter(r => r.bucket === "due" || r.bucket === "this week" || r.bucket === "no next step");
+
+  const kpi = (label, value, note) => `<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note || ""}</div></div>`;
+  $("kpis").innerHTML = [
+    kpi("Cash in this month", gbp(cashMonth), gbp(cashYear) + " this year"),
+    kpi("Won this year", won.length, gbp(won.reduce((s, d) => s + (d.value_pence || 0), 0)) + " where the value is known"),
+    kpi("Live leads", live.length, live.filter(d => ["discovery","sales_call","proposal"].includes(d.stage)).length + " at discovery or later"),
+    kpi("Owed to you", gbp(owed), unpaid.length + " invoices awaiting payment"),
+    kpi("In production", making.length, "families"),
+    kpi("Cash in bank", snap ? gbp(snap.cash_in_bank_pence) : "–", snap ? "week of " + short(snap.week_start) : "after Sunday's Xero pull"),
+  ].join("");
+
+  $("chase").innerHTML = due.length ? `<tr><th>Who</th><th>Next</th><th>Due</th></tr>` + due.map(r => {
+    const flags = [
+      r.action_missing ? '<span class="pill flag">no next step</span>' : "",
+      r.card_missing ? '<span class="pill flag">no card</span>' : "",
+      r.unchecked ? '<span class="pill flag">check Gmail first</span>' : "",
+    ].join("");
+    const last = r.last_touch_on ? `<div class="muted" style="font-size:12px">last: ${short(r.last_touch_on)}${r.last_touch_channel ? ", " + esc(r.last_touch_channel) : ""}</div>` : "";
+    return `<tr><td><strong>${esc(r.name)}</strong>${last}</td>
+      <td>${esc(r.title || "")} ${r.channel ? `<span class="pill">${esc(r.channel)}</span>` : ""}<div>${flags}</div></td>
+      <td class="num">${r.due_on ? `<span class="pill ${r.bucket === "due" ? "due" : ""}">${r.due_on < today ? "overdue " : ""}${day(r.due_on)}</span>` : ""}</td></tr>`;
+  }).join("") : `<tr><td class="empty">Nothing due this week.</td></tr>`;
+
+  const max = Math.max(1, ...STAGES.map(([k]) => live.filter(d => d.stage === k).length));
+  $("pipeline").innerHTML = STAGES.map(([k, label]) => {
+    const rows = live.filter(d => d.stage === k);
+    if (!rows.length) return "";
+    return `<div class="bar-row"><span>${label}</span><div class="bar"><span style="width:${rows.length / max * 100}%"></span></div><span class="num">${rows.length}</span></div>
+      <div class="names">${rows.map(d => esc(who(d.contact))).join(", ")}</div>`;
+  }).join("") || `<p class="empty">No live leads.</p>`;
+
+  $("won").innerHTML = won.length ? `<tr><th>Family</th><th>Won</th><th class="num">Value</th></tr>` + won.map(d =>
+    `<tr><td>${esc(who(d.contact))}</td><td>${short(d.won_on)}</td><td class="num">${d.value_pence ? gbp(d.value_pence) : '<span class="muted">not set</span>'}</td></tr>`
+  ).join("") : `<tr><td class="empty">No wins with a date yet.</td></tr>`;
+
+  $("owed").innerHTML = unpaid.length ? `<tr><th>Invoice</th><th>Who</th><th>Due</th><th class="num">Owed</th></tr>` + unpaid.sort((a, b) => (a.due_on || "").localeCompare(b.due_on || "")).map(i =>
+    `<tr><td>${esc(i.number)}</td><td>${esc(who(i.contact)) || '<span class="muted">not matched</span>'}</td><td>${i.due_on < today ? '<span class="pill due">overdue</span> ' : ""}${short(i.due_on)}</td><td class="num">${gbp(i.total_pence - i.amount_paid_pence)}</td></tr>`
+  ).join("") : `<tr><td class="empty">Nothing owed.</td></tr>`;
+
+  $("production").innerHTML = making.length
+    ? making.map(p => `<span class="pill" style="font-size:13px;padding:3px 10px">${esc(p.family_name)}</span>`).join("")
+    : `<p class="empty">No families in production.</p>`;
+}
+
+db.auth.onAuthStateChange(() => {});
+show();
+</script>
+</body>
+</html>
