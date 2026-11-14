@@ -42,20 +42,20 @@ Never two asks in a row. Never "did you get my proposal?". Never apologise for f
 
 ## The daily run
 
-Airtable base `apprk3RUXdvZNJ8TF`, table `tblFy3hGmEDRBgExi`. Tick-boxes: Discovery Call `fldZsZog4AojVq4Gp`, Sales Call `fldJN2rVcM1V1GXc1`, Won `fldDkXfkfsu6HBXnn`.
+Supabase project `qzyriepsoxfcnziydobk` (since 14 Nov 2026, see `SKILL.md` "The chase queue"). Funnel flags live on `deals`: `discovery_call`, `sales_call`, `stage`. Airtable (base `apprk3RUXdvZNJ8TF`) is a read-only backup until Neil's cut-over date.
 
-**A. Pull the whole roster, not the due list.** Every row with Lead Status In Discussion, Engaged, Contacted, or New with a real source (not Kit Newsletter or Lead Magnet only). Drop Type Duplicate, Client family and Test. Page through every page of results. Older rows have First and Last Name swapped. A lead on two rows is merged into the row with the most history, the other marked Type Duplicate, never deleted. Sort every row into one bucket:
-- **LIVE:** any touch history (Last Action, Next Line, Follow-up Date), a Gmail thread or booking in the last 60 days, Temp Hot, or a draft in `scratch/`.
+**A. Pull the whole roster, not the due list.** Every `deals` row whose `stage` is new, contacted, engaged, in_discussion, discovery, sales_call or proposal, joined to `contacts` where `contact_type = 'lead'`. Client family and test contacts are left out by type. A person found on two contacts is merged into the one with the most history (keep both emails in `other_emails`, move its touches and actions across), never just deleted, and Neil is told. Sort every row into one bucket:
+- **LIVE:** any `touches` row or open `actions` row, a Gmail thread or booking in the last 60 days, temperature Hot, or a draft in `scratch/`.
 - **NURTURE:** Engaged or Warm with nothing else. No chase. Names only.
 - **LAPSED:** Temp Lapsed or a lapsed Stage. Only the 4 to 6 week no-ask drip check.
 
-**B. Gather evidence for every LIVE lead, in this order.** Gmail both directions for 60 days by the lead's address (who spoke last and when). Google Calendar events titled "<Name> and Neil Taylor", 14 days back to 60 forward (past means held, future means booked). Fathom for held calls. Drive (prospect or family folder, Sales Calls folder) and `scratch/` for drafts already written. WhatsApp and LinkedIn: use Airtable's Last Action and anything Neil has pasted. For leads on those channels whose Last Action is over 3 days old, ask once in one batched list. Then the Trello Inbox cards and the M&MOM board, and a Gmail sweep of the last 14 days for threads where someone else spoke last and Neil has not replied. Match each to a roster row or flag it as a lead not yet in Airtable.
+**B. Gather evidence for every LIVE lead, in this order.** Gmail both directions for 60 days by the lead's address (who spoke last and when). Google Calendar events titled "<Name> and Neil Taylor", 14 days back to 60 forward (past means held, future means booked). Fathom for held calls. Drive (prospect or family folder, Sales Calls folder) and `scratch/` for drafts already written. WhatsApp and LinkedIn: use the latest `touches` row and anything Neil has pasted. For leads on those channels whose last touch is over 3 days old, ask once in one batched list. Then the M&MOM board (Lead Gen first), and a Gmail sweep of the last 14 days for threads where someone else spoke last and Neil has not replied. Match each to a contact or flag it as a lead not yet in Supabase.
 
 **C. Sync status without being asked.**
-- Booked call found: tick Discovery Call (Sales Call if it is a proposal call), Follow-up Date = the call date, Next Line "CALL <day, time UK>. Nothing to chase before it. After: post-call follow-up same day", Lead Status In Discussion.
-- Held: keep the tick, Follow-up Date the next day. Canceled or declined: untick, note, back on the ladder.
-- A Family Onboarding call booked, or a payment or invoice email: propose Won - Recent, never set it without Neil's yes. Before reading a quiet Xero month as "nothing billed", check Lead Status: Won - Recent is the tell that someone paid, often by Stripe.
-- A reply received: log Last Action.
+- Booked call found: set `deals.discovery_call` (or `sales_call` if it is a proposal call) and its date, `stage` discovery or sales_call. The open action becomes due on the call date, title "CALL <day, time UK>. Nothing to chase before it. After: post-call follow-up same day".
+- Held: keep the flag, action due the next day. Canceled or declined: clear the flag, log a touch, back on the ladder.
+- A Family Onboarding call booked, or a payment or invoice email: propose won, never set `stage = 'won'` without Neil's yes. Before reading a quiet Xero month as "nothing billed", check for recent won deals: that is the tell that someone paid by another route.
+- A reply received: insert a `touches` row with `direction 'in'`.
 - A calendar reminder made obsolete by a booking: list it for Neil.
 
 **D. Decide per lead, one line each:** stage (touch count from the evidence, days since last touch, moving or stalled, age), the rung (touch 1, touch 2, fork, exit, re-open, no-ask drip, call prep, post-call, or nothing today), relationship (close = friends, chummy = has met or a warm thread, unknown = stranger, from Knows Me plus the tone of the thread), channel, the one question, the tone in a few words.
@@ -101,7 +101,7 @@ Invoices: search Xero for the surname first, copy the nearest existing draft, ma
 
 ## A new lead comes in
 
-Neil says "add [name] to airtable, lead source [x], email, number". Create the row with Lead Source (dropdown), Knows Me if he says, Referred By for the referrer or publication, Email, Phone, Lead Status "In Discussion". If the source is missing, ask in one line. Never pick one. The Lead Source tab of the Lead Gen sheet is fed from these fields every Monday (see `knowledge/systems-map.md`). When a lead books or holds a discovery call or sales call, or wins, tick the box the same turn.
+Neil says "add [name], lead source [x], email, number" (or still says "add to airtable"). Search Supabase first by name and email so nobody goes in twice. Then insert into `contacts` (`lead_source` from the options in `knowledge/systems-map.md`, `knows_me` if he says, `referred_by`, `email`, `phone`, `lead_status` "In Discussion"), a `deals` row at stage in_discussion, and an open `actions` row with its date, plus the Trello card. If the source is missing, ask in one line. Never pick one. When a lead books or holds a discovery call or sales call, or wins, set the deal flag and stage the same turn. Until the lead-source-sync task is repointed to Supabase, new leads also need a row in Airtable for the Monday Lead Source report: say so to Neil rather than writing it.
 
 ## What the advisers add
 

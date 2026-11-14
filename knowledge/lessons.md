@@ -14,6 +14,8 @@ Imported from the Drive Cowork folder on 22 September 2026. 34 entries, May to S
 
 ## Log
 
+[2026-11-14] DECISION (skill hustle v2.9, CRM build): Supabase project MMOM (qzyriepsoxfcnziydobk, London) is now the long list. hustle reads lead_gen_due and deals_without_action and writes touches, actions and deal stage on every "sent". Airtable is a read-only backup until Neil sets the cut-over date. | RULE: never write Airtable from hustle; a new lead goes into Supabase, and Neil is told it also needs an Airtable row only while lead-source-sync still reads Airtable.
+
 [2026-11-14] CORRECTION (cross-cutting, setting up a new tool): I sent Neil to create the Supabase project with a one-line "London region" and gave the field-by-field answers only after he was already on the form. He picked "Europe" (it became Frankfurt) and set the security boxes without guidance. Region cannot be changed after creation. | RULE: before Neil registers, downloads, installs or creates anything with choices in it, give him the full walk-through first: every screen, every field, the exact value to pick, and which choices cannot be undone. Never send him to a sign-up page with a summary.
 
 [2026-11-14] RULE (skill hustle v2.8, from Neil): the 17 Lead Gen cards were built from the 9 and 13 Nov hustle files and Airtable, and none had been checked against Gmail. | RULE: any card built outside a hustle run is checked against Gmail first on the next run (Last contact rebuilt, draft rewritten or dropped if the thread moved on), and the "not yet checked" note is removed. No draft goes from an unchecked card.

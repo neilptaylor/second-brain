@@ -11,8 +11,7 @@ alter default privileges in schema public revoke all on tables from anon;
 alter default privileges in schema public revoke all on sequences from anon;
 alter default privileges in schema public revoke all on functions from anon;
 
-create extension if not exists citext;
-create extension if not exists pgcrypto;
+create extension if not exists citext with schema extensions;  -- Supabase keeps extensions out of public
 
 -- ---------------------------------------------------------------------------
 -- Enums
@@ -330,3 +329,26 @@ grant select on lead_gen_due, deals_without_action, my_edits to authenticated;
 -- Final lock, after every table and view exists: the anon key gets nothing.
 revoke all on all tables in schema public from anon;
 revoke all on all functions in schema public from anon;
+
+-- ---------------------------------------------------------------------------
+-- Applied on Supabase 14 Nov 2026 (migration crm_v1_private_helpers): the helper
+-- functions live in a private schema so the public API cannot call them.
+-- ---------------------------------------------------------------------------
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated, service_role;
+alter function public.is_admin() set schema private;
+alter function public.my_editor_id() set schema private;
+alter function public.edits_editor_guard() set schema private;
+create or replace function private.edits_editor_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if private.is_admin() or auth.uid() is null then return new; end if;
+  if (to_jsonb(new) - 'status' - 'notes' - 'updated_at') <> (to_jsonb(old) - 'status' - 'notes' - 'updated_at') then
+    raise exception 'Editors can change only status and notes';
+  end if;
+  return new;
+end $$;
+revoke all on all functions in schema private from public, anon;
+grant execute on function private.is_admin(), private.my_editor_id() to authenticated, service_role;
+revoke execute on function public.touch_updated_at() from public, anon, authenticated;
