@@ -1,0 +1,8 @@
+// Deploy the CRM dashboard: npx wrangler@4 deploy -c workflows/crm-dashboard.wrangler.jsonc
+{
+  "name": "mmom-crm",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./crm-dashboard" },
+  "workers_dev": true,
+  "preview_urls": false
+}
