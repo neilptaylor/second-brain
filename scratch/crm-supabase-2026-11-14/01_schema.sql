@@ -282,6 +282,11 @@ begin
 end $$;
 create trigger edits_editor_guard before update on edits for each row execute function edits_editor_guard();
 
+-- Table privileges are granted here, not by Supabase's "Automatically expose new tables"
+-- (leave that unticked). Logged-in users get the privilege, RLS above decides which rows.
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated, service_role;
+
 -- Nothing at all for the anon role.
 revoke all on all tables in schema public from anon;
 
