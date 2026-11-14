@@ -120,6 +120,13 @@ a.who{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--muted
       </section>
     </div>
   </div>
+
+  <section id="board">
+    <h2 id="board-title">Production</h2>
+    <div id="board-summary"></div>
+    <label class="sub"><input type="checkbox" id="show-done"> Show finished edits</label>
+    <div class="scroll"><table id="edits"></table></div>
+  </section>
 </div>
 
 <script>
@@ -142,6 +149,9 @@ const link = (href, cls, text, title) => `<a class="${cls}" href="${href}" targe
 const today = new Date().toISOString().slice(0, 10);
 const yearStart = today.slice(0, 4) + "-01-01";
 const monthStart = today.slice(0, 7) + "-01";
+const EDIT_STATUS = {tbc:"TBC", to_schedule:"To schedule", to_record:"To record", to_brief:"To brief", to_edit:"To edit", to_feedback:"With Neil for feedback", complete:"Complete"};
+const EDIT_ORDER = ["to_brief","to_edit","to_feedback","to_record","to_schedule","tbc","complete"];
+let isAdmin = true, editRows = [];
 const STAGES = [["new","New"],["contacted","Contacted"],["engaged","Engaged"],["in_discussion","In discussion"],["discovery","Discovery"],["sales_call","Sales call"],["proposal","Proposal"]];
 
 async function show() {
@@ -170,6 +180,13 @@ async function q(promise) {
 async function load() {
   $("asof").textContent = "Loading…";
   try {
+    const admins = await q(db.from("admins").select("user_id"));
+    isAdmin = admins.length > 0;
+    document.querySelectorAll("#kpis, .grid").forEach(el => el.hidden = !isAdmin);
+    $("board-title").textContent = isAdmin ? "Production" : "Your edits";
+    editRows = await q(db.from("edits").select("who,session_type,session_number,status,session_at,notes,project:projects(family_name,status),editor:editors(name)"));
+    renderEdits();
+    if (!isAdmin) { $("asof").textContent = "Updated " + new Date().toLocaleString("en-GB", {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"}); return; }
     const [roster, deals, invoices, payments, projects, snaps] = await Promise.all([
       q(db.from("hustle_roster").select("name,email,stage,bucket,due_on,channel,title,draft,trello_card_id,gmail_draft_id,card_missing,unchecked,action_missing,last_touch_on,last_touch_channel").order("due_on", { ascending: true, nullsFirst: true })),
       q(db.from("deals").select("id,stage,value_pence,won_on,contact:contacts(first_name,last_name)")),
@@ -240,6 +257,20 @@ function render({ roster, deals, invoices, payments, projects, snap }) {
     ? making.map(p => `<span class="pill" style="font-size:13px;padding:3px 10px">${esc(p.family_name)}</span>`).join("")
     : `<p class="empty">No families in production.</p>`;
 }
+
+function renderEdits() {
+  const showDone = $("show-done").checked;
+  const rows = editRows.filter(e => showDone || e.status !== "complete")
+    .sort((a, b) => (a.project?.family_name || "").localeCompare(b.project?.family_name || "") || (a.session_number || 0) - (b.session_number || 0));
+  const counts = EDIT_ORDER.filter(k => k !== "complete").map(k => [k, editRows.filter(e => e.status === k).length]).filter(([, n]) => n);
+  const summary = counts.map(([k, n]) => `<span class="pill">${EDIT_STATUS[k]}: ${n}</span>`).join("");
+  $("edits").innerHTML = rows.length
+    ? `<tr><th>Family</th><th>Who</th><th>Session</th>${isAdmin ? "<th>Editor</th>" : ""}<th>Status</th><th>Session date</th></tr>` + rows.map(e =>
+      `<tr><td><strong>${esc(e.project?.family_name)}</strong></td><td>${esc(e.who)}</td><td>${esc(e.session_type)}</td>${isAdmin ? `<td>${esc(e.editor?.name || "")}</td>` : ""}<td><span class="pill ${e.status === "to_edit" || e.status === "to_brief" ? "due" : ""}">${EDIT_STATUS[e.status] || esc(e.status)}</span></td><td>${e.session_at ? short(e.session_at.slice(0, 10)) : ""}</td></tr>`).join("")
+    : `<tr><td class="empty">Nothing open.</td></tr>`;
+  $("board-summary").innerHTML = summary;
+}
+$("show-done").onchange = renderEdits;
 
 db.auth.onAuthStateChange(() => {});
 show();
