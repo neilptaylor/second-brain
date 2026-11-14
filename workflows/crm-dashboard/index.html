@@ -79,6 +79,21 @@ td.saved input,td.saved select{border-color:var(--good)}td.failed input,td.faile
 .addbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .addbar input,.addbar select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 button.x{padding:0 8px;color:var(--muted)}
+#leads,#conv{font-size:13px}
+#leads th,#leads td,#conv th,#conv td{padding:4px 6px;white-space:nowrap}
+#leads td.nw,#conv td.nw{white-space:normal}
+#leads input,#leads select,#conv input,#conv select,.toolbar input,.toolbar select{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:2px 4px;max-width:100%}
+#leads .w-sit{width:210px}#conv .w-date{width:70px}#conv .w-val{width:64px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border-radius:999px;padding:3px 11px;font-size:13px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip small{opacity:.7;margin-left:4px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.t-hot{color:var(--bad)}.t-warm{color:var(--warn)}.t-cold{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--tint);border-radius:10px;padding:10px 14px;font-size:13px}
+.stat h3{margin:0 0 6px;font-size:14px;font-weight:600}
+.stat div{display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
@@ -134,6 +149,26 @@ button.x{padding:0 8px;color:var(--muted)}
     </div>
   </div>
 
+  <section id="leads">
+    <h2>Leads</h2>
+    <div class="chips" id="lead-chips"></div>
+    <div class="toolbar">
+      <input id="lead-search" placeholder="Search name, situation, next line" size="34">
+      <select id="lead-temp"></select>
+      <span class="muted" id="lead-count"></span>
+      <span class="muted" id="lead-msg"></span>
+    </div>
+    <div class="scroll" style="max-height:640px;overflow-y:auto"><table id="leads"><thead id="lhead"></thead><tbody id="lbody"></tbody></table></div>
+  </section>
+
+  <section id="convsec">
+    <h2>Sales conversion</h2>
+    <div class="stats" id="conv-stats"></div>
+    <p class="sub">One row per discovery call. Changes here update the lead, and the numbers above follow.</p>
+    <div class="scroll" style="max-height:560px;overflow-y:auto"><table id="conv"><thead id="chead"></thead><tbody id="cbody"></tbody></table></div>
+    <div id="conv-msg" class="sub" style="min-height:1.4em;margin-top:8px"></div>
+  </section>
+
   <section id="board">
     <h2 id="board-title">Production</h2>
     <div id="board-summary"></div>
@@ -180,7 +215,7 @@ const EDIT_ORDER = ["to_brief","to_edit","to_feedback","to_record","to_schedule"
 const DONE = ["complete","paid"];
 let isAdmin = true, editRows = [], editorList = [], projectList = [];
 const SESSION_TYPES = ["1hr Ch","2hr Parent","1hr Wrap Up","Other"];
-const STAGES = [["new","New"],["contacted","Contacted"],["engaged","Engaged"],["in_discussion","In discussion"],["discovery","Discovery"],["sales_call","Sales call"],["proposal","Proposal"]];
+const STAGES = [["new","New"],["contacted","Contacted"],["engaged","Engaged"],["in_discussion","In discussion"],["discovery","Discovery (booked)"],["sales_call","Sales call (booked)"],["proposal","Proposal"]];
 
 async function show() {
   const { data: { session } } = await db.auth.getSession();
@@ -210,20 +245,23 @@ async function load() {
   try {
     const admins = await q(db.from("admins").select("user_id"));
     isAdmin = admins.length > 0;
-    document.querySelectorAll("#kpis, .grid").forEach(el => el.hidden = !isAdmin);
+    document.querySelectorAll("#kpis, .grid, #leads, #convsec").forEach(el => el.hidden = !isAdmin);
     $("board-title").textContent = isAdmin ? "Production" : "Your edits";
     editRows = await q(db.from("edits").select("id,project_id,editor_id,who,session_type,session_number,status,session_at,v1_on,deadline_on,notes,project:projects(family_name,status),editor:editors(name)"));
     if (isAdmin) { editorList = await q(db.from("editors").select("id,name").order("name")); projectList = await q(db.from("projects").select("id,family_name").order("family_name")); fillAddBar(); }
     renderHead(); renderEdits();
     if (!isAdmin) { $("asof").textContent = "Updated " + new Date().toLocaleString("en-GB", {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"}); return; }
-    const [roster, deals, invoices, payments, projects, snaps] = await Promise.all([
+    const [roster, deals, invoices, payments, projects, snaps, leads] = await Promise.all([
       q(db.from("hustle_roster").select("name,email,stage,bucket,due_on,channel,title,draft,trello_card_id,gmail_draft_id,card_missing,unchecked,action_missing,last_touch_on,last_touch_channel").order("due_on", { ascending: true, nullsFirst: true })),
-      q(db.from("deals").select("id,stage,value_pence,won_on,contact:contacts(first_name,last_name)")),
+      q(db.from("deals").select("id,contact_id,stage,value_pence,won_on,lost_on,discovery_call,discovery_on,sales_call,sales_call_on,contact:contacts(first_name,last_name)")),
       q(db.from("invoices").select("xero_invoice_id,number,total_pence,amount_paid_pence,status,due_on,issued_on,contact:contacts(first_name,last_name)")),
       q(db.from("payments").select("paid_on,amount_pence").gte("paid_on", yearStart)),
       q(db.from("projects").select("family_name,status,started_on,delivered_on")),
       q(db.from("weekly_snapshots").select("week_start,cash_in_bank_pence").order("week_start", { ascending: false }).limit(1)),
+      q(db.from("leads_list").select("*").limit(2000)),
     ]);
+    leadRows = leads; dealRows = deals;
+    renderLeads(); renderConv();
     render({ roster, deals, invoices, payments, projects, snap: snaps[0] });
     $("asof").textContent = "Updated " + new Date().toLocaleString("en-GB", {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"});
   } catch (err) {
@@ -238,7 +276,7 @@ function render({ roster, deals, invoices, payments, projects, snap }) {
   const cashMonth = payments.filter(p => p.paid_on >= monthStart).reduce((s, p) => s + p.amount_pence, 0);
   const unpaid = invoices.filter(i => i.status === "AUTHORISED" && i.total_pence > i.amount_paid_pence);
   const owed = unpaid.reduce((s, i) => s + i.total_pence - i.amount_paid_pence, 0);
-  const making = projects.filter(p => p.status === "in_production");
+  const making = [...new Set(editRows.filter(e => !DONE.includes(e.status)).map(e => e.project?.family_name).filter(Boolean))].sort().map(f => ({ family_name: f }));
   const due = roster.filter(r => r.bucket === "due" || r.bucket === "this week" || r.bucket === "no next step");
 
   const kpi = (label, value, note) => `<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note || ""}</div></div>`;
@@ -320,7 +358,7 @@ function renderHead() {
   const ti = (k, cls) => `<th><input class="${cls}" data-filter="${k}" placeholder="filter" value="${esc(filt[k] || "")}"></th>`;
   const se = (k, cls, opts) => `<th><select class="${cls}" data-filter="${k}">${opt("", "All", !filt[k])}${opts.map(([v, t]) => opt(v, t, filt[k] === v)).join("")}</select></th>`;
   const edOpts = [["none", "TBC"]].concat(editorList.map(x => [x.id, x.name]));
-  $("ehead").innerHTML = `<tr><th>Family</th><th>Who</th><th>Type</th><th>#</th>${isAdmin ? "<th>Editor</th>" : ""}<th>Status</th><th>Session</th><th>V1</th><th>Deadline</th>${isAdmin ? "<th></th>" : ""}</tr>
+  $("ehead").innerHTML = `<tr><th>Family</th><th>Who</th><th>Type</th><th>#</th>${isAdmin ? "<th>Editor</th>" : ""}<th>Status</th><th>Rec date</th><th>V1</th><th>Deadline</th>${isAdmin ? "<th></th>" : ""}</tr>
     <tr class="filters">${ti("family", "w-fam")}${ti("who", "w-who")}${se("type", "w-type", SESSION_TYPES.map(t => [t, t]))}${ti("num", "w-num")}${isAdmin ? se("editor", "w-ed", edOpts) : ""}${se("status", "w-st", Object.entries(EDIT_STATUS))}${ti("session", "w-date")}${ti("v1", "w-date")}${ti("deadline", "w-date")}${isAdmin ? "<th></th>" : ""}</tr>`;
 }
 
@@ -401,6 +439,95 @@ $("new-family-go").onclick = async () => {
   $("new-family").value = ""; projectList = await q(db.from("projects").select("id,family_name").order("family_name")); fillAddBar(); $("board-msg").textContent = name + " added. Now add their sessions.";
 };
 $("show-done").onchange = renderEdits;
+
+/* ---------- Leads: the Airtable views, as filters over one list ---------- */
+let leadRows = [], dealRows = [], leadView = "Sales tracker";
+const hasTag = (t) => (l) => (l.tags || []).includes(t);
+const LEAD_VIEWS = {
+  "Master": () => true,
+  "Sales tracker": l => l.lead_status === "In Discussion" && ["Hot","Warm","Cold"].includes(l.temperature),
+  "Engaged": l => l.lead_status === "Engaged",
+  "Won - recent": l => ["Won","Won - Recent"].includes(l.lead_status),
+  "Past clients": l => l.contact_type === "client_family",
+  "Completed": l => ["Completed","Completed No Action"].includes(l.lead_status),
+  "Cold / Lapsed": l => ["Cold","Lapsed","No FUP"].includes(l.temperature),
+  "Lost": l => l.lead_status === "Lost",
+  "Referrals": l => !!l.referred_by,
+  "London Welsh": hasTag("LW"),
+  "Esher": hasTag("Esher"),
+  "KK": hasTag("KK"),
+  "One Deck": hasTag("One Deck"),
+  "Parenting Hell": hasTag("Parenting Hell"),
+  "10Q": hasTag("10Q"),
+  "Free Resources": hasTag("Free Resources"),
+  "Subscribers": l => l.kit_state === "active",
+};
+const TEMPS = ["Hot","Warm","Cold","Lapsed","No FUP"];
+const tempRank = (t) => { const i = TEMPS.indexOf(t); return i < 0 ? 9 : i; };
+const tcls = (t) => t === "Hot" ? "t-hot" : t === "Warm" ? "t-warm" : "t-cold";
+$("lhead").innerHTML = `<tr><th>Last</th><th>First</th><th>Temp</th><th>Situation</th><th>Next line</th><th>Follow-up</th><th>Disco</th><th>Sales call</th><th>Won</th><th>Referred by</th></tr>`;
+$("lead-temp").innerHTML = opt("", "Any temperature") + TEMPS.map(t => opt(t, t)).join("") + opt("none", "No temperature");
+function renderLeads() {
+  $("lead-chips").innerHTML = Object.keys(LEAD_VIEWS).map(k => `<button class="chip${k === leadView ? " on" : ""}" data-view="${esc(k)}">${esc(k)}<small>${leadRows.filter(LEAD_VIEWS[k]).length}</small></button>`).join("");
+  const s = $("lead-search").value.trim().toLowerCase(), tf = $("lead-temp").value;
+  const rows = leadRows.filter(LEAD_VIEWS[leadView]).filter(l => !tf || (tf === "none" ? !l.temperature : l.temperature === tf))
+    .filter(l => !s || [l.first_name, l.last_name, l.situation, l.next_line, l.referred_by].join(" ").toLowerCase().includes(s))
+    .sort((a, b) => tempRank(a.temperature) - tempRank(b.temperature) || (a.follow_up_on || "9").localeCompare(b.follow_up_on || "9") || (a.last_name || "").localeCompare(b.last_name || ""));
+  $("lead-count").textContent = rows.length + " shown";
+  $("lbody").innerHTML = rows.map(l => `<tr data-c="${l.contact_id}" data-d="${l.deal_id || ""}">
+    <td><strong>${esc(l.last_name)}</strong></td><td>${esc(l.first_name)}</td>
+    <td><select data-lf="temperature" class="${tcls(l.temperature)}">${opt("", "–", !l.temperature)}${TEMPS.map(t => opt(t, t, l.temperature === t)).join("")}</select></td>
+    <td>${l.deal_id ? `<input class="w-sit" data-lf="situation" value="${esc(l.situation)}">` : '<span class="muted">no deal</span>'}</td>
+    <td class="nw">${esc(l.next_line)}</td><td>${l.follow_up_on ? short(l.follow_up_on) : ""}</td>
+    <td>${l.discovery_call ? "✓" : ""}</td><td>${l.sales_call ? "✓" : ""}</td><td>${l.won ? "✓" : ""}</td><td class="nw">${esc(l.referred_by)}</td></tr>`).join("") || `<tr><td class="empty" colspan="10">Nobody in this view.</td></tr>`;
+}
+$("lead-chips").onclick = (ev) => { const b = ev.target.closest("[data-view]"); if (b) { leadView = b.dataset.view; renderLeads(); } };
+$("lead-search").oninput = renderLeads; $("lead-temp").onchange = renderLeads;
+$("leads").addEventListener("change", async (ev) => {
+  const el = ev.target, f = el.dataset.lf, tr = el.closest("tbody tr");
+  if (!f || !tr) return;
+  const v = el.value.trim() || null;
+  const row = leadRows.find(r => r.contact_id === tr.dataset.c);
+  const { error } = f === "temperature" ? await db.from("contacts").update({ temperature: v }).eq("id", row.contact_id) : await db.from("deals").update({ situation: v }).eq("id", row.deal_id);
+  $("lead-msg").textContent = error ? "Couldn't save: " + error.message : "Saved.";
+  if (error) return;
+  row[f] = v;
+  if (f === "temperature") renderLeads();
+});
+
+/* ---------- Sales conversion: one row per discovery call ---------- */
+const OUTCOME = (d) => d.stage === "won" ? "won" : ["lost","lapsed","closed"].includes(d.stage) ? "lost" : "open";
+const pc = (a, b) => b ? Math.round(a / b * 1000) / 10 + "%" : "–";
+function renderConv() {
+  const calls = dealRows.filter(d => d.discovery_call).sort((a, b) => (a.discovery_on || "9").localeCompare(b.discovery_on || "9"));
+  const stat = (label, from) => {
+    const set = calls.filter(d => d.discovery_on && d.discovery_on >= from);
+    const disc = set.length, sales = set.filter(d => d.sales_call).length, won = set.filter(d => d.stage === "won").length, lost = set.filter(d => OUTCOME(d) === "lost").length;
+    return `<div class="stat"><h3>${label}</h3><div><span>Discovery calls</span><b>${disc}</b></div><div><span>Sales calls</span><b>${sales}</b></div><div><span>Discovery to sales call</span><b>${pc(sales, disc)}</b></div><div><span>Won</span><b>${won}</b></div><div><span>Lost</span><b>${lost}</b></div><div><span>Closed from discovery</span><b>${pc(won, disc)}</b></div><div><span>Closed from sales call</span><b>${pc(won, sales)}</b></div></div>`;
+  };
+  $("conv-stats").innerHTML = stat("Since Nov-25", "2025-11-01") + stat("Since Aug-26", "2026-08-01");
+  $("chead").innerHTML = `<tr><th class="num">#</th><th>Discovery</th><th>Last</th><th>First</th><th>Sales call</th><th>Outcome</th><th class="num">Value £</th></tr>`;
+  $("cbody").innerHTML = calls.map((d, i) => `<tr data-id="${d.id}"><td class="num">${i + 1}</td>
+    <td><input class="w-date" data-cf="discovery_on" value="${d.discovery_on ? fmtD(d.discovery_on) + (d.discovery_on < today.slice(0, 4) + "-01-01" ? "-" + d.discovery_on.slice(2, 4) : "") : ""}" placeholder="–"></td>
+    <td><strong>${esc(d.contact?.last_name)}</strong></td><td>${esc(d.contact?.first_name)}</td>
+    <td><input type="checkbox" data-cf="sales_call"${d.sales_call ? " checked" : ""}></td>
+    <td><select data-cf="outcome">${[["open","Open"],["won","Won"],["lost","Lost"]].map(([k, t]) => opt(k, t, OUTCOME(d) === k)).join("")}</select></td>
+    <td class="num"><input class="w-val" data-cf="value" value="${d.value_pence ? Math.round(d.value_pence / 100) : ""}"></td></tr>`).join("");
+}
+$("conv").addEventListener("change", async (ev) => {
+  const el = ev.target, f = el.dataset.cf, tr = el.closest("tbody tr");
+  if (!f || !tr) return;
+  const d = dealRows.find(x => x.id === tr.dataset.id);
+  let patch;
+  if (f === "discovery_on") { const v = parseD(el.value); if (v === undefined) { $("conv-msg").textContent = "Date like 14-Dec, or 14/12/25 for last year."; return; } patch = { discovery_on: v, discovery_call: true }; }
+  else if (f === "sales_call") patch = { sales_call: el.checked };
+  else if (f === "value") { const n = Number(el.value.replace(/[£,\s]/g, "")); patch = { value_pence: el.value.trim() === "" ? null : Math.round(n * 100) }; if (Number.isNaN(n)) { $("conv-msg").textContent = "A number, please."; return; } }
+  else if (f === "outcome") patch = el.value === "won" ? { stage: "won", won_on: d.won_on || today, lost_on: null } : el.value === "lost" ? { stage: "lost", lost_on: today } : { stage: d.sales_call ? "sales_call" : "discovery", won_on: null, lost_on: null };
+  const { error } = await db.from("deals").update(patch).eq("id", d.id);
+  $("conv-msg").textContent = error ? "Couldn't save: " + error.message : "Saved.";
+  if (error) return;
+  Object.assign(d, patch); renderConv();
+});
 
 db.auth.onAuthStateChange(() => {});
 show();
