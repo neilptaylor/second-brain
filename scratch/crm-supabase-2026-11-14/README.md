@@ -14,11 +14,12 @@ Working folder for the move off Airtable. Not a source of truth until the import
 
 Loaded into a real Postgres (PGlite) with Supabase's auth stubbed: 711 contacts (663 from Airtable after merging 17 duplicate rows, 48 from Kit only), 241 deals, 228 touches, 90 open actions, 12 projects, 68 edits, 426 Kit subscribers linked. Logged in as Vuk: 0 contacts, only his own 44 edits, cannot change budget or another editor's edit. The anon key reads nothing. Running the import twice changes nothing.
 
-## Neil's steps (passwords are yours, so these are yours)
+## Live status (14 Nov 2026)
 
-1. Sign up at supabase.com on the free plan. New project, name `mmom`, region **London (eu-west-2)**. Save the database password in your password manager.
-2. In Claude, add the **Supabase** connector from the connector directory and authorise it for that project. This is the recommended way in: no keys in files, and Claude can run the SQL itself.
-3. Say "run the CRM import". Claude then runs `01_schema.sql`, `02_import.sql`, `03_trello_links.sql`, and makes you the admin login.
+- Project MMOM, `qzyriepsoxfcnziydobk`, London (eu-west-2). Supabase connector authorised.
+- Tables, row-level security and private helper functions applied (migrations `crm_v1_schema`, `crm_v1_private_helpers`). Supabase's security advisor: no warnings.
+- Data import waits on one step from Neil: the database password in the Mac Keychain (item `mmom-supabase-db`). Then `workflows/crm-backup/run-sql.mjs data/04_paste_into_supabase.sql` loads everything from the Mac, and `backup.mjs` runs weekly to Drive. Fallback: paste `data/04_paste_into_supabase.sql` into the Supabase SQL editor.
+- hustle v2.9 reads and writes Supabase. fathom-transcript-filer checks Calendar first, looks back 10 days and logs each call as a touch.
 
 ## Still to decide
 
