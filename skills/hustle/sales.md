@@ -44,7 +44,7 @@ Never two asks in a row. Never "did you get my proposal?". Never apologise for f
 
 Supabase project `qzyriepsoxfcnziydobk` (since 14 Nov 2026, see `SKILL.md` "The chase queue"). Funnel flags live on `deals`: `discovery_call`, `sales_call`, `stage`. Airtable (base `apprk3RUXdvZNJ8TF`) is a read-only backup until Neil's cut-over date.
 
-**A. Pull the whole roster, not the due list.** Every `deals` row whose `stage` is new, contacted, engaged, in_discussion, discovery, sales_call or proposal, joined to `contacts` where `contact_type = 'lead'`. Client family and test contacts are left out by type. A person found on two contacts is merged into the one with the most history (keep both emails in `other_emails`, move its touches and actions across), never just deleted, and Neil is told. Sort every row into one bucket:
+**A. Pull the whole roster, not the due list.** Start from the `hustle_roster` view (every open action plus every live deal, with card and check flags), then every `deals` row whose `stage` is new, contacted, engaged, in_discussion, discovery, sales_call or proposal, joined to `contacts` where `contact_type = 'lead'`. Client family and test contacts are left out by type. A person found on two contacts is merged into the one with the most history (keep both emails in `other_emails`, move its touches and actions across), never just deleted, and Neil is told. Sort every row into one bucket:
 - **LIVE:** any `touches` row or open `actions` row, a Gmail thread or booking in the last 60 days, temperature Hot, or a draft in `scratch/`.
 - **NURTURE:** Engaged or Warm with nothing else. No chase. Names only.
 - **LAPSED:** Temp Lapsed or a lapsed Stage. Only the 4 to 6 week no-ask drip check.

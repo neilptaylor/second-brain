@@ -2,6 +2,7 @@
 name: hustle
 description: "Neil's one skill for every follow-up he owes, in two halves. SALES / LEAD GEN (prospects in the Supabase CRM, the chase ladder, LinkedIn Asking Engine DMs, calls, proposals, lapsed re-opens) and NETWORK (referrals, clients' testimonials and referral pages, PR and press, partnerships, collabs, events, old-pals replies, connectors). Runs a cross-source sweep of Supabase, Gmail, Trello and Calendar, then returns who needs what, what stage they are at and a draft. Invoke with 'hustle' or '/follow-ups'. Also use for 'who's due', 'run the pipeline', 'follow-ups today', 'what's outstanding', 'cleanse the list', 'who's gone quiet', 'what do I send', 'chase [name]', 'nudge', 'park it', 'go/no-go', 're-open [lead]', 'referral ask', 'thank you email', 'welcome email for [new client]', 'WhatsApp voice note for', 'LinkedIn outreach', 'today's five', 'PR chase', 'pitch [journalist/outlet]', 'events I should apply to', 'chase [organiser]', or any DM, pitch or press message. Replaces the old follow-up and sales-hustle skills."
 ---
+<!-- v2.11 — 2026-11-14: the sweep starts from the Supabase view hustle_roster (every open action plus every live deal), never from the Lead Gen list; actions.checked_on marks a draft rebuilt from source; cards are TLDR (Last / Next / Draft, blank line between, channel in the title); "look only" mode. Neil, after the 14 Nov run missed Lex Scott, Sam Compagnoni, Keith Smith and the cold leads. -->
 <!-- v2.10 — 2026-11-14: Google Doc step dropped, Lead Gen list and Supabase are the record. Channel is settled before any draft (email preferred where the person already uses it, LinkedIn and WhatsApp drafted on the card). (Neil) -->
 <!-- v2.9 — 2026-11-14: Supabase (project qzyriepsoxfcnziydobk) is the long list and the record; hustle reads lead_gen_due and deals_without_action and writes touches, actions and deal stage on every "sent". Airtable is read-only backup until cut-over. The Google Doc step stays until Neil says yes to dropping it. -->
 <!-- v2.8 — 2026-11-14: cards built outside a hustle run (from old hustle files or Airtable) are checked against Gmail first on the next run before any draft is sent (Neil). -->
@@ -43,26 +44,30 @@ If history can't be found, say so and ask Neil. Never invent it.
 
 Supabase is the long list and the record (since 14 Nov 2026). Trello is the queue Neil opens every morning. Airtable is the frozen backup until Neil sets a cut-over date: read it only to look something up, never write to it. Rows go stale when nothing writes to them, so the skill never trusts a stored date alone (Dougie Douglas and Jonathan Pettermides, London Welsh, Oct 2026: owed chases, invisible because nobody could see the last contact).
 
-**Supabase** (connector, project `qzyriepsoxfcnziydobk`, MMOM, London). Read and write with `execute_sql`, never `apply_migration` (that is for table changes). Tables: `contacts`, `deals`, `touches`, `actions`. Views: `lead_gen_due` (open actions due within 7 days, overdue first, with last touch) and `deals_without_action` (live leads with no next step). One open action per contact is enforced by the database. Look people up by `first_name`, `last_name`, `email` and `other_emails`, with `ilike` so trailing spaces and case don't hide anyone; `needs_review` says when Airtable had the names swapped.
+**Supabase** (connector, project `qzyriepsoxfcnziydobk`, MMOM, London). Read and write with `execute_sql`, never `apply_migration` (that is for table changes). Tables: `contacts`, `deals`, `touches`, `actions`. Views: **`hustle_roster`** (the starting point: every open action plus every live deal with no action, one row per person, with the last touch and the flags `action_missing`, `card_missing`, `unchecked`, `email_missing`, and a `bucket` of due / this week / later / no next step), `lead_gen_due` (open actions due within 7 days, overdue first) and `deals_without_action` (live leads with no next step). One open action per contact is enforced by the database. Look people up by `first_name`, `last_name`, `email` and `other_emails`, with `ilike` so trailing spaces and case don't hide anyone; `needs_review` says when Airtable had the names swapped.
 
 **Every live prospect and live network contact has exactly one open card on the M&MOM board** (https://trello.com/b/xCJOiLq7/mmom). Sales / Lead Gen cards due within 7 days (and every overdue one) go in the list **"Lead Gen"**, the first list on the board. Later ones go in "Backlog" and move to Lead Gen when they come within 7 days. Network cards stay in "Planned" or "Backlog". Never the Trello Inbox, Neil doesn't look there. Create straight on the list with trelloWriteCard, label "Lead Gen & Sales". Before creating, search the board for the person's name (first name, surname, nickname) and move an existing card rather than make a second. Never zero, never two.
 
-- Name: `<Person> · <next step> · <channel>` e.g. `Mark Douglas · chase 2 · email`
+- Name: `<Person> · <next step> · <channel>` e.g. `Mark Douglas · chase 2 · email`. The channel is always in the title.
 - Due: the next action date, 9am UK. Overdue cards are the morning list.
-- Description, always in this order:
-  1. `Last contact:` date, channel, who spoke last, one line on what was said
-  2. `Stage:` rung or network step, and touch count
-  3. `Draft:` the next message, ready to send (Gmail draft link too if email)
-  4. `Supabase contact:` id, `Source:` thread link or "screengrab DD Mon"
+- Description is TLDR: three short lines with a blank line between each, nothing else (Neil, 14 Nov 2026: "The cards are TLDR. Cut words. put line spacing between them as i can't read it/dont read it"):
+
+  `Last: 13 Nov, email, he replied: wants dates after Christmas`
+
+  `Next: offer two January call slots`
+
+  `Draft: <the message, or the Gmail draft link>`
+
+  Cut every word that is not a fact or the message. No Stage, Source or Supabase id lines: the card id is stored in Supabase, the source goes as a link inside `Last`.
 
 **Every sweep rebuilds "Last contact" from the source, not from Airtable:**
 - Email: search Gmail by the person's address and name. The newest message wins. If they spoke last and Neil hasn't replied, the card is due today.
 - LinkedIn or WhatsApp: cannot be read. If the card's last contact is LinkedIn/WhatsApp and older than its due date, ask Neil in one batched line: "Screengrab the latest for: X, Y, Z." Update the card from the screenshots.
 - Calls: Fathom and Calendar.
 
-**Cards made outside a hustle run are unchecked until a run checks them.** A card whose drafts came from an older hustle file or from Airtable (the 17 Lead Gen cards made on 14 Nov 2026 all say "not yet checked against Gmail") is checked first on the next run, before any new drafting: search Gmail for the person, rebuild Last contact, and rewrite or drop the draft if the thread has moved on. Then delete the "not yet checked" note from the card. Never let Neil send a draft from an unchecked card.
+**A draft is unchecked until it is rebuilt from the source.** `actions.checked_on` is the date the next step and draft were last rebuilt from Gmail, a screengrab or Fathom. `hustle_roster.unchecked` is true when it is empty or older than the last touch. Unchecked rows are checked first on every run, before any new drafting: search Gmail by the person's address, rebuild `Last`, rewrite or drop the draft if the thread has moved on, then set `checked_on = current_date`. Never let Neil send a draft from an unchecked row (the 17 cards built from old hustle files and Airtable on 14 Nov 2026 were stale before the run started: seven contradicted Gmail).
 
-**Gaps get fixed on the run, no asking:** every row in `deals_without_action` gets an open action and a card (draft written from the last contact). An open action with no `trello_card_id` gets a card, and the card id is written back. A card for someone who has bought, said no or gone to Network is closed with a one-line comment, and their action is set `done` and the deal `stage` changed. Supabase is written every run, so the long list stops drifting. Airtable is not written.
+**Gaps get fixed on the run, no asking:** every `hustle_roster` row with `action_missing` gets an open action and a card (draft written from the last contact). Every row with `card_missing` gets a card the same run (Lead Gen if due within 7 days or overdue, Backlog if later), and the card id is written back. The exception is a batch of old leads with no touch in 60 days: list them as names only, grouped, and get Neil's chase, keep or lapse call per group before carding any (the cold Airtable leads, 14 Nov 2026). A card for someone who has bought, said no or gone to Network is closed with a one-line comment, and their action is set `done` and the deal `stage` changed. Supabase is written every run, so the long list stops drifting. Airtable is not written.
 
 **Campaign pushes** (London Welsh, an event list, a referral batch): every person contacted in the push gets a card the day they are contacted, labelled with the campaign name, so the push can be read as one list in Trello.
 
@@ -78,15 +83,17 @@ One line per card, oldest first, each draft below it. Then the screengrab ask, i
 
 Run all of this before saying a word. Then answer once: who, what stage, what they need, a draft.
 
-1. **Supabase.** `lead_gen_due` first, then `deals_without_action`, then every deal not won, lost or closed (the whole live roster, never a due-date filter, see `sales.md` "The daily run"). Search by surname, first name, nickname and every email, and expect odd rows: "Brownie" is James Brown, Petts is Jonathan Pettermerides, Wiggy is Owain Walbyoff. A search that returns nothing is not "not in the CRM": try the other keys, then Airtable (base `apprk3RUXdvZNJ8TF`, table `Full CRM`) read-only, then ask.
+1. **Supabase, `hustle_roster` first, always.** Start from `select * from hustle_roster order by bucket, due_on`, never from the Lead Gen list or any one Trello list: the 14 Nov 2026 run swept Lead Gen only and missed Lex Scott (card in Backlog), Sam Compagnoni and Keith Smith (actions with no card) and every cold lead. Then reconcile Trello to it: every row has exactly one card, every Lead Gen card matches a row. A card with no row is a lead missing from Supabase: add them. Then the whole live roster (every deal not won, lost, lapsed or closed, never a due-date filter, see `sales.md` "The daily run"). Search by surname, first name, nickname and every email, and expect odd rows: "Brownie" is James Brown, Petts is Jonathan Pettermerides, Wiggy is Owain Walbyoff. A search that returns nothing is not "not in the CRM": try the other keys, then Airtable (base `apprk3RUXdvZNJ8TF`, table `Full CRM`) read-only, then ask.
 2. **Gmail, inbound first.** Threads from the last 14 days where someone else spoke last and Neil has not replied. These sit unnoticed: friend replies to the old-pals email, a family saying "ok to publish", clients sending edited quotes, bumps ("just bumping this up"). Then Neil's sent mail with no reply, to count touches. Calendly confirmations arrive from notifications@calendly.com as "New Event", "Updated" or "Canceled". Log what the sweep finds in Supabase as it goes: a reply from a lead is a `touches` row with `direction 'in'` and `source_ref 'gmail:<message id>'` (skip if that ref exists); a Calendly booking or reschedule is `select private.log_lead(p_event => 'discovery_booked', ...)`, the same call the discovery logger makes, so a booking the logger missed is caught here.
-3. **Trello.** The M&MOM board lists Lead Gen, Planned and In Progress (each card carries its drafted message and a due date). A card that is due or overdue is the next step already written. Before asking Neil whether it went, check Gmail (Sent) for the message. Gmail threads, replies and Sent mail are answerable without him. Only ask, in one batched line, about WhatsApp, LinkedIn and calls, which cannot be read. Asking about something Gmail could have told you is the failure (Katy Evans, 21 Oct 2026).
+3. **Trello.** Read the board once with `trelloReadCard` `list_by_board`, save the output to a file in the scratchpad and filter it with `jq` by list name (it runs to 280,000 characters, never read it inline). The M&MOM board lists Lead Gen, Planned and In Progress (each card carries its drafted message and a due date). A card that is due or overdue is the next step already written. Before asking Neil whether it went, check Gmail (Sent) for the message. Gmail threads, replies and Sent mail are answerable without him. Only ask, in one batched line, about WhatsApp, LinkedIn and calls, which cannot be read. Asking about something Gmail could have told you is the failure (Katy Evans, 21 Oct 2026).
 4. **Calendar and Calendly.** Booked calls against reality. A call the guest declined or moved is stale. Flag it and fix the row. Propose real times from the diary, never bracketed placeholders.
 5. **The other trackers**, for Network: the PR sheet "MMOM PR Outreach Master v2" (rows with Next Action today or earlier, P1 first), the Events sheet "Speaking Priorities: Mass Awareness" (Tier P1 Now with nothing actioned or stalled, by Score), and the Asking Engine sheet for the next five unsent rows.
 6. **Fathom and Drive** for held calls, and `scratch/` for drafts already written.
 7. **WhatsApp, LinkedIn and voice notes cannot be read.** Use the latest Supabase `touches` row and anything Neil has said or pasted this session. Ask once, in one batched list, never person by person. Say plainly which rows rest on that.
 
 ## Output
+
+**"Look only"** (or "no drafts"): run the whole sweep from `hustle_roster`, fix cards and Supabase to match Gmail, set `checked_on`, and show the list. No drafts, no Gmail drafts, no sends. Neil gives a decision per person; write those, then stop.
 
 One table per half, then the drafts. No preamble.
 
@@ -110,8 +117,10 @@ End Sales with the reconciliation line, counted from Supabase `deals`: "N deals 
 Log the touch and write the NEXT step, dated: touch 2 three to four days later, the fork four to five. If the channel is Gmail, create it as a Gmail draft in the same thread straight away. Update that person's one open M&MOM board card (never a second card): new name for the next step, due 9am UK on that date, `Last contact` set to today's send, the new draft, the Gmail draft link if any. Neil picks it up on the day, reviews and sends. Claude never sends. Trello is the reminder, Supabase is the record. In one `execute_sql` call, inside `begin; ... commit;`:
 
 1. Insert a `touches` row: `contact_id`, `deal_id`, `occurred_on` today, `channel`, `direction 'out'`, a one-line `summary` of what went, `source_ref` (Gmail thread id, or "screengrab D Mon"), `created_by 'hustle'`.
-2. Close the open action: `status 'done'`, `completed_on` today.
-3. Insert the next action: `due_on`, `channel`, `title` (the next step), `draft`, `gmail_draft_id` if any, and the same `trello_card_id` as the card being updated.
+2. Close the open action: `status 'done'`, `completed_on` today, and `trello_card_id = null` (the column is unique, so the new action cannot take the card until the old one lets it go).
+3. Insert the next action: `due_on`, `channel`, `title` (the next step), `draft`, `gmail_draft_id` if any, `checked_on` today, and the same `trello_card_id` as the card being updated.
+
+`channel` and `direction` are Postgres enums: write `'email'::text::channel` and `'out'::text::direction`, not bare text. Search Gmail by the person's email address, never by surname alone ("Gregory" found an unrelated Adrian Gregory). If `email_missing`, search the full name in quotes, and when the address turns up, write it to `contacts.email`.
 4. If the lead moved (call booked, proposal sent, won, lost, parked), update `deals.stage`, and the date field that goes with it (`discovery_on`, `sales_call_on`, `won_on`, `lost_on`).
 
 Never write Airtable.
