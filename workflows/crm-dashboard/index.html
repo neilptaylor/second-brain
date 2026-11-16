@@ -94,6 +94,29 @@ button.x{padding:0 8px;color:var(--muted)}
 .stat{background:var(--tint);border-radius:10px;padding:10px 14px;font-size:13px}
 .stat h3{margin:0 0 6px;font-size:14px;font-weight:600}
 .stat div{display:flex;justify-content:space-between}
+/* Airtable-style colour tags */
+.c-grey{--cb:#ebe7e2;--cf:#57504a}.c-yellow{--cb:#fbefc2;--cf:#6f5300}.c-orange{--cb:#fde1cb;--cf:#843f0e}.c-red{--cb:#f8d4cf;--cf:#8f2a20}.c-pink{--cb:#f8d7e6;--cf:#862552}
+.c-purple{--cb:#e7ddf6;--cf:#553889}.c-blue{--cb:#d6e5f7;--cf:#1d4c82}.c-cyan{--cb:#ccedf1;--cf:#0c5a63}.c-teal{--cb:#cfede3;--cf:#135d47}.c-green{--cb:#d7eed3;--cf:#2a6623}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .c-grey{--cb:#3a3430;--cf:#ddd5cd}:root:not([data-theme="light"]) .c-yellow{--cb:#4a3d12;--cf:#f3d77a}:root:not([data-theme="light"]) .c-orange{--cb:#4d2f1a;--cf:#f5b98c}:root:not([data-theme="light"]) .c-red{--cb:#4f2520;--cf:#f2a59a}:root:not([data-theme="light"]) .c-pink{--cb:#4c2235;--cf:#f2a8c8}:root:not([data-theme="light"]) .c-purple{--cb:#352a4b;--cf:#c9b5f0}:root:not([data-theme="light"]) .c-blue{--cb:#1f3550;--cf:#a9c9f0}:root:not([data-theme="light"]) .c-cyan{--cb:#173f45;--cf:#97dbe4}:root:not([data-theme="light"]) .c-teal{--cb:#183f33;--cf:#96d9c0}:root:not([data-theme="light"]) .c-green{--cb:#21401d;--cf:#a6d99c}}
+:root[data-theme="dark"] .c-grey{--cb:#3a3430;--cf:#ddd5cd}:root[data-theme="dark"] .c-yellow{--cb:#4a3d12;--cf:#f3d77a}:root[data-theme="dark"] .c-orange{--cb:#4d2f1a;--cf:#f5b98c}:root[data-theme="dark"] .c-red{--cb:#4f2520;--cf:#f2a59a}:root[data-theme="dark"] .c-pink{--cb:#4c2235;--cf:#f2a8c8}:root[data-theme="dark"] .c-purple{--cb:#352a4b;--cf:#c9b5f0}:root[data-theme="dark"] .c-blue{--cb:#1f3550;--cf:#a9c9f0}:root[data-theme="dark"] .c-cyan{--cb:#173f45;--cf:#97dbe4}:root[data-theme="dark"] .c-teal{--cb:#183f33;--cf:#96d9c0}:root[data-theme="dark"] .c-green{--cb:#21401d;--cf:#a6d99c}
+.tag{display:inline-block;background:var(--cb);color:var(--cf);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:500;white-space:nowrap;border:0}
+#edits select.tag{background:var(--cb);color:var(--cf);border:0;border-radius:999px;padding:2px 9px;-webkit-appearance:none;appearance:none;cursor:pointer;font-weight:500}
+#edits select.tag option{background:var(--card);color:var(--ink)}
+#edits .w-pay{width:112px}#edits .w-notes{width:150px}
+button.tag.sum{cursor:pointer;margin:0 4px 6px 0}
+#edits tr.grp td{background:var(--tint);cursor:pointer;padding:6px 8px;font-size:13px}
+#edits tr.grp .caret{display:inline-block;width:12px;color:var(--muted)}
+.chip.ghost{border-style:dashed;color:var(--muted)}
+.menu{position:relative}.menu summary{list-style:none;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 12px;font-size:14px}
+.menu summary::-webkit-details-marker{display:none}
+.menu-pop{position:absolute;z-index:5;top:110%;left:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:0 6px 24px rgba(0,0,0,.12);min-width:170px}
+.menu-pop label{display:block;font-size:14px;padding:3px 0;white-space:nowrap}
+dialog#lists-dlg{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:20px;width:min(720px,calc(100vw - 32px))}
+dialog#lists-dlg::backdrop{background:rgba(0,0,0,.35)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#list-table td{padding:5px 6px;font-size:14px}#list-table input:not([type]){font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:120px}
+.nowrap{white-space:nowrap}
+.sw-row{display:inline-flex;gap:4px;flex-wrap:wrap}.sw{width:18px;height:18px;border-radius:50%;padding:0;background:var(--cb);border:1px solid var(--line)}.sw.on{outline:2px solid var(--cf);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -171,8 +194,15 @@ button.x{padding:0 8px;color:var(--muted)}
 
   <section id="board">
     <h2 id="board-title">Production</h2>
+    <div class="chips" id="view-chips"></div>
+    <div class="toolbar">
+      <select id="group-by"></select>
+      <details class="menu"><summary>Columns</summary><div class="menu-pop" id="col-list"></div></details>
+      <label class="sub"><input type="checkbox" id="show-done"> Show finished</label>
+      <button id="clear-filt" hidden>Clear filters</button>
+      <button id="lists-open" hidden>Edit lists</button>
+    </div>
     <div id="board-summary"></div>
-    <label class="sub"><input type="checkbox" id="show-done"> Show finished edits</label>
     <div class="scroll"><table id="edits"><thead id="ehead"></thead><tbody id="ebody"></tbody></table></div>
     <div id="board-msg" class="sub" style="min-height:1.4em;margin-top:8px"></div>
     <div class="addbar" id="addbar" hidden>
@@ -189,6 +219,14 @@ button.x{padding:0 8px;color:var(--muted)}
     </div>
   </section>
 </div>
+
+<dialog id="lists-dlg">
+  <div class="dlg-head"><h2>Edit lists</h2><form method="dialog"><button>Done</button></form></div>
+  <div class="chips" id="list-tabs"></div>
+  <table id="list-table"><tbody id="list-rows"></tbody></table>
+  <div class="addbar"><input id="list-new" size="22"><button id="list-add">Add</button><span class="muted" id="list-msg"></span></div>
+  <p class="sub" id="list-help"></p>
+</dialog>
 
 <script>
 const SUPABASE_URL = "https://qzyriepsoxfcnziydobk.supabase.co";
@@ -210,11 +248,8 @@ const link = (href, cls, text, title) => `<a class="${cls}" href="${href}" targe
 const today = new Date().toISOString().slice(0, 10);
 const yearStart = today.slice(0, 4) + "-01-01";
 const monthStart = today.slice(0, 7) + "-01";
-const EDIT_STATUS = {tbc:"TBC", to_schedule:"To schedule", to_record:"To record", to_brief:"To brief", to_edit:"To edit", to_feedback:"Feedback", complete:"Complete", paid:"Paid"};
-const EDIT_ORDER = ["to_brief","to_edit","to_feedback","to_record","to_schedule","tbc","complete","paid"];
-const DONE = ["complete","paid"];
+const EDIT_COLS = "id,project_id,editor_id,who,session_type,session_number,status,payment_status,session_at,v1_on,deadline_on,notes,project:projects(family_name,status),editor:editors(name)";
 let isAdmin = true, editRows = [], editorList = [], projectList = [];
-const SESSION_TYPES = ["1hr Ch","2hr Parent","1hr Wrap Up","Other"];
 const STAGES = [["new","New"],["contacted","Contacted"],["engaged","Engaged"],["in_discussion","In discussion"],["discovery","Discovery (booked)"],["sales_call","Sales call (booked)"],["proposal","Proposal"]];
 
 async function show() {
@@ -247,9 +282,11 @@ async function load() {
     isAdmin = admins.length > 0;
     document.querySelectorAll("#kpis, .grid, #leads, #convsec").forEach(el => el.hidden = !isAdmin);
     $("board-title").textContent = isAdmin ? "Production" : "Your edits";
-    editRows = await q(db.from("edits").select("id,project_id,editor_id,who,session_type,session_number,status,session_at,v1_on,deadline_on,notes,project:projects(family_name,status),editor:editors(name)"));
-    if (isAdmin) { editorList = await q(db.from("editors").select("id,name").order("name")); projectList = await q(db.from("projects").select("id,family_name").order("family_name")); fillAddBar(); }
-    renderHead(); renderEdits();
+    const { data: { session } } = await db.auth.getSession();
+    await loadBoardSetup(session);
+    editRows = await q(db.from("edits").select(EDIT_COLS));
+    if (isAdmin) { editorList = await q(db.from("editors").select("id,name,colour,active").order("name")); projectList = await q(db.from("projects").select("id,family_name").order("family_name")); fillAddBar(); }
+    renderBoard();
     if (!isAdmin) { $("asof").textContent = "Updated " + new Date().toLocaleString("en-GB", {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"}); return; }
     const [roster, deals, invoices, payments, projects, snaps, leads] = await Promise.all([
       q(db.from("hustle_roster").select("name,email,stage,bucket,due_on,channel,title,draft,trello_card_id,gmail_draft_id,card_missing,unchecked,action_missing,last_touch_on,last_touch_channel").order("due_on", { ascending: true, nullsFirst: true })),
@@ -276,7 +313,7 @@ function render({ roster, deals, invoices, payments, projects, snap }) {
   const cashMonth = payments.filter(p => p.paid_on >= monthStart).reduce((s, p) => s + p.amount_pence, 0);
   const unpaid = invoices.filter(i => i.status === "AUTHORISED" && i.total_pence > i.amount_paid_pence);
   const owed = unpaid.reduce((s, i) => s + i.total_pence - i.amount_paid_pence, 0);
-  const making = [...new Set(editRows.filter(e => !DONE.includes(e.status)).map(e => e.project?.family_name).filter(Boolean))].sort().map(f => ({ family_name: f }));
+  const making = [...new Set(editRows.filter(e => !isDone(e.status)).map(e => e.project?.family_name).filter(Boolean))].sort().map(f => ({ family_name: f }));
   const due = roster.filter(r => r.bucket === "due" || r.bucket === "this week" || r.bucket === "no next step");
 
   const kpi = (label, value, note) => `<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note || ""}</div></div>`;
@@ -344,62 +381,159 @@ function parseD(t) {
   if (!m[3] && (new Date() - new Date(yr, mon, day)) / 864e5 > 90) yr += 1;
   return yr + "-" + pad(mon + 1) + "-" + pad(day);
 }
-const filt = {};
+/* ---------- Production board: Airtable-style lists, colours, columns, grouping, saved views ---------- */
+const COLOURS = ["grey","yellow","orange","red","pink","purple","blue","cyan","teal","green"];
+const COLS = [
+  { k: "family", label: "Family", f: "text", cls: "w-fam" },
+  { k: "who", label: "Who", f: "text", cls: "w-who" },
+  { k: "type", label: "Type", f: "select", cls: "w-type" },
+  { k: "num", label: "#", f: "text", cls: "w-num" },
+  { k: "editor", label: "Editor", f: "select", cls: "w-ed", admin: true },
+  { k: "status", label: "Status", f: "select", cls: "w-st" },
+  { k: "pay", label: "Editor paid", f: "select", cls: "w-pay" },
+  { k: "session", label: "Rec date", f: "text", cls: "w-date" },
+  { k: "v1", label: "V1", f: "text", cls: "w-date" },
+  { k: "deadline", label: "Deadline", f: "text", cls: "w-date" },
+  { k: "notes", label: "Notes", f: "text", cls: "w-notes" },
+];
+const GROUP_BY = [["", "No grouping"], ["family", "Family"], ["editor", "Editor"], ["status", "Status"], ["type", "Type"], ["pay", "Editor paid"]];
+const FIELD_OF = { status: "status", type: "session_type", pay: "payment_status" };
+const BLANK_BOARD = () => ({ filt: {}, group: "family", hidden: [], showDone: false, view: "" });
+let OPTS = { status: [], session_type: [], payment_status: [] };
+let board = BLANK_BOARD(), views = [], uid = null, collapsed = new Set(), prefsTimer = null;
+
+const optOf = (field, v) => OPTS[field].find(o => o.value === v);
+const lab = (field, v) => optOf(field, v)?.label ?? v ?? "";
+const colOf = (field, v) => optOf(field, v)?.colour || "grey";
+const isDone = (v) => !!optOf("status", v)?.is_done;
+const shown = (field, cur) => OPTS[field].filter(o => o.active || o.value === cur);
+const edOf = (id) => editorList.find(x => x.id === id);
+const edCol = (id) => edOf(id)?.colour || "grey";
+const tag = (cls, text) => `<span class="tag c-${cls}">${esc(text)}</span>`;
+const tagSel = (field, dataF, cur, cls, blank) =>
+  `<select class="tag c-${cur ? colOf(field, cur) : "grey"} ${cls}" data-f="${dataF}">${blank ? opt("", "–", !cur) : ""}${shown(field, cur).map(o => opt(o.value, o.label, o.value === cur)).join("")}</select>`;
+const visibleCols = () => COLS.filter(c => (!c.admin || isAdmin) && !board.hidden.includes(c.k));
+
+async function loadBoardSetup(session) {
+  uid = session.user.id;
+  const opts = await q(db.from("field_options").select("*").order("position"));
+  OPTS = { status: [], session_type: [], payment_status: [] };
+  opts.forEach(o => OPTS[o.field].push(o));
+  const { data: pr } = await db.from("user_prefs").select("board,views").maybeSingle();
+  if (pr) { board = Object.assign(BLANK_BOARD(), pr.board || {}); views = pr.views || []; }
+}
+function savePrefs() {
+  clearTimeout(prefsTimer);
+  prefsTimer = setTimeout(() => db.from("user_prefs").upsert({ owner: uid, board, views, updated_at: new Date().toISOString() }).then(({ error }) => { if (error) $("board-msg").textContent = "Couldn't remember your layout: " + error.message; }), 700);
+}
+const boardChanged = () => { savePrefs(); renderViews(); };
+
+const filt = new Proxy({}, { get: (_, k) => board.filt[k], set: (_, k, v) => { if (v) board.filt[k] = v; else delete board.filt[k]; return true; } });
 const matches = (e) => {
-  const txt = { family: e.project?.family_name, who: e.who, num: e.session_number, session: fmtD(e.session_at), v1: fmtD(e.v1_on), deadline: fmtD(e.deadline_on) };
+  const txt = { family: e.project?.family_name, who: e.who, num: e.session_number, session: fmtD(e.session_at), v1: fmtD(e.v1_on), deadline: fmtD(e.deadline_on), notes: e.notes };
   for (const [k, v] of Object.entries(txt)) { const f = (filt[k] || "").toLowerCase(); if (f && !String(v ?? "").toLowerCase().includes(f)) return false; }
   if (filt.type && e.session_type !== filt.type) return false;
   if (filt.editor && (filt.editor === "none" ? e.editor_id : e.editor_id !== filt.editor)) return false;
-  if (filt.status ? e.status !== filt.status : (DONE.includes(e.status) && !$("show-done").checked)) return false;
+  if (filt.pay && (filt.pay === "none" ? e.payment_status : e.payment_status !== filt.pay)) return false;
+  if (filt.status ? e.status !== filt.status : (isDone(e.status) && !board.showDone)) return false;
   return true;
 };
+const filterOpts = {
+  type: () => OPTS.session_type.map(o => [o.value, o.label]),
+  editor: () => [["none", "TBC"]].concat(editorList.map(x => [x.id, x.name])),
+  status: () => OPTS.status.map(o => [o.value, o.label]),
+  pay: () => [["none", "Not set"]].concat(OPTS.payment_status.map(o => [o.value, o.label])),
+};
+
+function renderToolbar() {
+  $("group-by").innerHTML = GROUP_BY.filter(([k]) => isAdmin || k !== "editor").map(([k, t]) => opt(k, t ? "Group: " + t : "No grouping", board.group === k)).join("");
+  $("col-list").innerHTML = COLS.filter(c => !c.admin || isAdmin).map(c => `<label><input type="checkbox" data-col="${c.k}"${board.hidden.includes(c.k) ? "" : " checked"}> ${c.label}</label>`).join("");
+  $("show-done").checked = !!board.showDone;
+  $("lists-open").hidden = !isAdmin;
+  renderViews();
+}
+function renderViews() {
+  const cur = views.find(v => v.name === board.view);
+  const dirty = cur && JSON.stringify(viewCfg(board)) !== JSON.stringify(viewCfg(cur.config));
+  $("view-chips").innerHTML = views.map(v => `<button class="chip${v.name === board.view ? " on" : ""}" data-view-name="${esc(v.name)}">${esc(v.name)}${v.name === board.view && dirty ? " *" : ""}</button>`).join("")
+    + `<button class="chip ghost" id="view-save">+ Save as view</button>`
+    + (dirty ? `<button class="chip ghost" id="view-update">Update "${esc(cur.name)}"</button>` : "")
+    + (cur ? `<button class="chip ghost" id="view-del" title="Delete this view">Delete "${esc(cur.name)}"</button>` : "");
+  const active = Object.keys(board.filt).length;
+  $("clear-filt").hidden = !active;
+  $("clear-filt").textContent = "Clear filters (" + active + ")";
+}
+const viewCfg = (b) => ({ filt: b.filt || {}, group: b.group || "", hidden: [...(b.hidden || [])].sort(), showDone: !!b.showDone });
 
 function renderHead() {
-  const ti = (k, cls) => `<th><input class="${cls}" data-filter="${k}" placeholder="filter" value="${esc(filt[k] || "")}"></th>`;
-  const se = (k, cls, opts) => `<th><select class="${cls}" data-filter="${k}">${opt("", "All", !filt[k])}${opts.map(([v, t]) => opt(v, t, filt[k] === v)).join("")}</select></th>`;
-  const edOpts = [["none", "TBC"]].concat(editorList.map(x => [x.id, x.name]));
-  $("ehead").innerHTML = `<tr><th>Family</th><th>Who</th><th>Type</th><th>#</th>${isAdmin ? "<th>Editor</th>" : ""}<th>Status</th><th>Rec date</th><th>V1</th><th>Deadline</th>${isAdmin ? "<th></th>" : ""}</tr>
-    <tr class="filters">${ti("family", "w-fam")}${ti("who", "w-who")}${se("type", "w-type", SESSION_TYPES.map(t => [t, t]))}${ti("num", "w-num")}${isAdmin ? se("editor", "w-ed", edOpts) : ""}${se("status", "w-st", Object.entries(EDIT_STATUS))}${ti("session", "w-date")}${ti("v1", "w-date")}${ti("deadline", "w-date")}${isAdmin ? "<th></th>" : ""}</tr>`;
+  const cols = visibleCols();
+  const ti = (c) => `<th><input class="${c.cls}" data-filter="${c.k}" placeholder="filter" value="${esc(filt[c.k] || "")}"></th>`;
+  const se = (c) => `<th><select class="${c.cls}" data-filter="${c.k}">${opt("", "All", !filt[c.k])}${filterOpts[c.k]().map(([v, t]) => opt(v, t, filt[c.k] === v)).join("")}</select></th>`;
+  $("ehead").innerHTML = `<tr>${cols.map(c => `<th>${c.label}</th>`).join("")}${isAdmin ? "<th></th>" : ""}</tr>
+    <tr class="filters">${cols.map(c => c.f === "select" ? se(c) : ti(c)).join("")}${isAdmin ? "<th></th>" : ""}</tr>`;
 }
 
+const dateIn = (f, e, editable) => editable ? `<input class="w-date" data-f="${f}" value="${fmtD(e[f])}" placeholder="–">` : fmtD(e[f]);
+const CELL = {
+  family: e => `<strong>${esc(e.project?.family_name)}</strong>`,
+  who: e => isAdmin ? `<input class="w-who" data-f="who" value="${esc(e.who)}">` : esc(e.who),
+  type: e => isAdmin ? tagSel("session_type", "session_type", e.session_type, "w-type") : tag(colOf("session_type", e.session_type), lab("session_type", e.session_type)),
+  num: e => isAdmin ? `<input class="w-num" data-f="session_number" type="number" min="1" value="${e.session_number ?? ""}">` : (e.session_number ?? ""),
+  editor: e => `<select class="tag c-${e.editor_id ? edCol(e.editor_id) : "grey"} w-ed" data-f="editor_id">${opt("", "TBC", !e.editor_id)}${editorList.filter(x => x.active || x.id === e.editor_id).map(x => opt(x.id, x.name, x.id === e.editor_id)).join("")}</select>`,
+  status: e => tagSel("status", "status", e.status, "w-st"),
+  pay: e => isAdmin ? tagSel("payment_status", "payment_status", e.payment_status, "w-pay", true) : (e.payment_status ? tag(colOf("payment_status", e.payment_status), lab("payment_status", e.payment_status)) : ""),
+  session: e => dateIn("session_at", e, isAdmin),
+  v1: e => dateIn("v1_on", e, true),
+  deadline: e => dateIn("deadline_on", e, isAdmin),
+  notes: e => `<input class="notes" data-f="notes" value="${esc(e.notes)}" placeholder="add a note">`,
+};
+const GROUPS = {
+  family: { key: e => e.project?.family_name || "", head: k => `<strong>${esc(k)}</strong>`, rank: k => k },
+  editor: { key: e => e.editor_id || "", head: k => k ? tag(edCol(k), edOf(k)?.name || "Editor") : tag("grey", "Editor TBC"), rank: k => k ? (edOf(k)?.name || "") : "~" },
+  status: { key: e => e.status || "", head: k => tag(colOf("status", k), lab("status", k)), rank: k => String(optOf("status", k)?.position ?? 99).padStart(3, "0") },
+  type: { key: e => e.session_type || "", head: k => tag(colOf("session_type", k), lab("session_type", k)), rank: k => String(optOf("session_type", k)?.position ?? 99).padStart(3, "0") },
+  pay: { key: e => e.payment_status || "", head: k => k ? tag(colOf("payment_status", k), lab("payment_status", k)) : tag("grey", "Not set"), rank: k => k ? String(optOf("payment_status", k)?.position ?? 99).padStart(3, "0") : "~" },
+};
+
 function renderEdits() {
+  const cols = visibleCols(), span = cols.length + (isAdmin ? 1 : 0);
   const rows = editRows.filter(matches)
     .sort((a, b) => (a.project?.family_name || "").localeCompare(b.project?.family_name || "") || (a.session_type === "1hr Wrap Up") - (b.session_type === "1hr Wrap Up") || (a.session_number || 0) - (b.session_number || 0));
-  const counts = EDIT_ORDER.filter(k => !DONE.includes(k)).map(k => [k, editRows.filter(e => e.status === k).length]).filter(([, n]) => n);
-  $("board-summary").innerHTML = counts.map(([k, n]) => `<span class="pill">${EDIT_STATUS[k]}: ${n}</span>`).join("") + `<span class="muted" style="font-size:12px"> showing ${rows.length}</span>`;
-  const statusSel = (e) => `<select class="w-st" data-f="status">${Object.entries(EDIT_STATUS).map(([k, t]) => opt(k, t, e.status === k)).join("")}</select>`;
-  const dateIn = (f, e, editable) => editable ? `<input class="w-date" data-f="${f}" value="${fmtD(e[f])}" placeholder="–">` : fmtD(e[f]);
-  const body = rows.map(e => isAdmin
-    ? `<tr data-id="${e.id}"><td><strong>${esc(e.project?.family_name)}</strong></td>
-        <td><input class="w-who" data-f="who" value="${esc(e.who)}"></td>
-        <td><select class="w-type" data-f="session_type">${SESSION_TYPES.concat(SESSION_TYPES.includes(e.session_type) ? [] : [e.session_type]).map(t => opt(t, t, t === e.session_type)).join("")}</select></td>
-        <td><input class="w-num" data-f="session_number" type="number" min="1" value="${e.session_number ?? ""}"></td>
-        <td><select class="w-ed" data-f="editor_id">${opt("", "TBC", !e.editor_id)}${editorList.map(x => opt(x.id, x.name, x.id === e.editor_id)).join("")}</select></td>
-        <td>${statusSel(e)}</td><td>${dateIn("session_at", e, true)}</td><td>${dateIn("v1_on", e, true)}</td><td>${dateIn("deadline_on", e, true)}</td>
-        <td><button class="x" data-del title="Delete this session">×</button></td></tr>`
-    : `<tr data-id="${e.id}"><td><strong>${esc(e.project?.family_name)}</strong></td><td>${esc(e.who)}</td><td>${esc(e.session_type)}</td><td>${e.session_number ?? ""}</td>
-        <td>${statusSel(e)}</td><td>${fmtD(e.session_at)}</td><td>${dateIn("v1_on", e, true)}</td><td>${fmtD(e.deadline_on)}</td></tr>`).join("");
-  $("ebody").innerHTML = body || `<tr><td class="empty" colspan="10">Nothing matches.</td></tr>`;
+  const counts = OPTS.status.filter(o => !o.is_done).map(o => [o, editRows.filter(e => e.status === o.value).length]).filter(([, n]) => n);
+  $("board-summary").innerHTML = counts.map(([o, n]) => `<button class="tag c-${o.colour} sum" data-sum="${esc(o.value)}" title="Show only ${esc(o.label)}">${esc(o.label)}: ${n}</button>`).join(" ") + `<span class="muted" style="font-size:12px"> showing ${rows.length}</span>`;
+  const line = (e) => `<tr data-id="${e.id}">${cols.map(c => `<td${c.k === "notes" ? ' class="nw"' : ""}>${CELL[c.k](e)}</td>`).join("")}${isAdmin ? `<td><button class="x" data-del title="Delete this session">×</button></td>` : ""}</tr>`;
+  let body;
+  const g = GROUPS[board.group];
+  if (g) {
+    const buckets = new Map();
+    rows.forEach(e => { const k = g.key(e); if (!buckets.has(k)) buckets.set(k, []); buckets.get(k).push(e); });
+    body = [...buckets.keys()].sort((a, b) => g.rank(a).localeCompare(g.rank(b))).map(k => {
+      const id = board.group + ":" + k, shut = collapsed.has(id);
+      return `<tr class="grp" data-grp="${esc(id)}"><td colspan="${span}"><span class="caret">${shut ? "▸" : "▾"}</span> ${g.head(k)} <span class="muted">${buckets.get(k).length}</span></td></tr>` + (shut ? "" : buckets.get(k).map(line).join(""));
+    }).join("");
+  } else body = rows.map(line).join("");
+  $("ebody").innerHTML = body || `<tr><td class="empty" colspan="${span}">Nothing matches.</td></tr>`;
 }
+const renderBoard = () => { renderToolbar(); renderHead(); renderEdits(); };
 
 function fillAddBar() {
   $("addbar").hidden = false;
   $("add-family").innerHTML = projectList.map(p => opt(p.id, p.family_name)).join("");
-  $("add-type").innerHTML = SESSION_TYPES.map(t => opt(t, t)).join("");
-  $("add-editor").innerHTML = opt("", "Editor TBC") + editorList.map(x => opt(x.id, x.name)).join("");
+  $("add-type").innerHTML = OPTS.session_type.filter(o => o.active).map(o => opt(o.value, o.label)).join("");
+  $("add-editor").innerHTML = opt("", "Editor TBC") + editorList.filter(x => x.active).map(x => opt(x.id, x.name)).join("");
 }
 
 const flash = (td, ok, msg) => { td.classList.remove("saved", "failed"); td.classList.add(ok ? "saved" : "failed"); $("board-msg").textContent = ok ? "Saved." : "Couldn't save: " + msg; if (ok) setTimeout(() => td.classList.remove("saved"), 1500); };
 
-$("ehead").addEventListener("input", (ev) => { const k = ev.target.dataset.filter; if (k) { filt[k] = ev.target.value; renderEdits(); } });
+$("ehead").addEventListener("input", (ev) => { const k = ev.target.dataset.filter; if (k) { filt[k] = ev.target.value; renderEdits(); boardChanged(); } });
 $("edits").addEventListener("change", async (ev) => {
   const el = ev.target, f = el.dataset.f, tr = el.closest("tbody tr");
-  if (el.dataset.filter) { filt[el.dataset.filter] = el.value; renderEdits(); return; }
+  if (el.dataset.filter) { filt[el.dataset.filter] = el.value; renderEdits(); boardChanged(); return; }
   if (!f || !tr) return;
   const row = editRows.find(r => r.id === tr.dataset.id);
   let v = el.value;
   if (f === "session_number") v = v === "" ? null : Number(v);
-  else if (f === "editor_id") v = v || null;
+  else if (f === "editor_id" || f === "payment_status") v = v || null;
   else if (f === "notes" || f === "who") v = v.trim() || (f === "who" ? row.who : null);
   else if (f === "v1_on" || f === "deadline_on" || f === "session_at") {
     const d = parseD(v);
@@ -412,10 +546,12 @@ $("edits").addEventListener("change", async (ev) => {
   flash(el.closest("td"), !error, error && error.message);
   if (error) return;
   row[f] = v;
-  if (f === "editor_id") row.editor = editorList.find(x => x.id === v) ? { name: editorList.find(x => x.id === v).name } : null;
-  if (f === "status") renderEdits();
+  if (f === "editor_id") row.editor = edOf(v) ? { name: edOf(v).name } : null;
+  if (el.tagName === "SELECT") renderEdits();
 });
 $("edits").addEventListener("click", async (ev) => {
+  const grp = ev.target.closest("tr.grp");
+  if (grp) { const id = grp.dataset.grp; collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id); renderEdits(); return; }
   if (!ev.target.matches("[data-del]")) return;
   const row = editRows.find(r => r.id === ev.target.closest("tr").dataset.id);
   if (!confirm(`Delete ${row.project?.family_name} / ${row.who} / ${row.session_type}? This can't be undone.`)) return;
@@ -423,11 +559,12 @@ $("edits").addEventListener("click", async (ev) => {
   if (error) { $("board-msg").textContent = "Couldn't delete: " + error.message; return; }
   editRows = editRows.filter(r => r.id !== row.id); renderEdits(); $("board-msg").textContent = "Deleted.";
 });
+$("board-summary").onclick = (ev) => { const b = ev.target.closest("[data-sum]"); if (!b) return; filt.status = filt.status === b.dataset.sum ? "" : b.dataset.sum; renderHead(); renderEdits(); boardChanged(); };
 $("add-go").onclick = async () => {
   const who = $("add-who").value.trim();
   if (!who) { $("board-msg").textContent = "Add who it is first (Mum, Chuck, Family)."; return; }
-  const rec = { project_id: $("add-family").value, who, session_type: $("add-type").value, session_number: $("add-num").value ? Number($("add-num").value) : null, editor_id: $("add-editor").value || null, status: "tbc" };
-  const { data, error } = await db.from("edits").insert(rec).select("id,project_id,editor_id,who,session_type,session_number,status,session_at,v1_on,deadline_on,notes,project:projects(family_name,status),editor:editors(name)").single();
+  const rec = { project_id: $("add-family").value, who, session_type: $("add-type").value, session_number: $("add-num").value ? Number($("add-num").value) : null, editor_id: $("add-editor").value || null, status: (OPTS.status.find(o => o.active && !o.is_done) || OPTS.status[0]).value };
+  const { data, error } = await db.from("edits").insert(rec).select(EDIT_COLS).single();
   if (error) { $("board-msg").textContent = "Couldn't add: " + error.message; return; }
   editRows.push(data); $("add-who").value = ""; $("add-num").value = ""; renderEdits(); $("board-msg").textContent = "Added.";
 };
@@ -438,7 +575,100 @@ $("new-family-go").onclick = async () => {
   if (error) { $("board-msg").textContent = "Couldn't add: " + error.message; return; }
   $("new-family").value = ""; projectList = await q(db.from("projects").select("id,family_name").order("family_name")); fillAddBar(); $("board-msg").textContent = name + " added. Now add their sessions.";
 };
-$("show-done").onchange = renderEdits;
+$("show-done").onchange = () => { board.showDone = $("show-done").checked; renderEdits(); boardChanged(); };
+$("group-by").onchange = () => { board.group = $("group-by").value; collapsed.clear(); renderEdits(); boardChanged(); };
+$("col-list").onchange = (ev) => { const k = ev.target.dataset.col; if (!k) return; board.hidden = ev.target.checked ? board.hidden.filter(x => x !== k) : board.hidden.concat(k); renderHead(); renderEdits(); boardChanged(); };
+$("clear-filt").onclick = () => { board.filt = {}; renderHead(); renderEdits(); boardChanged(); };
+$("view-chips").onclick = (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.viewName) {
+    const v = views.find(x => x.name === b.dataset.viewName);
+    if (board.view === v.name) { board.view = ""; } else { board = Object.assign(BLANK_BOARD(), JSON.parse(JSON.stringify(v.config)), { view: v.name }); collapsed.clear(); }
+    renderBoard(); savePrefs(); return;
+  }
+  if (b.id === "view-save") {
+    const name = (prompt("Name this view (for example \"Vuk's queue\")") || "").trim(); if (!name) return;
+    const i = views.findIndex(x => x.name === name);
+    if (i >= 0 && !confirm(`Replace the view "${name}"?`)) return;
+    const v = { name, config: viewCfg(board) };
+    if (i >= 0) views[i] = v; else views.push(v);
+    board.view = name; boardChanged(); $("board-msg").textContent = `Saved the view "${name}".`;
+  }
+  if (b.id === "view-update") { const v = views.find(x => x.name === board.view); v.config = viewCfg(board); boardChanged(); $("board-msg").textContent = `Updated "${v.name}".`; }
+  if (b.id === "view-del") { if (!confirm(`Delete the view "${board.view}"? The sessions stay as they are.`)) return; views = views.filter(x => x.name !== board.view); board.view = ""; boardChanged(); }
+};
+
+/* ---------- Edit the dropdown lists ---------- */
+let listTab = "status";
+const LIST_TABS = [["status", "Status"], ["session_type", "Session type"], ["payment_status", "Editor paid"], ["editors", "Editors"]];
+const swatches = (cur) => `<span class="sw-row">${COLOURS.map(c => `<button class="sw c-${c}${c === cur ? " on" : ""}" data-colour="${c}" title="${c}"></button>`).join("")}</span>`;
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "option";
+function renderLists() {
+  $("list-tabs").innerHTML = LIST_TABS.map(([k, t]) => `<button class="chip${k === listTab ? " on" : ""}" data-tab="${k}">${t}</button>`).join("");
+  const ed = listTab === "editors";
+  const items = ed ? editorList : OPTS[listTab];
+  $("list-rows").innerHTML = items.map((o, i) => `<tr data-key="${esc(ed ? o.id : o.value)}">
+      <td class="nowrap">${ed ? "" : `<button class="x" data-move="-1"${i ? "" : " disabled"}>↑</button><button class="x" data-move="1"${i < items.length - 1 ? "" : " disabled"}>↓</button>`}</td>
+      <td><input data-o="${ed ? "name" : "label"}" value="${esc(ed ? o.name : o.label)}"></td>
+      <td>${swatches(o.colour)}</td>
+      <td class="nowrap">${listTab === "status" ? `<label><input type="checkbox" data-o="is_done"${o.is_done ? " checked" : ""}> Finished</label>` : ""}</td>
+      <td class="nowrap"><label><input type="checkbox" data-o="active"${o.active ? " checked" : ""}> Show</label></td>
+      <td>${ed ? "" : `<button class="x" data-o="del" title="Delete">×</button>`}</td></tr>`).join("");
+  $("list-new").placeholder = ed ? "New editor's name" : "New option";
+  $("list-help").textContent = ed
+    ? "Untick Show to take an editor out of the dropdowns. Giving an editor a login is a separate step Claude does with your yes."
+    : (listTab === "status" ? "Finished statuses drop off the board unless \"Show finished\" is ticked. " : "") + "Untick Show to retire an option without touching sessions that use it. Delete only works when nothing uses it.";
+}
+async function saveList(key, patch) {
+  const r = listTab === "editors" ? await db.from("editors").update(patch).eq("id", key) : await db.from("field_options").update(patch).match({ field: listTab, value: key });
+  if (r.error) { $("list-msg").textContent = "Couldn't save: " + r.error.message; return false; }
+  $("list-msg").textContent = "Saved.";
+  return true;
+}
+async function reloadLists() {
+  const opts = await q(db.from("field_options").select("*").order("position"));
+  OPTS = { status: [], session_type: [], payment_status: [] }; opts.forEach(o => OPTS[o.field].push(o));
+  editorList = await q(db.from("editors").select("id,name,colour,active").order("name"));
+  renderLists(); fillAddBar(); renderBoard();
+}
+$("lists-open").onclick = () => { renderLists(); $("list-msg").textContent = ""; $("lists-dlg").showModal(); };
+$("list-tabs").onclick = (ev) => { const b = ev.target.closest("[data-tab]"); if (b) { listTab = b.dataset.tab; $("list-msg").textContent = ""; renderLists(); } };
+$("list-rows").addEventListener("change", async (ev) => {
+  const el = ev.target, k = el.closest("tr")?.dataset.key, o = el.dataset.o; if (!k || !o) return;
+  const v = el.type === "checkbox" ? el.checked : el.value.trim();
+  if (v === "") { renderLists(); return; }
+  if (await saveList(k, { [o]: v })) reloadLists();
+});
+$("list-rows").addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const k = b.closest("tr").dataset.key;
+  if (b.dataset.colour) { if (await saveList(k, { colour: b.dataset.colour })) reloadLists(); return; }
+  if (b.dataset.move) {
+    const items = OPTS[listTab], i = items.findIndex(o => o.value === k), j = i + Number(b.dataset.move);
+    if (j < 0 || j >= items.length) return;
+    const a = items[i], c = items[j], pa = a.position, pc = c.position === pa ? pa + Number(b.dataset.move) : c.position;
+    await saveList(a.value, { position: pc }); await saveList(c.value, { position: pa }); reloadLists(); return;
+  }
+  if (b.dataset.o === "del") {
+    const o = optOf(listTab, k); if (!confirm(`Delete "${o.label}"?`)) return;
+    const { error } = await db.from("field_options").delete().match({ field: listTab, value: k });
+    $("list-msg").textContent = error ? error.message : "Deleted."; if (!error) reloadLists();
+  }
+});
+$("list-add").onclick = async () => {
+  const t = $("list-new").value.trim(); if (!t) return;
+  let error;
+  if (listTab === "editors") ({ error } = await db.from("editors").insert({ name: t, colour: COLOURS[editorList.length % COLOURS.length] }));
+  else {
+    const items = OPTS[listTab];
+    let v = listTab === "session_type" ? t : slug(t); const base = v; let n = 2;
+    while (items.some(o => o.value === v)) v = base + (listTab === "session_type" ? " " : "_") + n++;
+    const used = new Set(items.map(o => o.colour));
+    ({ error } = await db.from("field_options").insert({ field: listTab, value: v, label: t, colour: COLOURS.find(c => !used.has(c)) || "grey", position: Math.max(0, ...items.map(o => o.position)) + 1 }));
+  }
+  $("list-msg").textContent = error ? "Couldn't add: " + error.message : `Added "${t}".`;
+  if (!error) { $("list-new").value = ""; reloadLists(); }
+};
 
 /* ---------- Leads: the Airtable views, as filters over one list ---------- */
 let leadRows = [], dealRows = [], leadView = "Sales tracker";
