@@ -1,9 +1,10 @@
 ---
 name: "onboarding-complete"
-description: "Runs the wrap-up after a family's 1hr Family Onboarding Call at Me & My Old Man. Drafts the \"everything you need to know\" welcome email (Gmail draft, never sent), builds the family's Google Drive folder structure, and logs their confirmed sessions in Airtable with real dates. Trigger when Neil says \"onboarding complete for [family]\", \"send the everything you need to know email for [family]\", \"wrap up onboarding for [family]\", or names a family that just had their onboarding call and wants the welcome email/folder/pipeline set up. Distinct from the `new-client` skill, which builds the *editor* folder tree before a client has even booked — this skill runs after the client-facing onboarding call, builds the *family's own* Drive folder (trees/guides/photos/stories/mementos), and produces the welcome email, not an editor briefing."
+description: "Runs the wrap-up after a family's 1hr Family Onboarding Call at Me & My Old Man. Drafts the \"everything you need to know\" welcome email (Gmail draft, never sent), builds the family's Google Drive folder structure, and updates the Production Tracker (ticks Onboarding complete on the family bar, puts real dates and times on every session). Trigger when Neil says \"onboarding complete for [family]\", \"send the everything you need to know email for [family]\", \"wrap up onboarding for [family]\", or names a family that just had their onboarding call and wants the welcome email/folder/pipeline set up. Distinct from the `new-client` skill, which builds the *editor* folder tree before a client has even booked — this skill runs after the client-facing onboarding call, builds the *family's own* Drive folder (trees/guides/photos/stories/mementos), and produces the welcome email, not an editor briefing."
 ---
 
-<![CDATA[<!-- v1.9 (2026-10-16): link format rule added to Step 3 style rules (direct drive.google.com/file/d/ID/view links, no usp tail, no google.com/url wrapper in the href); Mum & Dad rule restated there.
+<![CDATA[<!-- v2.0 (2026-11-16): Step 5 now updates the Production Tracker (Supabase projects.onboarding_complete and onboarding_call_at, edits.session_at in UK time) instead of Airtable, and asks Neil for any missing component before writing.
+     v1.9 (2026-10-16): link format rule added to Step 3 style rules (direct drive.google.com/file/d/ID/view links, no usp tail, no google.com/url wrapper in the href); Mum & Dad rule restated there.
      v1.8 (2026-10-16): edits Neil made to the sent Sturgess email: photos ask is 10 per parent and "saves us time" (was 30 per parent, "saves us hours"); tree line reads "your parents and grandparents"; when writing to the child, parents are "Mum & Dad"; Gmail signature included; standard homework form as full docs.google.com URL. Sessions line also carried the Brazil-time change for Henry.
      v1.7 (2026-10-16): Airtable base is now apprk3RUXdvZNJ8TF (was app077Z4RXX1PShzN). For a client abroad, show their first sessions in their own timezone and say so in the Sessions line. Step 1 still names a Full CRM table and Won - Recent view, confirm they exist in the new base before relying on them.
      v1.6.1 (2026-10-16): merged back the v1.5 family tree and photos detail (30 per parent, daylight, number in order; tree voice-note option dropped at Neil's request) alongside the artwork and file-naming line.
@@ -22,8 +23,8 @@ After Neil runs a family's 1hr Family Onboarding Call (booked via Calendly),
 three things need to happen: the family gets a personal "everything you need
 to know" email with their session times and homework links, they get a
 shared Drive folder to hold their family tree/photos/stories, and their
-confirmed sessions get logged into the Airtable Editor Pipeline with real
-dates. This skill does all three from one trigger.
+confirmed sessions get their real dates and times in the Production Tracker,
+with Onboarding complete ticked on the family bar. This skill does all three from one trigger.
 
 ## Inputs needed
 
@@ -269,39 +270,41 @@ Rules:
 - The Riverside screens in Getting Ready are drawings based on Riverside's own help article, not screenshots. If Riverside changes its join screen, update the drawing.
 - `02 Parent Reflection Guide_Audio.mp3` was recorded against the old wording. Same questions, lighter edits. Re-record if Neil wants it word for word.
 
-## Step 5: Log confirmed sessions in Airtable
+## Step 5: Update the Production Tracker (Supabase, the record)
 
-Base **M&MOM Database** (`apprk3RUXdvZNJ8TF`), table **Editor Pipeline**
-(`tblWkRNY5rcvthBMs`). Find the existing rows for this family (created
-earlier by the `new-client` skill, likely still showing `TBC` dates) and
-update the **Session Date** field with the real, confirmed date/time from
-Step 2, matching each row to the right session by session type and
-attendee/interviewee name.
+The tracker is https://mmom-crm.meandmyoldman.workers.dev/ (Production board, grouped by family). It reads Supabase project `qzyriepsoxfcnziydobk`, tables `projects` and `edits`, reached with the Supabase connector's `execute_sql`. Airtable's Editor Pipeline is a frozen backup: do not write to it.
 
-If a session type Neil booked doesn't already have a placeholder row (e.g.
-a Wrap Up now scheduled that wasn't logged before), create one — same field
-IDs as documented in `new-client`:
-- `fldfvHJsC7EILNfpr` Family Name
-- `fldvMQG55QBjefTeB` Interviewee
-- `fldO9gjgDbql5WTxC` Session Type
-- `fldBeVYeozSiPiewg` Session Label (S1/S2/S3, blank for children)
-- `fldvpwgWDhllOGcFI` Status — set to "To Schedule" or "To Record" as
-  appropriate now a real date exists (no longer "TBC")
-- `fldb3hwVVXTrSJDe5` Editor
+Find the family: `select id, onboarding_call_at, onboarding_complete from projects where family_name = '[Surname]'`. If there is no row, `new-client` hasn't been run: tell Neil, don't create one here.
 
-The Handover is never edited, so it gets no pipeline row. List it in the email, skip it in Airtable.
+Do all three, same turn:
 
-If you can't confidently match a Calendly session to an Airtable row, don't
-guess — flag it to Neil in the summary (Step 6) rather than creating a
-duplicate or overwriting the wrong row.
+1. **Tick "Onboarding complete" on the family bar.** `update projects set onboarding_complete = true where id = ...`. If `onboarding_call_at` is empty, set it too (see times below).
+2. **Put every confirmed session's date and time on its row.** From Step 2, match each Calendly booking to its `edits` row on `who` and `session_type` (parent sessions by order, S1 then S2 then S3) and set `session_at`. Move rows that now have a date from `tbc` or `to_schedule` to `to_record`. If a booked session has no row yet (a Wrap Up added later, an extra parent session), insert one with the same columns `new-client` uses. The Handover gets no row.
+3. **Ask Neil for anything missing, in one short message, before writing.** Ask for: the onboarding call date and time if Calendly doesn't show it; any session that isn't booked yet (leave `session_at` blank and list it, never guess); the editor for any row where `editor_id` is null; and whether a Wrap Up is 1hr or 1.5hr (`session_type` is "1hr Wrap Up" or "1.5hr Wrap Up"). Don't ask for what Calendly or the rows already answer.
+
+**Times.** `session_at` and `onboarding_call_at` are `timestamptz`, and the board shows them in UK time (e.g. "Tue 17/11 3pm"). Always write the UK clock time: `'2026-11-17 15:00' at time zone 'Europe/London'`. A family abroad has their local time in the email (Step 3), but the tracker gets the UK time so editors see the same thing. Midnight is read as "no time set", so never store a bare date as 00:00 when the time is known.
+
+```sql
+update projects set onboarding_complete = true,
+  onboarding_call_at = coalesce(onboarding_call_at, '2026-11-12 16:00'::timestamp at time zone 'Europe/London')
+where family_name = 'Surname';
+
+update edits set session_at = '2026-11-17 15:00'::timestamp at time zone 'Europe/London', status = 'to_record'
+where project_id = (select id from projects where family_name = 'Surname')
+  and who = 'Rafael' and session_type = '1hr Ch';
+```
+
+Read the rows back (`select who, session_type, session_number, session_at, status from edits where project_id = ...`) and check each against Calendly.
+
+If you can't confidently match a Calendly session to a row, don't guess or overwrite: flag it to Neil in Step 6.
 
 ## Step 6: Confirm with Neil
 
 Summarize in a few short lines: the Gmail draft created (recipients,
 subject — note it's a draft, not sent), the Drive folder link (confirm it's
 at the Shared Drive root, not a "Families" subfolder), what's in `02
-Guides` (or what's missing/TBC), and which Airtable rows got real dates vs.
-any sessions you couldn't confidently match.
+Guides` (or what's missing/TBC), and whether Onboarding complete is ticked on the tracker, which session rows got real dates and times vs.
+any sessions you couldn't confidently match or that still need a date from Neil.
 
 **Always explicitly flag, every run, without being asked:** that Neil needs
 to manually set Content Manager (or equivalent edit) access on the new

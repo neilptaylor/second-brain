@@ -10,6 +10,7 @@ description: >
   time the ask is about creating the Drive structure for a family, not about
   drafting content for one.
 ---
+<!-- v1.11 — 2026-11-16: set-up now fills the Production Tracker family bar with the onboarding call date and time, and puts every planned recording (who, type, date and time) on its row; asks Neil for the missing pieces. -->
 <!-- v1.2 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.1 — 2026-07-24: Bronze tier is dad/mum-only, 3 folders total (S.1/S.2/S.3), never a 4th Wrap Up folder. Confirmed after the Kumar (Bronze) build initially added a Wrap Up chapter in error. -->
 <!-- v1.2 — 2026-07-24: Added Airtable Editor Pipeline logging step so upcoming sessions are tracked (TBC) from the moment a client closes, ahead of real dates. -->
@@ -48,7 +49,12 @@ this is missing or ambiguous:
 6. **Number of parent sessions** — parents are normally recorded across 3
    sessions (S.1, S.2, S.3), each covering 2 chapters. Confirm this is still
    3 for this family; some families may differ.
-7. Whether the briefing doc content should come from the standard template
+7. **Onboarding call** — date and time (UK time) of the family's 1hr Family
+   Onboarding Call. It goes on the family bar in the Production Tracker.
+8. **Planned recordings** — for each session, which family member it is with
+   and, if booked, the date and time (UK time). If a time isn't fixed yet, it
+   stays blank and the row reads TBC.
+9. Whether the briefing doc content should come from the standard template
    (ask if unsure where that lives) or something Neil supplies directly.
 
 Ask concise, single questions rather than assuming — getting the chapter
@@ -193,13 +199,17 @@ One `projects` row per family, one `edits` row per session:
 
 - `projects`: `family_name` (surname), `offer_shape` (the enum value for the
   option, see `knowledge/offer/pricing.md`), `status` `'in_production'`,
-  `started_on` today. Link `buyer_contact_id` and `deal_id` when the won deal
+  `started_on` today, and `onboarding_call_at` (the onboarding call as UK time,
+  see "Times" below) if Neil gave it. Link `buyer_contact_id` and `deal_id` when the won deal
   exists in Supabase.
 - `edits`: `project_id`, `editor_id` (look up `editors.id` by name, Vuk,
   Abhi or Jodie, leave null if TBC), `who` (first name, or "Family" for the
-  Wrap Up), `session_type`, `session_number`, `status` `'tbc'`.
+  Wrap Up), `session_type`, `session_number`, `session_at` (the planned
+  recording date and time, UK time, if Neil gave it), `status` (`'to_record'`
+  when `session_at` is set, otherwise `'tbc'`).
 - `session_type` is one of "1hr Ch" (a child session), "2hr Parent" (a parent
-  session, with `session_number` 1, 2, 3), "1hr Wrap Up" or "Other". Same
+  session, with `session_number` 1, 2, 3), "1hr Wrap Up", "1.5hr Wrap Up" or
+  "Other". Same
   chapter rules as the folders: **skip child rows entirely for Option A**, one
   row for Option B and C, one per child for D, and **no Wrap Up row for Option
   A**. For Option C one row for the batched child session with `who` = "Us".
@@ -229,16 +239,37 @@ rejected, so read the list first if a new type or status seems needed. Other
 date columns: `v1_on` (when the editor delivered V1) and `deadline_on` (V1
 deadline). Read the rows back and list them for Neil.
 
-### Session dates (only when Neil prompts, after the onboarding call)
+### Onboarding date and planned recordings (ask at set-up)
 
-Don't chase dates at set-up. After the family's onboarding session, when Neil
-says something like "pull the dates for [family]", find the booked sessions in
-Neil's Google Calendar (and Calendly bookings, via the Calendly connector) by
-family surname and invitee names, match each to its `edits` row on `who` and
-type (parent sessions by order, S1 then S2 then S3), and set `session_at` to
-the start time. Move `to_schedule` rows that now have a date to `to_record`.
-Anything you can't match to a booking, leave blank and list for Neil. Never
-guess a date. The dashboard shows the date short, e.g. 14-Dec.
+The Production Tracker (https://mmom-crm.meandmyoldman.workers.dev/) shows the
+onboarding call on the family bar and each session's date and time on its row.
+Fill them at set-up from what Neil gives you in "Before you start". Ask for
+whatever is missing in one short message (onboarding call date and time, then
+each planned recording: who it is with, and its date and time if booked, and
+whether the Wrap Up is 1hr or 1.5hr). If Neil doesn't know a date yet, leave
+`session_at` blank, keep the row `tbc` and list it back. Never guess a date. A
+booked session can also be found in Neil's Google Calendar and the Calendly
+connector (match on surname and invitee names), but confirm it with Neil
+before writing.
+
+**Times.** `onboarding_call_at` and `session_at` are `timestamptz`, shown on the
+board in UK time ("Tue 17/11 3pm"). Always write UK clock time, and never store
+a bare date as 00:00 when the time is known (midnight reads as "no time set"):
+
+```sql
+update projects set onboarding_call_at = '2026-11-23 16:00'::timestamp at time zone 'Europe/London'
+where family_name = 'Surname';
+
+update edits set session_at = '2026-12-01 10:00'::timestamp at time zone 'Europe/London', status = 'to_record'
+where project_id = (select id from projects where family_name = 'Surname')
+  and who = 'Graca' and session_type = '2hr Parent' and session_number = 1;
+```
+
+Match each recording to its row on `who` and type (parent sessions by order, S1
+then S2 then S3). If Neil later says "pull the dates for [family]", repeat the
+Calendar and Calendly match for any rows still blank. After the onboarding
+call itself, `onboarding-complete` ticks "Onboarding complete" on the family bar
+and confirms every date.
 
 Until the cut-over, also mirror the rows to the Production Tracker Google Sheet
 only if Neil asks; Supabase is the source of truth.
