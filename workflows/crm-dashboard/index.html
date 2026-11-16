@@ -122,6 +122,7 @@ dialog#lists-dlg::backdrop{background:rgba(0,0,0,.35)}
 .fn-meta{font-size:14px}.fn-meta .muted{font-size:13px}
 .fn-step{font-size:12px;color:var(--muted);text-align:center;width:56.5%;padding:3px 0}
 .fn-form input{width:80px;font:inherit;font-size:13px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.fn-chg{font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;margin-left:4px}.fn-chg.up{color:var(--good)}.fn-chg.down{color:var(--bad)}
 button.linkish{border:0;background:none;padding:0 0 0 4px;color:var(--accent);text-decoration:underline;font-size:13px}
 @media (max-width:700px){.fn-row{grid-template-columns:1fr;gap:4px}.fn-step{width:100%}}
 .sw-row{display:inline-flex;gap:4px;flex-wrap:wrap}.sw{width:18px;height:18px;border-radius:50%;padding:0;background:var(--cb);border:1px solid var(--line)}.sw.on{outline:2px solid var(--cf);outline-offset:1px}
@@ -314,6 +315,7 @@ async function load() {
     leadRows = leads; dealRows = deals;
     renderLeads(); renderConv();
     funnelInputs = await q(db.from("funnel_inputs").select("measured_on,metric,value").order("measured_on", { ascending: false }));
+    funnelSnaps = await q(db.from("funnel_snapshots").select("taken_on,subscribers,live_leads,won_ytd").order("taken_on", { ascending: false }).limit(120));
     const { count: subs } = await db.from("contacts").select("id", { count: "exact", head: true }).eq("kit_state", "active");
     funnelAuto = { subs: subs ?? 0, live: deals.filter(d => STAGES.some(([k]) => k === d.stage)).length, won: deals.filter(d => d.stage === "won" && d.won_on && d.won_on >= yearStart).length };
     renderFunnel();
@@ -499,7 +501,13 @@ const CELL = {
   num: e => isAdmin ? `<input class="w-num" data-f="session_number" type="number" min="1" value="${e.session_number ?? ""}">` : (e.session_number ?? ""),
   editor: e => `<select class="tag c-${e.editor_id ? edCol(e.editor_id) : "grey"} w-ed" data-f="editor_id">${opt("", "TBC", !e.editor_id)}${editorList.filter(x => x.active || x.id === e.editor_id).map(x => opt(x.id, x.name, x.id === e.editor_id)).join("")}</select>`,
   status: e => tagSel("status", "status", e.status, "w-st"),
-  pay: e => isAdmin ? tagSel("payment_status", "payment_status", e.payment_status, "w-pay", true) : (e.payment_status ? tag(colOf("payment_status", e.payment_status), lab("payment_status", e.payment_status)) : ""),
+  pay: e => {
+    if (isAdmin) return tagSel("payment_status", "payment_status", e.payment_status, "w-pay", true);
+    const mine = OPTS.payment_status.filter(o => o.editor_can_set && o.active);
+    if (!e.payment_status || mine.some(o => o.value === e.payment_status))
+      return `<select class="tag c-${e.payment_status ? colOf("payment_status", e.payment_status) : "grey"} w-pay" data-f="payment_status">${e.payment_status ? "" : opt("", "–", true)}${mine.map(o => opt(o.value, o.label, o.value === e.payment_status)).join("")}</select>`;
+    return tag(colOf("payment_status", e.payment_status), lab("payment_status", e.payment_status));
+  },
   session: e => dateIn("session_at", e, isAdmin),
   v1: e => dateIn("v1_on", e, true),
   deadline: e => dateIn("deadline_on", e, isAdmin),
@@ -629,13 +637,13 @@ function renderLists() {
       <td class="nowrap">${ed ? "" : `<button class="x" data-move="-1"${i ? "" : " disabled"}>↑</button><button class="x" data-move="1"${i < items.length - 1 ? "" : " disabled"}>↓</button>`}</td>
       <td><input data-o="${ed ? "name" : "label"}" value="${esc(ed ? o.name : o.label)}"></td>
       <td>${swatches(o.colour)}</td>
-      <td class="nowrap">${listTab === "status" ? `<label><input type="checkbox" data-o="is_done"${o.is_done ? " checked" : ""}> Finished</label>` : ""}</td>
+      <td class="nowrap">${listTab === "status" ? `<label><input type="checkbox" data-o="is_done"${o.is_done ? " checked" : ""}> Finished</label>` : listTab === "payment_status" ? `<label title="Editors can pick this on their own sessions"><input type="checkbox" data-o="editor_can_set"${o.editor_can_set ? " checked" : ""}> Editors can set</label>` : ""}</td>
       <td class="nowrap"><label><input type="checkbox" data-o="active"${o.active ? " checked" : ""}> Show</label></td>
       <td>${ed ? "" : `<button class="x" data-o="del" title="Delete">×</button>`}</td></tr>`).join("");
   $("list-new").placeholder = ed ? "New editor's name" : "New option";
   $("list-help").textContent = ed
     ? "Untick Show to take an editor out of the dropdowns. Giving an editor a login is a separate step Claude does with your yes."
-    : (listTab === "status" ? "Finished statuses drop off the board unless \"Show finished\" is ticked. " : "") + "Untick Show to retire an option without touching sessions that use it. Delete only works when nothing uses it.";
+    : (listTab === "status" ? "Finished statuses drop off the board unless \"Show finished\" is ticked. " : listTab === "payment_status" ? "Editors can move their own sessions between the options ticked \"Editors can set\" (for example to mark their invoice as sent), never to the others. " : "") + "Untick Show to retire an option without touching sessions that use it. Delete only works when nothing uses it.";
 }
 async function saveList(key, patch) {
   const r = listTab === "editors" ? await db.from("editors").update(patch).eq("id", key) : await db.from("field_options").update(patch).match({ field: listTab, value: key });
@@ -689,19 +697,39 @@ $("list-add").onclick = async () => {
 };
 
 /* ---------- Funnel: from being seen to being won ---------- */
-let funnelInputs = [], funnelAuto = { subs: 0, live: 0, won: 0 }, funnelEdit = "";
+let funnelInputs = [], funnelSnaps = [], funnelAuto = { subs: 0, live: 0, won: 0 }, funnelEdit = "";
 const num = (n) => n == null ? "–" : Number(n).toLocaleString("en-GB");
+const daysBefore = (ymd, n) => { const d = new Date(ymd + "T12:00:00"); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
+// Change against the newest figure at least a month older (30 days for daily snapshots, 25 for numbers typed in monthly).
+function change(now, base, baseDate) {
+  if (now == null) return "";
+  if (base == null) return `<span class="fn-chg">no figure from a month ago yet</span>`;
+  const d = now - base, cls = d > 0 ? "up" : d < 0 ? "down" : "", sign = d > 0 ? "+" : "";
+  const pct = base ? ` (${sign}${(d / base * 100).toFixed(1)}%)` : "";
+  return `<span class="fn-chg ${cls}">${d > 0 ? "▲" : d < 0 ? "▼" : "="} ${sign}${num(d)}${pct}</span> <span class="muted">vs ${short(baseDate)}</span>`;
+}
+function snapBase(key) {
+  const s = funnelSnaps.find(r => r.taken_on <= daysBefore(today, 30) && r[key] != null);
+  return s ? [s[key], s.taken_on] : [null, null];
+}
 function renderFunnel() {
   const latest = (m) => funnelInputs.find(r => r.metric === m);
-  const pair = (a, b) => { const x = latest(a), y = latest(b); return { li: x?.value, ig: y?.value, total: x || y ? (x?.value || 0) + (y?.value || 0) : null, asof: [x?.measured_on, y?.measured_on].filter(Boolean).sort().pop() }; };
+  const older = (m, than) => funnelInputs.find(r => r.metric === m && r.measured_on <= daysBefore(than, 25));
+  const pair = (a, b) => {
+    const x = latest(a), y = latest(b), bx = x && older(a, x.measured_on), by = y && older(b, y.measured_on);
+    const both = [[x, bx], [y, by]].filter(([n, o]) => n && o);
+    return { li: x?.value, ig: y?.value, total: x || y ? (x?.value || 0) + (y?.value || 0) : null, asof: [x?.measured_on, y?.measured_on].filter(Boolean).sort().pop(),
+      chg: both.length && both.length === [x, y].filter(Boolean).length ? change(both.reduce((s, [n]) => s + n.value, 0), both.reduce((s, [, o]) => s + o.value, 0), both.map(([, o]) => o.measured_on).sort()[0]) : (x || y ? change(1, null) : "") };
+  };
   const imp = pair("li_impressions", "ig_impressions"), fol = pair("li_followers", "ig_followers");
   const STAGE = [
     { name: "Awareness", what: "Impressions, last 30 days", v: imp.total, social: imp, keys: ["li_impressions", "ig_impressions"] },
     { name: "Interest", what: "Followers", v: fol.total, social: fol, keys: ["li_followers", "ig_followers"] },
-    { name: "Consideration", what: "Email subscribers (Kit, active)", v: funnelAuto.subs, note: "from Kit, every night" },
-    { name: "Intent", what: "Live leads", v: funnelAuto.live, note: "open deals, new to proposal" },
-    { name: "Won", what: "Families won this year", v: funnelAuto.won, note: "won deals since 1 Jan" },
+    { name: "Consideration", what: "Email subscribers (Kit, active)", v: funnelAuto.subs, note: "from Kit, every night", chg: change(funnelAuto.subs, ...snapBase("subscribers")) },
+    { name: "Intent", what: "Live leads", v: funnelAuto.live, note: "open deals, new to proposal", chg: change(funnelAuto.live, ...snapBase("live_leads")) },
+    { name: "Won", what: "Families won this year", v: funnelAuto.won, note: "won deals since 1 Jan", chg: change(funnelAuto.won, ...snapBase("won_ytd")) },
   ];
+  STAGE.forEach(s => { if (s.social) s.chg = s.social.chg; });
   $("funnel").innerHTML = STAGE.map((s, i) => {
     const prev = STAGE[i - 1], rate = prev && prev.v && s.v != null ? (s.v / prev.v * 100) : null;
     const step = i ? `<div class="fn-step">${rate != null ? (rate < 1 ? rate.toFixed(2) : rate.toFixed(1)) + "% of the stage above" : ""}</div>` : "";
@@ -711,7 +739,7 @@ function renderFunnel() {
         : `LinkedIn ${num(s.social.li)} · Instagram ${num(s.social.ig)}${s.social.asof ? " · as of " + short(s.social.asof) : ""} <button class="linkish" data-fedit="${s.name}">${s.v == null ? "add numbers" : "update"}</button>`)
       : s.note;
     return `${step}<div class="fn-row"><div class="fn-band" style="width:${100 - i * 14}%;opacity:${1 - i * 0.12}"><span class="fn-v">${num(s.v)}</span><span class="fn-n">${s.name}</span></div>
-      <div class="fn-meta"><strong>${s.what}</strong><div class="muted">${meta}</div></div></div>`;
+      <div class="fn-meta"><strong>${s.what}</strong> ${s.chg || ""}<div class="muted">${meta}</div></div></div>`;
   }).join("");
 }
 $("funnel").addEventListener("click", async (ev) => {
