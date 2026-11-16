@@ -1,6 +1,6 @@
 ---
 name: onboarding-call-followup-scheduler
-description: Watches Gmail for new "1hr Family Onboarding Call" Calendly bookings and schedules two one-time follow-up checks (2hrs and 1 day later) that log real session dates into the Editor Pipeline Airtable — replaces the old daily poll since Calendly session invites only appear right after an onboarding call, not every day.
+description: Watches Gmail for new "1hr Family Onboarding Call" Calendly bookings and schedules two one-time follow-up checks (2hrs and 1 day later) that log real session dates into the Supabase production record — replaces the old daily poll since Calendly session invites only appear right after an onboarding call, not every day.
 ---
 
 You are watching Neil's Gmail for newly-booked "1hr Family Onboarding Call" Calendly events, and scheduling short-lived follow-up checks after each one — rather than polling every day for session bookings that only actually appear right after an onboarding call.
@@ -26,19 +26,19 @@ For each new, undeduped booking, compute two target times: the onboarding call's
 - prompt: the exact block below, with [FAMILY] replaced by the extracted surname —
 
 ---
-You are checking Neil's Gmail for [FAMILY]'s new Calendly recording-session bookings (following their onboarding call) and logging the real dates into his Editor Pipeline Airtable.
+You are checking Neil's Gmail for [FAMILY]'s new Calendly recording-session bookings (following their onboarding call) and logging the real dates into the Supabase production record.
 
 Search Gmail (search_threads on connector ffce937d-12cb-4a5b-bc52-2321647acf20) with:
 `from:notifications@calendly.com (subject:"1hr Child Briefing" OR subject:"2hr Parent Life Story Recording") newer_than:3d`
 Only process emails whose subject starts "New Event:". For each match, call get_thread (FULL_CONTENT) and extract Invitee Name, Event Type, and Event Date/Time (convert to ISO). Only act on invitees whose surname matches [FAMILY] (loosely — the invitee may be a parent/guardian booking on behalf of a child, so match on surname, not full name).
 
-Airtable base "M&MOM Database" (baseId app077Z4RXX1PShzN), table "Editor Pipeline" (tableId tblWkRNY5rcvthBMs). Field IDs: fldfvHJsC7EILNfpr Family Name, fldvMQG55QBjefTeB Interviewee, fldO9gjgDbql5WTxC Session Type, fldBeVYeozSiPiewg Session Label, fldvpwgWDhllOGcFI Status, fld45cYDJmVOHqsUN Session Date, fldb3hwVVXTrSJDe5 Editor, fldXvqZ69gzIsTUok Notes.
+Use the Supabase connector (execute_sql, project `qzyriepsoxfcnziydobk`). Map the event type to `edits.session_type`: "1hr Child Briefing" is `1hr Ch`, "2hr Parent Life Story Recording" is `2hr Parent`. Find the family with `select id from projects where family_name ilike '[FAMILY]'`.
 
-Call list_records_for_table filtered to Family Name = [FAMILY]. Among records with Status "TBC" and matching Session Type, pick the one with the earliest Session Label (S1 before S2 before S3; unlabeled first if none labeled) that has no Session Date yet. Update it: set Session Date to the extracted datetime and Status to "Scheduled" (update_records_for_table). If no TBC record matches, create a new record instead (Family Name, Session Type, Session Date, Status "Scheduled", Notes "No matching TBC placeholder found — created directly, please verify Interviewee/Session Label").
+Find placeholders: `select id, who, session_number from edits where project_id = '<id>' and session_type = '<mapped type>' and session_at is null and status in ('tbc','to_schedule') order by session_number nulls first, created_at`. Take the first (S1 before S2 before S3; unnumbered first if none are numbered) and update it: `update edits set session_at = '<UK clock time with the Europe/London offset>', status = 'to_record' where id = '<id>'`. The board shows session_at in UK time. If no placeholder matches, insert a new edits row (project_id, who = invitee first name, session_type, status 'to_record', session_at, notes "No matching placeholder found, created directly, please verify who and session number"). If the family has no projects row, flag it and create nothing.
 
-Don't touch the Editor Pipeline Google Sheet — Airtable is the only automated write target, the Sheet stays a manual-glance table Neil updates himself. Don't touch the old unused "Families (Production)" / "Production Tasks" Airtable tables. Don't mark Gmail threads as read.
+Supabase is the only write target. Don't touch the Editor Pipeline Google Sheet. Airtable is a frozen read-only backup since 14 Nov 2026, so don't use it. Don't mark Gmail threads as read.
 
-Report briefly: how many bookings found for [FAMILY], how many Airtable rows updated vs. created fresh, and flag anything ambiguous.
+Report briefly: how many bookings found for [FAMILY], how many edits rows updated vs. created fresh, and flag anything ambiguous.
 ---
 
 If BOTH target times for a booking are already in the past when you find it (e.g. the onboarding call happened more than a day ago before this watcher first saw it), don't schedule anything — instead just run the scan-and-log logic above yourself, right now, inline, for that family.

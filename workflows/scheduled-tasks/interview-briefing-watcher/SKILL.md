@@ -1,6 +1,6 @@
 ---
 name: interview-briefing-watcher
-description: Mon/Thu 7:30am: scans the Editor Pipeline Airtable for parent recording sessions due in the next 6 days, and builds the Interview Briefing for any that doesn't have one yet — from the children's transcripts + homework (S1) or the previous session's transcript (S2+). Catches what the editor-briefing skill's Step 5 misses, because that only fires as a side effect of an editor handoff.
+description: Mon/Thu 7:30am: scans the Supabase production record (edits) for parent recording sessions due in the next 6 days, and builds the Interview Briefing for any that doesn't have one yet — from the children's transcripts + homework (S1) or the previous session's transcript (S2+). Catches what the editor-briefing skill's Step 5 misses, because that only fires as a side effect of an editor handoff.
 ---
 
 You are running an automated pre-session check for Me & My Old Man (MMOM). Your job: make sure Neil never walks into a parent recording session without an Interview Briefing waiting for him.
@@ -15,27 +15,26 @@ This task closes that loop by working forwards from upcoming session dates inste
 
 ## Connectors
 
-Airtable (`c689634b-…`), Google Drive (`04e9ba0e-…`), Gmail (`ffce937d-…`). If those IDs don't match this session, find them by name.
+Supabase (`44860168-…`, project `qzyriepsoxfcnziydobk`, SELECT only), Google Drive (`04e9ba0e-…`), Gmail (`ffce937d-…`). If those IDs don't match this session, find them by name.
 
 ---
 
 ## Step 1: Find upcoming parent sessions
 
-Airtable base **apprk3RUXdvZNJ8TF**, table **Editor Pipeline** (`tblWkRNY5rcvthBMs`).
+Supabase project `qzyriepsoxfcnziydobk` (execute_sql, SELECT only). The production record is the `edits` table joined to `projects`. Columns: `projects.family_name` (surname, e.g. "Taylor"), `edits.who` (the interviewee as Neil writes it: "Phil", "Maggie", "Mum", "Carl & Dad", "Family"), `edits.session_type` ("1hr Ch", "2hr Parent", "1hr Wrap Up", "1.5hr Wrap Up", "Other"), `edits.session_number` (1, 2, 3 for parents, blank for children), `edits.status` (tbc, to_schedule, to_record, to_brief, to_edit, to_feedback, complete, paid), `edits.session_at` (timestamptz, show in UK time), `edits.notes`.
 
-Fields:
-- `Family Name` (fldfvHJsC7EILNfpr) — surname, e.g. "Taylor"
-- `First Name` (fldvMQG55QBjefTeB) — the interviewee, e.g. "Phil", "Maggie", "Carl & Dad", "Family"
-- `Session Type` (fldO9gjgDbql5WTxC) — 1hr Child · 1hr Child Briefing · 2hr Parent S1 · 2hr Parents S2 · 2hr Parents S3 · 2hr Parents S4 · 2hr Parent Life Story Recording · Wrap Up · Other
-- `Status` (fldvpwgWDhllOGcFI) — TBC · To Schedule · To Record · To Brief · To Edit · To Feedback · COMPLETE
-- `Session Date` (fld45cYDJmVOHqsUN) — dateTime
-- `Notes` (fldXvqZ69gzIsTUok)
+Pull every parent session due in the next 6 days that has not happened yet:
 
-Pull every row where **Session Date falls between today and today + 6 days** and **Session Type is a parent session** (any "2hr Parent…" value, including the unnumbered "2hr Parent Life Story Recording").
+```sql
+select p.id as project_id, p.family_name, e.who, e.session_number, e.session_at, e.status, e.notes
+from edits e join projects p on p.id = e.project_id
+where e.session_type = '2hr Parent'
+  and e.session_at >= now() and e.session_at < now() + interval '6 days'
+  and e.status in ('tbc','to_schedule','to_record')
+order by e.session_at;
+```
 
-Skip rows whose Status is already past recording (`To Brief`, `To Edit`, `To Feedback`, `COMPLETE`) — those have happened. Act on `To Record`, `To Schedule`, and `TBC`.
-
-If the row's Session Type is the unnumbered "2hr Parent Life Story Recording", work out which session number it is by sorting that person's parent rows by Session Date.
+Rows already past recording (`to_brief`, `to_edit`, `to_feedback`, `complete`, `paid`) have happened, so the query leaves them out. If `session_number` is blank, work out which session it is by sorting that person's `2hr Parent` rows by `session_at`. `who` may be just "Mum" or "Dad": find the parent's full name from the family's Drive folders or the onboarding email.
 
 If there are no matching rows, stop here. Do nothing, send nothing.
 
@@ -51,7 +50,7 @@ Naming convention (matching the `editor-briefing` skill): `YYYYMMDD Interview Br
 
 **Case A — the parent's Session 1.** Build from all of the children's transcripts and homework.
 
-First confirm every child in the family has actually been recorded: pull all rows for that Family Name with Session Type `1hr Child` or `1hr Child Briefing` and check each is at `To Brief` or beyond. Cross-check against Drive — each child should have a session folder with a transcript in it. If Airtable and Drive disagree, or a child clearly hasn't been recorded, **do not build the briefing** — flag the mismatch in Step 6 instead so Neil can decide.
+First confirm every child in the family has actually been recorded: select the family's `1hr Ch` rows (`select e.who, e.status from edits e where e.project_id = '<project_id>' and e.session_type = '1hr Ch'`) and check each is at `to_brief` or beyond. Cross-check against Drive — each child should have a session folder with a transcript in it. If Supabase and Drive disagree, or a child clearly hasn't been recorded, **do not build the briefing** — flag the mismatch in Step 6 instead so Neil can decide.
 
 Note that children usually record twice, once about each parent. Only the sessions about *this* parent matter.
 
@@ -117,7 +116,7 @@ If you found a mismatch in Step 3 rather than building anything, draft that inst
 
 - **Never send email.** Drafts only.
 - **Never overwrite or rebuild an existing briefing.** If in doubt, skip and flag.
-- **Don't change Airtable.** This task is read-only there — status changes belong to the editor-briefing skill after a session is recorded.
+- **Don't change Supabase.** This task is read-only there. Status changes belong to the editor-briefing skill after a session is recorded. Airtable has been a frozen backup since 14 Nov 2026: never read it for this.
 - **Don't RSVP to or modify any calendar event.**
 - If a family's transcripts are missing entirely, say so in the alert rather than building a thin briefing from homework alone.
 - Nothing found, nothing missing → end silently. No draft, no noise.

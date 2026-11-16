@@ -1,9 +1,9 @@
 ---
 name: editor-pipeline-session-logger
-description: Logs new Calendly 1hr Child Briefing / 2hr Parent Life Story Recording bookings into the Editor Pipeline Airtable, filling in real dates on the TBC placeholder rows the new-client skill created.
+description: Logs new Calendly 1hr Child Briefing / 2hr Parent Life Story Recording bookings into the Supabase production record (edits), filling in real dates on the placeholder rows the new-client skill created.
 ---
 
-You are checking Neil's Gmail for new Calendly recording-session bookings and logging the real dates into his Editor Pipeline Airtable.
+You are checking Neil's Gmail for new Calendly recording-session bookings and logging the real dates into the Supabase production record (project `qzyriepsoxfcnziydobk`, tables `projects` and `edits`, the data behind the Production Tracker at https://mmom-crm.meandmyoldman.workers.dev/).
 
 ## 1. Find matching emails
 Search Gmail (search_threads on connector ffce937d-12cb-4a5b-bc52-2321647acf20) with:
@@ -19,25 +19,16 @@ For each matching thread, call get_thread (messageFormat FULL_CONTENT) to get th
 
 Note: for "1hr Child Briefing" events the invitee is often a parent/guardian booking on behalf of a child, not the child themselves — don't assume the invitee name is the interviewee.
 
-## 3. Match to an existing Airtable pipeline row (fill in, don't duplicate)
-Airtable base "M&MOM Database" (baseId app077Z4RXX1PShzN), table "Editor Pipeline" (tableId tblWkRNY5rcvthBMs). Field IDs:
-- fldfvHJsC7EILNfpr Family Name
-- fldvMQG55QBjefTeB Interviewee
-- fldO9gjgDbql5WTxC Session Type ("1hr Child Briefing" / "2hr Parent Life Story Recording" / "Wrap Up" / "Other")
-- fldBeVYeozSiPiewg Session Label (S1/S2/S3, blank for children)
-- fldvpwgWDhllOGcFI Status (TBC / Scheduled / Recorded / Cancelled)
-- fld45cYDJmVOHqsUN Session Date (dateTime)
-- fldb3hwVVXTrSJDe5 Editor
-- fldXvqZ69gzIsTUok Notes
+## 3. Match to an existing placeholder row (fill in, don't duplicate)
+Use the Supabase connector (execute_sql, project `qzyriepsoxfcnziydobk`). Map the Calendly event type to `edits.session_type`: "1hr Child Briefing" is `1hr Ch`, "2hr Parent Life Story Recording" is `2hr Parent`. Statuses are lower-case values: tbc, to_schedule, to_record, to_brief, to_edit, to_feedback, complete, paid.
 
-Call list_records_for_table filtered to Family Name = the extracted surname. Among the results, find records with Status = "TBC" and matching Session Type. If more than one (e.g. S1/S2/S3 all still TBC), pick the one with the earliest Session Label (S1 before S2 before S3; blank/unlabeled first if none are labeled). Update that record: set Session Date to the extracted datetime and Status to "Scheduled" (use update_records_for_table).
+Find the family: `select id from projects where family_name ilike '<surname>'`. Then find placeholders: `select id, who, session_number, status from edits where project_id = '<id>' and session_type = '<mapped type>' and session_at is null and status in ('tbc','to_schedule') order by session_number nulls first, created_at`. If there is more than one, take the first (S1 before S2 before S3; unnumbered first if none are numbered). Update that row: `update edits set session_at = '<UK clock time, e.g. 2026-11-17 15:00:00+00 in winter, +01 in summer>', status = 'to_record' where id = '<id>'`. Write the UK clock time, because the board shows session_at in UK time (Europe/London), including for clients abroad.
 
-If no TBC record matches (family not pre-logged by the new-client skill, or all placeholders already filled), create a new record instead: Family Name, Session Type, Session Date, Status "Scheduled", and a Notes value of "No matching TBC placeholder found — created directly from Calendly booking, please verify Interviewee/Session Label." Leave Interviewee and Session Label blank in this case rather than guessing.
+If no placeholder matches (family not pre-logged by the new-client skill, or all placeholders already have a date), insert a new row instead: `insert into edits (project_id, who, session_type, status, session_at, notes)` with who = the invitee's first name, status `to_record` and notes "No matching placeholder found, created directly from Calendly booking, please verify who and session number." If the family has no `projects` row, do not create one: flag it in the report.
 
 ## 4. Report
-Summarize what was processed this run: how many matching emails found, how many existing TBC rows updated (family + session type + record ID), how many new rows created because no placeholder matched (flag these clearly since they need Neil's review), and how many were skipped as duplicates/already-scheduled. If no matching emails were found this run, just say so briefly — don't produce a verbose report for a no-op run.
+Summarize what was processed this run: how many matching emails found, how many existing placeholder rows updated (family + session type + edit id), how many new rows created because no placeholder matched (flag these clearly since they need Neil's review), and how many were skipped as duplicates/already-scheduled. If no matching emails were found this run, just say so briefly — don't produce a verbose report for a no-op run.
 
 ## Notes
 - Don't mark emails as read or otherwise modify the Gmail thread — there are no label-write permissions available to this task (same constraint as discovery-session-crm-logger).
-- The Editor Pipeline Google Sheet is no longer the target for this automation — Airtable is now the source of truth for upcoming session dates, per Neil's decision on 2026-07-24. Do not attempt to write to the Google Sheet.
-- There is also an old, unused "Families (Production)" / "Production Tasks" system in the same Airtable base. Neil doesn't use it (built by a prior Claude session, doesn't match his workflow) — ignore it entirely, do not read from or write to it.
+- Supabase is the record. Do not write to the Editor Pipeline Google Sheet, and do not use Airtable: it has been a frozen read-only backup since 14 Nov 2026 (cut-over date Mon 30 Nov 2026).
