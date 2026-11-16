@@ -3,6 +3,7 @@ name: editor-briefing
 description: "Creates an Editor Briefing doc for a client editing session at Me & My Old Man, links it to the Drive editing folder and the matching recording (Riverside or Zoom), reformats the raw transcript into a clean Google Doc and .md file, proposes chapter titles from the transcript (fixed formula for a Child Briefing or Wrap Up, 3-4 house-style options for a Parent Session), fills in the music track for each chapter and logs each selected track against its chapter in the music tracking sheet, moves the session's status on in the Supabase production record, and drafts the Gmail handoff to the assigned editor. Also handles interviewer prep: after the last child in a family is recorded, it builds an Interview Briefing for the parent's Session 1 from all children's transcripts; after a parent's Session 1, it builds a follow-up briefing for Session 2, and so on for later sessions. Use whenever Neil says \"brief the editor for [family/interviewee] session [n]\", \"create the briefing doc for [name]\", \"set up Ch[x]&[y] briefing\", or names a family + chapters + session number for handing a recording to an editor. Trigger even on terse asks like \"briefing for Jim Kumar S2\" — ask for missing pieces rather than skipping."
 ---
 
+<!-- v1.16 — 2026-11-16: status, session type and editor paid are lists in field_options (Neil edits them on the dashboard), not fixed enums. -->
 <!-- v1.15 — 2026-11-14: Step 4 uses the short session types, sets deadline_on, and knows the paid status and v1_on. -->
 <!-- v1.14 — 2026-11-14: Step 4 now updates the Supabase edits row (status, editor, session date, doc link) instead of Airtable. Editors see their own rows on the dashboard. -->
 <!-- v1.13 — 2026-11-12: added Step 4b, move the family's hours from tracker columns I-K into C-E (where they are counted) and refresh business-stats.md. -->
@@ -444,8 +445,11 @@ where p.family_name = 'Kumar' and e.who = 'Jim';
 ```
 
 Update, using `update edits set ... where id = '...'`:
-- `status` to `'to_edit'` (enum `edit_status`: `tbc`, `to_schedule`, `to_record`,
-  `to_brief`, `to_edit`, `to_feedback`, `complete`, `paid`).
+- `status` to `'to_edit'`. Statuses are a list Neil edits on the dashboard
+  (table `field_options`, `field = 'status'`), so check `select value, label
+  from field_options where field = 'status'` if unsure. Seeded values: `tbc`,
+  `to_schedule`, `to_record`, `to_brief`, `to_edit`, `to_feedback`,
+  `complete`, `paid`. A value not in the list is rejected.
 - `editor_id` to the assigned editor's `editors.id` if it is still null.
 - `session_at` to the recording date if it is blank.
 - `deadline_on` to the V1 deadline if Neil gives one for the handoff email.

@@ -15,6 +15,7 @@ description: >
 <!-- v1.2 — 2026-07-24: Added Airtable Editor Pipeline logging step so upcoming sessions are tracked (TBC) from the moment a client closes, ahead of real dates. -->
 <!-- v1.3 — 2026-08-24: Added Music Selection Tracker Google Sheet logging step, so intro/outro picks are tracked per chapter and don't get duplicated within a family. -->
 <!-- v1.4 — 2026-09-22: Retranslated from Bronze/Silver/Gold to the A to D option ladder. Option A is the only one with no Wrap Up. B gets a buyer chapter, C gets one shared children chapter. -->
+<!-- v1.10 — 2026-11-16: statuses and session types are editable lists in field_options, not fixed enums. -->
 <!-- v1.9 — 2026-11-14: session types shortened (1hr Ch, 2hr Parent, 1hr Wrap Up), added v1_on/deadline_on/paid status, and the prompt-driven session-dates step from Calendar and Calendly. -->
 <!-- v1.8 — 2026-11-14: production logging moved from Airtable and the Production Tracker sheet to Supabase (projects and edits), which drives the dashboard Production board and the editor logins. -->
 <!-- v1.7 — 2026-11-14: chapter titles are personalised. Child chapters read "ChN. [Name] & [Mum/Granny/Dad]"; use XX placeholders for parent chapter names not yet known, never invent one. Ask whether the family wants a grandchildren folder. Confirm the surname spelling before building. -->
@@ -220,8 +221,11 @@ from p, (values
 ) as v(who, session_type, session_number);
 ```
 
-Statuses an edit moves through (enum `edit_status`): `tbc`, `to_schedule`,
-`to_record`, `to_brief`, `to_edit`, `to_feedback`, `complete`, `paid`. Other
+Statuses an edit moves through (a list Neil edits on the dashboard, table
+`field_options`, `field = 'status'`; session types are `field = 'session_type'`):
+`tbc`, `to_schedule`, `to_record`, `to_brief`, `to_edit`, `to_feedback`,
+`complete`, `paid`, plus anything Neil has added. A value not in the list is
+rejected, so read the list first if a new type or status seems needed. Other
 date columns: `v1_on` (when the editor delivered V1) and `deadline_on` (V1
 deadline). Read the rows back and list them for Neil.
 
