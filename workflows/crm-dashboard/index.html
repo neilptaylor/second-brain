@@ -71,7 +71,7 @@ a.who{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--muted
 #edits td.nw{white-space:normal}
 #edits input,#edits select{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:2px 4px;max-width:100%}
 #edits input:focus,#edits select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
-#edits .w-who{width:78px}#edits .w-num{width:34px;text-align:right}#edits .w-date{width:62px}#edits .w-type{width:92px}#edits .w-ed{width:70px}#edits .w-st{width:96px}#edits .w-fam{width:84px}
+#edits .w-who{width:78px}#edits .w-num{width:34px;text-align:right}#edits .w-date{width:62px}#edits .w-rec{width:108px}#edits .onb{margin-left:14px;font-size:12px;font-weight:400}#edits .onb input[type=text],#edits .onb .onb-in{width:118px}#edits .onb label{margin-right:10px}#edits .w-type{width:92px}#edits .w-ed{width:70px}#edits .w-st{width:96px}#edits .w-fam{width:84px}
 #edits input.notes{width:100%;min-width:150px}
 #edits thead tr.filters th{padding-top:0;border-bottom:1px solid var(--line);text-transform:none;letter-spacing:0}
 #edits thead tr.filters input,#edits thead tr.filters select{background:var(--card);color:var(--muted)}
@@ -263,7 +263,7 @@ const link = (href, cls, text, title) => `<a class="${cls}" href="${href}" targe
 const today = new Date().toISOString().slice(0, 10);
 const yearStart = today.slice(0, 4) + "-01-01";
 const monthStart = today.slice(0, 7) + "-01";
-const EDIT_COLS = "id,project_id,editor_id,who,session_type,session_number,status,payment_status,session_at,v1_on,deadline_on,notes,project:projects(family_name,status),editor:editors(name)";
+const EDIT_COLS = "id,project_id,editor_id,who,session_type,session_number,status,payment_status,session_at,v1_on,deadline_on,notes,project:projects(id,family_name,status,onboarding_call_at,onboarding_complete),editor:editors(name)";
 let isAdmin = true, editRows = [], editorList = [], projectList = [];
 const STAGES = [["new","New"],["contacted","Contacted"],["engaged","Engaged"],["in_discussion","In discussion"],["discovery","Discovery (booked)"],["sales_call","Sales call (booked)"],["proposal","Proposal"]];
 
@@ -388,6 +388,30 @@ const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","
 const pad = (n) => String(n).padStart(2, "0");
 const localYMD = (v) => { if (!v) return ""; if (v.length === 10) return v; const d = new Date(v); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
 const fmtD = (v) => { const y = localYMD(v); return y ? Number(y.slice(8)) + "-" + MON[Number(y.slice(5, 7)) - 1] : ""; };
+/* Dates with a time ("Tue 17/11 3pm"), always shown in UK time so editors abroad see the same thing. Midnight means "no time set". */
+const LDN = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", weekday: "short", day: "numeric", month: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" });
+const ldnParts = (v) => { const o = {}; LDN.formatToParts(new Date(v)).forEach(p => { o[p.type] = p.value; }); return o; };
+const fmtRec = (v) => {
+  if (!v) return "";
+  const p = ldnParts(v), h = Number(p.hour) % 24, m = Number(p.minute);
+  return p.weekday + " " + Number(p.day) + "/" + Number(p.month) + ((h || m) ? " " + ((h % 12) || 12) + (m ? ":" + pad(m) : "") + (h < 12 ? "am" : "pm") : "");
+};
+const ldnISO = (y, mo, d, h, mi) => {
+  const g = Date.UTC(y, mo - 1, d, h, mi), p = ldnParts(g);
+  return new Date(g - (Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day), Number(p.hour) % 24, Number(p.minute)) - g)).toISOString();
+};
+function parseRec(t) {
+  t = t.trim().toLowerCase();
+  if (!t) return null;
+  t = t.replace(/^(mon|tue|wed|thu|fri|sat|sun)[a-z]*[\s,]*/, "");
+  let h = 0, mi = 0;
+  const tm = t.match(/[\s,]+(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/) || t.match(/[\s,]+(\d{1,2}):(\d{2})$/);
+  if (tm) { h = Number(tm[1]); mi = Number(tm[2] || 0); if (tm[3] === "pm" && h < 12) h += 12; if (tm[3] === "am" && h === 12) h = 0; t = t.slice(0, tm.index); }
+  const d = parseD(t);
+  if (!d) return d;
+  const [y, m, dd] = d.split("-").map(Number);
+  return ldnISO(y, m, dd, h, mi);
+}
 function parseD(t) {
   t = t.trim().toLowerCase();
   if (!t) return null;
@@ -450,7 +474,7 @@ const boardChanged = () => { savePrefs(); renderViews(); };
 
 const filt = new Proxy({}, { get: (_, k) => board.filt[k], set: (_, k, v) => { if (v) board.filt[k] = v; else delete board.filt[k]; return true; } });
 const matches = (e) => {
-  const txt = { family: e.project?.family_name, who: e.who, num: e.session_number, session: fmtD(e.session_at), v1: fmtD(e.v1_on), deadline: fmtD(e.deadline_on), notes: e.notes };
+  const txt = { family: e.project?.family_name, who: e.who, num: e.session_number, session: fmtRec(e.session_at), v1: fmtD(e.v1_on), deadline: fmtD(e.deadline_on), notes: e.notes };
   for (const [k, v] of Object.entries(txt)) { const f = (filt[k] || "").toLowerCase(); if (f && !String(v ?? "").toLowerCase().includes(f)) return false; }
   if (filt.type && e.session_type !== filt.type) return false;
   if (filt.editor && (filt.editor === "none" ? e.editor_id : e.editor_id !== filt.editor)) return false;
@@ -508,7 +532,7 @@ const CELL = {
       return `<select class="tag c-${e.payment_status ? colOf("payment_status", e.payment_status) : "grey"} w-pay" data-f="payment_status">${e.payment_status ? "" : opt("", "–", true)}${mine.map(o => opt(o.value, o.label, o.value === e.payment_status)).join("")}</select>`;
     return tag(colOf("payment_status", e.payment_status), lab("payment_status", e.payment_status));
   },
-  session: e => dateIn("session_at", e, isAdmin),
+  session: e => isAdmin ? `<input class="w-rec" data-f="session_at" value="${esc(fmtRec(e.session_at))}" placeholder="–">` : fmtRec(e.session_at),
   v1: e => dateIn("v1_on", e, true),
   deadline: e => dateIn("deadline_on", e, isAdmin),
   notes: e => `<input class="notes" data-f="notes" value="${esc(e.notes)}" placeholder="add a note">`,
@@ -524,7 +548,7 @@ const GROUPS = {
 function renderEdits() {
   const cols = visibleCols(), span = cols.length + (isAdmin ? 1 : 0);
   const rows = editRows.filter(matches)
-    .sort((a, b) => (a.project?.family_name || "").localeCompare(b.project?.family_name || "") || (a.session_type === "1hr Wrap Up") - (b.session_type === "1hr Wrap Up") || (a.session_number || 0) - (b.session_number || 0));
+    .sort((a, b) => (a.project?.family_name || "").localeCompare(b.project?.family_name || "") || /Wrap Up/.test(a.session_type || "") - /Wrap Up/.test(b.session_type || "") || (a.session_number || 0) - (b.session_number || 0));
   const counts = OPTS.status.filter(o => !o.is_done).map(o => [o, editRows.filter(e => e.status === o.value).length]).filter(([, n]) => n);
   $("board-summary").innerHTML = counts.map(([o, n]) => `<button class="tag c-${o.colour} sum" data-sum="${esc(o.value)}" title="Show only ${esc(o.label)}">${esc(o.label)}: ${n}</button>`).join(" ") + `<span class="muted" style="font-size:12px"> showing ${rows.length}</span>`;
   const line = (e) => `<tr data-id="${e.id}">${cols.map(c => `<td${c.k === "notes" ? ' class="nw"' : ""}>${CELL[c.k](e)}</td>`).join("")}${isAdmin ? `<td><button class="x" data-del title="Delete this session">×</button></td>` : ""}</tr>`;
@@ -535,7 +559,9 @@ function renderEdits() {
     rows.forEach(e => { const k = g.key(e); if (!buckets.has(k)) buckets.set(k, []); buckets.get(k).push(e); });
     body = [...buckets.keys()].sort((a, b) => g.rank(a).localeCompare(g.rank(b))).map(k => {
       const id = board.group + ":" + k, shut = collapsed.has(id);
-      return `<tr class="grp" data-grp="${esc(id)}"><td colspan="${span}"><span class="caret">${shut ? "▸" : "▾"}</span> ${g.head(k)} <span class="muted">${buckets.get(k).length}</span></td></tr>` + (shut ? "" : buckets.get(k).map(line).join(""));
+      const p = buckets.get(k)[0].project;
+      const onb = (board.group === "family" && isAdmin && p) ? `<span class="onb"><label>Onboarding call <input class="onb-in" data-pf="onboarding_call_at" data-pid="${p.id}" value="${esc(fmtRec(p.onboarding_call_at))}" placeholder="Mon 23/11 4pm"></label><label><input type="checkbox" data-pf="onboarding_complete" data-pid="${p.id}"${p.onboarding_complete ? " checked" : ""}> Onboarding complete</label></span>` : "";
+      return `<tr class="grp" data-grp="${esc(id)}"><td colspan="${span}"><span class="caret">${shut ? "▸" : "▾"}</span> ${g.head(k)} <span class="muted">${buckets.get(k).length}</span>${onb}</td></tr>` + (shut ? "" : buckets.get(k).map(line).join(""));
     }).join("");
   } else body = rows.map(line).join("");
   $("ebody").innerHTML = body || `<tr><td class="empty" colspan="${span}">Nothing matches.</td></tr>`;
@@ -555,18 +581,32 @@ $("ehead").addEventListener("input", (ev) => { const k = ev.target.dataset.filte
 $("edits").addEventListener("change", async (ev) => {
   const el = ev.target, f = el.dataset.f, tr = el.closest("tbody tr");
   if (el.dataset.filter) { filt[el.dataset.filter] = el.value; renderEdits(); boardChanged(); return; }
+  if (el.dataset.pf) {
+    const pid = el.dataset.pid, pf = el.dataset.pf;
+    const pv = pf === "onboarding_complete" ? el.checked : parseRec(el.value);
+    if (pv === undefined) { $("board-msg").textContent = "Couldn't save: date like Mon 23/11 4pm"; return; }
+    const { error } = await db.from("projects").update({ [pf]: pv }).eq("id", pid);
+    $("board-msg").textContent = error ? "Couldn't save: " + error.message : "Saved.";
+    if (error) return;
+    editRows.forEach(r => { if (r.project && r.project.id === pid) r.project[pf] = pv; });
+    if (pf === "onboarding_complete") renderEdits(); else el.value = fmtRec(pv);
+    return;
+  }
   if (!f || !tr) return;
   const row = editRows.find(r => r.id === tr.dataset.id);
   let v = el.value;
   if (f === "session_number") v = v === "" ? null : Number(v);
   else if (f === "editor_id" || f === "payment_status") v = v || null;
   else if (f === "notes" || f === "who") v = v.trim() || (f === "who" ? row.who : null);
-  else if (f === "v1_on" || f === "deadline_on" || f === "session_at") {
+  else if (f === "session_at") {
+    const d = parseRec(v);
+    if (d === undefined) { flash(el.closest("td"), false, "date like Tue 17/11 3pm"); return; }
+    v = d; el.value = fmtRec(v);
+  }
+  else if (f === "v1_on" || f === "deadline_on") {
     const d = parseD(v);
     if (d === undefined) { flash(el.closest("td"), false, "date like 14-Dec"); return; }
-    if (f === "session_at" && d) { const old = row.session_at ? new Date(row.session_at) : null; const [y, m, dd] = d.split("-").map(Number); v = new Date(y, m - 1, dd, old ? old.getHours() : 9, old ? old.getMinutes() : 0).toISOString(); }
-    else v = d;
-    el.value = fmtD(v);
+    v = d; el.value = fmtD(v);
   }
   const { error } = await db.from("edits").update({ [f]: v }).eq("id", row.id);
   flash(el.closest("td"), !error, error && error.message);
@@ -577,7 +617,7 @@ $("edits").addEventListener("change", async (ev) => {
 });
 $("edits").addEventListener("click", async (ev) => {
   const grp = ev.target.closest("tr.grp");
-  if (grp) { const id = grp.dataset.grp; collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id); renderEdits(); return; }
+  if (grp && !ev.target.closest("input,label")) { const id = grp.dataset.grp; collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id); renderEdits(); return; }
   if (!ev.target.matches("[data-del]")) return;
   const row = editRows.find(r => r.id === ev.target.closest("tr").dataset.id);
   if (!confirm(`Delete ${row.project?.family_name} / ${row.who} / ${row.session_type}? This can't be undone.`)) return;
