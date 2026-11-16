@@ -116,6 +116,14 @@ dialog#lists-dlg::backdrop{background:rgba(0,0,0,.35)}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 #list-table td{padding:5px 6px;font-size:14px}#list-table input:not([type]){font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:120px}
 .nowrap{white-space:nowrap}
+.fn-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}
+.fn-band{margin:0 auto;background:var(--accent);color:#fff;border-radius:10px;padding:10px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-width:150px}
+.fn-v{font-family:Lora,serif;font-size:24px}.fn-n{font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.fn-meta{font-size:14px}.fn-meta .muted{font-size:13px}
+.fn-step{font-size:12px;color:var(--muted);text-align:center;width:56.5%;padding:3px 0}
+.fn-form input{width:80px;font:inherit;font-size:13px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+button.linkish{border:0;background:none;padding:0 0 0 4px;color:var(--accent);text-decoration:underline;font-size:13px}
+@media (max-width:700px){.fn-row{grid-template-columns:1fr;gap:4px}.fn-step{width:100%}}
 .sw-row{display:inline-flex;gap:4px;flex-wrap:wrap}.sw{width:18px;height:18px;border-radius:50%;padding:0;background:var(--cb);border:1px solid var(--line)}.sw.on{outline:2px solid var(--cf);outline-offset:1px}
 </style>
 </head>
@@ -144,6 +152,12 @@ dialog#lists-dlg::backdrop{background:rgba(0,0,0,.35)}
   </header>
 
   <div class="kpis" id="kpis"></div>
+
+  <section id="funnelsec">
+    <h2>Funnel</h2>
+    <div id="funnel"></div>
+    <div id="funnel-msg" class="sub" style="min-height:1.4em;margin-top:6px"></div>
+  </section>
 
   <div class="grid">
     <div>
@@ -280,7 +294,7 @@ async function load() {
   try {
     const admins = await q(db.from("admins").select("user_id"));
     isAdmin = admins.length > 0;
-    document.querySelectorAll("#kpis, .grid, #leads, #convsec").forEach(el => el.hidden = !isAdmin);
+    document.querySelectorAll("#kpis, #funnelsec, .grid, #leads, #convsec").forEach(el => el.hidden = !isAdmin);
     $("board-title").textContent = isAdmin ? "Production" : "Your edits";
     const { data: { session } } = await db.auth.getSession();
     await loadBoardSetup(session);
@@ -299,6 +313,10 @@ async function load() {
     ]);
     leadRows = leads; dealRows = deals;
     renderLeads(); renderConv();
+    funnelInputs = await q(db.from("funnel_inputs").select("measured_on,metric,value").order("measured_on", { ascending: false }));
+    const { count: subs } = await db.from("contacts").select("id", { count: "exact", head: true }).eq("kit_state", "active");
+    funnelAuto = { subs: subs ?? 0, live: deals.filter(d => STAGES.some(([k]) => k === d.stage)).length, won: deals.filter(d => d.stage === "won" && d.won_on && d.won_on >= yearStart).length };
+    renderFunnel();
     render({ roster, deals, invoices, payments, projects, snap: snaps[0] });
     $("asof").textContent = "Updated " + new Date().toLocaleString("en-GB", {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"});
   } catch (err) {
@@ -669,6 +687,46 @@ $("list-add").onclick = async () => {
   $("list-msg").textContent = error ? "Couldn't add: " + error.message : `Added "${t}".`;
   if (!error) { $("list-new").value = ""; reloadLists(); }
 };
+
+/* ---------- Funnel: from being seen to being won ---------- */
+let funnelInputs = [], funnelAuto = { subs: 0, live: 0, won: 0 }, funnelEdit = "";
+const num = (n) => n == null ? "–" : Number(n).toLocaleString("en-GB");
+function renderFunnel() {
+  const latest = (m) => funnelInputs.find(r => r.metric === m);
+  const pair = (a, b) => { const x = latest(a), y = latest(b); return { li: x?.value, ig: y?.value, total: x || y ? (x?.value || 0) + (y?.value || 0) : null, asof: [x?.measured_on, y?.measured_on].filter(Boolean).sort().pop() }; };
+  const imp = pair("li_impressions", "ig_impressions"), fol = pair("li_followers", "ig_followers");
+  const STAGE = [
+    { name: "Awareness", what: "Impressions, last 30 days", v: imp.total, social: imp, keys: ["li_impressions", "ig_impressions"] },
+    { name: "Interest", what: "Followers", v: fol.total, social: fol, keys: ["li_followers", "ig_followers"] },
+    { name: "Consideration", what: "Email subscribers (Kit, active)", v: funnelAuto.subs, note: "from Kit, every night" },
+    { name: "Intent", what: "Live leads", v: funnelAuto.live, note: "open deals, new to proposal" },
+    { name: "Won", what: "Families won this year", v: funnelAuto.won, note: "won deals since 1 Jan" },
+  ];
+  $("funnel").innerHTML = STAGE.map((s, i) => {
+    const prev = STAGE[i - 1], rate = prev && prev.v && s.v != null ? (s.v / prev.v * 100) : null;
+    const step = i ? `<div class="fn-step">${rate != null ? (rate < 1 ? rate.toFixed(2) : rate.toFixed(1)) + "% of the stage above" : ""}</div>` : "";
+    const meta = s.social
+      ? (funnelEdit === s.name
+        ? `<span class="fn-form">LinkedIn <input data-fk="${s.keys[0]}" value="${s.social.li ?? ""}" inputmode="numeric"> Instagram <input data-fk="${s.keys[1]}" value="${s.social.ig ?? ""}" inputmode="numeric"> <button data-fsave="${s.name}">Save</button> <button data-fcancel>Cancel</button></span>`
+        : `LinkedIn ${num(s.social.li)} · Instagram ${num(s.social.ig)}${s.social.asof ? " · as of " + short(s.social.asof) : ""} <button class="linkish" data-fedit="${s.name}">${s.v == null ? "add numbers" : "update"}</button>`)
+      : s.note;
+    return `${step}<div class="fn-row"><div class="fn-band" style="width:${100 - i * 14}%;opacity:${1 - i * 0.12}"><span class="fn-v">${num(s.v)}</span><span class="fn-n">${s.name}</span></div>
+      <div class="fn-meta"><strong>${s.what}</strong><div class="muted">${meta}</div></div></div>`;
+  }).join("");
+}
+$("funnel").addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.fedit) { funnelEdit = b.dataset.fedit; renderFunnel(); return; }
+  if (b.dataset.fcancel !== undefined) { funnelEdit = ""; renderFunnel(); return; }
+  if (b.dataset.fsave) {
+    const rows = [...b.closest(".fn-form").querySelectorAll("input")].filter(i => i.value.trim() !== "").map(i => ({ measured_on: today, metric: i.dataset.fk, value: Number(i.value.replace(/[,\s]/g, "")) }));
+    if (rows.some(r => !Number.isInteger(r.value) || r.value < 0)) { $("funnel-msg").textContent = "Whole numbers only, please."; return; }
+    const { error } = await db.from("funnel_inputs").upsert(rows);
+    if (error) { $("funnel-msg").textContent = "Couldn't save: " + error.message; return; }
+    funnelInputs = await q(db.from("funnel_inputs").select("measured_on,metric,value").order("measured_on", { ascending: false }));
+    funnelEdit = ""; renderFunnel(); $("funnel-msg").textContent = "Saved for " + short(today) + ".";
+  }
+});
 
 /* ---------- Leads: the Airtable views, as filters over one list ---------- */
 let leadRows = [], dealRows = [], leadView = "Sales tracker";
