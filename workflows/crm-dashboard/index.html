@@ -723,7 +723,7 @@ function renderFunnel() {
   };
   const imp = pair("li_impressions", "ig_impressions"), fol = pair("li_followers", "ig_followers");
   const STAGE = [
-    { name: "Awareness", what: "Impressions, last 30 days", v: imp.total, social: imp, keys: ["li_impressions", "ig_impressions"] },
+    { name: "Awareness", what: "Impressions, last month", v: imp.total, social: imp, keys: ["li_impressions", "ig_impressions"] },
     { name: "Interest", what: "Followers", v: fol.total, social: fol, keys: ["li_followers", "ig_followers"] },
     { name: "Consideration", what: "Email subscribers (Kit, active)", v: funnelAuto.subs, note: "from Kit, every night", chg: change(funnelAuto.subs, ...snapBase("subscribers")) },
     { name: "Intent", what: "Live leads", v: funnelAuto.live, note: "open deals, new to proposal", chg: change(funnelAuto.live, ...snapBase("live_leads")) },
