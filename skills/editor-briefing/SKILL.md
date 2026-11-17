@@ -3,6 +3,8 @@ name: editor-briefing
 description: "Creates an Editor Briefing doc for a client editing session at Me & My Old Man, links it to the Drive editing folder and the matching recording (Riverside or Zoom), reformats the raw transcript into a clean Google Doc and .md file, proposes chapter titles from the transcript (fixed formula for a Child Briefing or Wrap Up, 3-4 house-style options for a Parent Session), fills in the music track for each chapter and logs each selected track against its chapter in the music tracking sheet, moves the session's status on in the Supabase production record, and drafts the Gmail handoff to the assigned editor. Also handles interviewer prep: after the last child in a family is recorded, it builds an Interview Briefing for the parent's Session 1 from all children's transcripts; after a parent's Session 1, it builds a follow-up briefing for Session 2, and so on for later sessions. Use whenever Neil says \"brief the editor for [family/interviewee] session [n]\", \"create the briefing doc for [name]\", \"set up Ch[x]&[y] briefing\", or names a family + chapters + session number for handing a recording to an editor. Trigger even on terse asks like \"briefing for Jim Kumar S2\" — ask for missing pieces rather than skipping."
 ---
 
+<!-- v1.18 — 2026-11-17: Step 3 now downloads every separate speaker track from Riverside into a "Raw Audio (Riverside)" sub-folder, keeps Chrome as the default for Riverside (MCP only a trial shortcut), retitles superseded stub briefings, and never calls a recording clean unchecked. Neil, Henry & Mum Ch1. -->
+<!-- v1.17 — 2026-11-16: Step 5b now runs the testimonial scan itself after a Wrap Up briefing (children's opening answers, first 10 minutes of parent Session 1, the whole Wrap Up), and writes audio, video and written candidates into the family's /refer copy deck. Neil, Tillett set. -->
 <!-- v1.16 — 2026-11-16: status, session type and editor paid are lists in field_options (Neil edits them on the dashboard), not fixed enums. -->
 <!-- v1.15 — 2026-11-14: Step 4 uses the short session types, sets deadline_on, and knows the paid status and v1_on. -->
 <!-- v1.14 — 2026-11-14: Step 4 now updates the Supabase edits row (status, editor, session date, doc link) instead of Airtable. Editors see their own rows on the dashboard. -->
@@ -221,17 +223,39 @@ Note: `get_meeting_assets` / `get_recording_resource` responses can be very larg
 if so, use bash/jq to extract just the play_url and the transcript timeline array
 rather than reading the whole payload into context.
 
-**If Riverside:** there's no API/MCP access to Riverside, so this has to go
-through the browser. Use the Claude in Chrome tools to navigate to
-riverside.com, find the project (names follow the pattern `[First] [Last] S.[n]`,
-e.g. "Vaughan Griffiths S.1") via the search box (Cmd/Ctrl+K), and copy its
-project URL and duration from the search result / project page. Riverside
-projects also have a "Transcript" export (visible on the project page) if a
-transcript isn't already sitting in Drive — download or copy that transcript
-too. If Chrome tools aren't available in this session, ask Neil to paste the
-Riverside project URL and transcript instead, or leave the recording line as a
-placeholder (`Link to Recording - TBC`) and tell him those are the things he
-needs to drop in himself. Don't guess a URL either way.
+**If Riverside:** the default is Chrome. Neil only has a trial of the Riverside
+MCP (started mid Nov 2026, ending within days), so never depend on it. Use the
+Claude in Chrome tools to open the project link Neil pasted, or navigate to
+riverside.com and find the project (names follow the pattern `[First] [Last]
+S.[n]`, e.g. "Vaughan Griffiths S.1") via the search box (Cmd/Ctrl+K), and copy
+its project URL and duration. Riverside projects also have a "Transcript" export
+on the project page if a transcript isn't already sitting in Drive. While the
+MCP trial lasts, `platform_get_project` and `platform_get_transcript` are a
+faster shortcut for the project, duration and transcript, but fall back to
+Chrome the moment they are missing or fail. If Chrome tools aren't available
+either, ask Neil to paste the Riverside project URL and transcript instead, or
+leave the recording line as a placeholder (`Link to Recording - TBC`) and tell
+him those are the things he needs to drop in himself. Don't guess a URL either
+way.
+
+**Download every separate speaker track, every time (Neil, 17 Nov 2026).** The
+project link is given so you can pull each speaker's separate raw audio (the
+`riverside_<name>_raw-audio_...wav` files, one per speaker, plus extra tracks if
+someone's connection dropped) from the project's download/recordings page in
+Chrome. Save them in a sub-folder called `Raw Audio (Riverside)` inside the
+session folder, create it if missing, and link it from the briefing doc's Drive
+folder line, e.g. "(raw tracks are in Raw Audio (Riverside))". Do this before
+Step 7 and say in Step 7 which tracks landed. If Chrome can't do the download,
+say so plainly and tell Neil which tracks are still to be saved by hand. Check
+the folder first: Neil sometimes saves them himself, in which case don't
+duplicate. Name any track pair that shares one Riverside track in the commentary
+so the editor knows. Never describe a recording as "clean" or glitch-free in the
+briefing unless you have checked it, since you only see the transcript.
+
+**Tidy old files in the session folder.** When a pre-seeded stub (for example
+`Ch1. Henry & Mum | Editor Briefing` from new-client) is replaced by the real
+dated briefing, retitle the stub `SUPERSEDED ...` straight away (fastest), or
+move it to an `old` sub-folder. Don't leave two live-looking briefing docs.
 
 You need this transcript regardless of whether Step 5 ends up applying — it
 costs little to grab it now and saves a second trip back into Riverside/Zoom
@@ -563,11 +587,25 @@ number + 1.
    already exist as the S3 folder even without an explicit "S.3" suffix) so
    you don't create a duplicate.
 
-## Step 5b: Wrap Up session — flag the referral-landing-page skill
+## Step 5b: Wrap Up session — scan for testimonials, then flag the referral page
 
-If this briefing is for a **Wrap Up session**, this is the final chapter of the project and the natural moment to start building the family's `/refer-[family]` page — Neil now scans back through the project's transcripts (parent sessions for stories, child briefings for testimonials, this wrap-up for most testimonials) right after this point, and is prone to forgetting if it isn't surfaced here.
+If this briefing is for a **Wrap Up session**, it is the final chapter and the moment to gather testimonial material for the family's `/refer-[family]` page. Do the scan yourself, the same turn, once the briefing is done (Neil, 16 Nov 2026). Neil forgets it otherwise.
 
-Don't run the `referral-landing-page` skill yourself as part of this one — just flag it clearly in your Step 7 report, e.g. "This is Griffiths' Wrap Up briefing — run the referral-landing-page skill next to start their /refer-griffiths page." Skip this flag for a Child Briefing or Parent Session.
+**Read these, and only these:**
+1. Every child chapter: the child's answer to Neil's opening question or two (why they're doing it, first impressions). The first few minutes are enough.
+2. The parent's Session 1: the first 10 minutes, around Neil's first two questions.
+3. The Wrap Up: the whole session.
+
+**Pull three kinds of candidate, each with speaker, chapter and timestamp:**
+- **Audio clip:** a clean, continuous passage of 15 to 60 seconds, one voice, no cross-talk, that stands on its own.
+- **Video clip:** the same, but only where the recording has usable video of that speaker.
+- **Written pull quote:** one to three sentences, verbatim. Trim only with "..." and never reword a client's line.
+
+Say plainly when nothing stands out as audio or video (the Tilletts had none) and give written lines instead. Flag any line on a shared Riverside track whose speaker is inferred, and any line that touches a passing, illness or money, for Neil to check.
+
+**Where it goes:** a "Pull quotes" section in `scratch/refer-[family]-lovable-copy-deck.md` (create the deck from the latest family deck if none exists), with Neil's picks marked. Nothing goes on a live page until the family's consent is on the Consent & Referral Tracker.
+
+Then flag the next step in your Step 7 report, e.g. "Pull quotes are in the refer-griffiths deck. Run client-handover next to build the /refer-griffiths page." Skip all of this for a Child Briefing or Parent Session.
 
 ## Step 6: Draft the Gmail handoff to the assigned editor
 
