@@ -118,7 +118,7 @@ dialog#lists-dlg::backdrop{background:rgba(0,0,0,.35)}
 .nowrap{white-space:nowrap}
 .fn-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}
 .fn-band{margin:0 auto;background:var(--accent);color:#fff;border-radius:10px;padding:10px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-width:150px}
-.fn-v{font-family:Lora,serif;font-size:24px}.fn-n{font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.fn-pc{font-size:12px;opacity:.95;white-space:nowrap}.fn-pct{font-weight:500}.fn-v{font-family:Lora,serif;font-size:24px}.fn-n{font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 .fn-meta{font-size:14px}.fn-meta .muted{font-size:13px}
 .fn-step{font-size:12px;color:var(--muted);text-align:center;width:56.5%;padding:3px 0}
 .fn-form input{width:80px;font:inherit;font-size:13px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
@@ -155,7 +155,7 @@ button.linkish{border:0;background:none;padding:0 0 0 4px;color:var(--accent);te
   <div class="kpis" id="kpis"></div>
 
   <section id="funnelsec">
-    <h2>Funnel</h2>
+    <h2>Funnel <select id="fn-period" title="Compare with" style="font:inherit;font-size:13px;margin-left:10px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)"></select> <span class="sub" style="font-weight:400">compare with</span></h2>
     <div id="funnel"></div>
     <div id="funnel-msg" class="sub" style="min-height:1.4em;margin-top:6px"></div>
   </section>
@@ -266,6 +266,14 @@ const monthStart = today.slice(0, 7) + "-01";
 const EDIT_COLS = "id,project_id,editor_id,who,session_type,session_number,status,payment_status,session_at,v1_on,deadline_on,notes,project:projects(id,family_name,status,onboarding_call_at,onboarding_complete),editor:editors(name)";
 let isAdmin = true, editRows = [], editorList = [], projectList = [];
 const STAGES = [["new","New"],["contacted","Contacted"],["engaged","Engaged"],["in_discussion","In discussion"],["discovery","Discovery (booked)"],["sales_call","Sales call (booked)"],["proposal","Proposal"]];
+/* Mailing-list people with no next step (Esher, KK 50th) are not live leads: not counted, shown as one line in the pipeline (Neil, 18 Nov 2026). */
+const MAILING = { new: ["Esher", "Esher mailing list"], engaged: ["KK", "KK 50th mailing list"] };
+let leadByContact = new Map();
+const isMailing = (d) => { const ml = MAILING[d.stage], l = leadByContact.get(d.contact_id); return !!(ml && l && (l.tags || []).includes(ml[0]) && !l.follow_up_on); };
+const isOpenDeal = (d) => STAGES.some(([k]) => k === d.stage);
+/* Live = Engaged onwards: contacted is outbound only, engaged is the first sign of interest back (Neil, 18 Nov 2026). */
+const LIVE_STAGES = ["engaged","in_discussion","discovery","sales_call","proposal"];
+const isLive = (d) => LIVE_STAGES.includes(d.stage) && !isMailing(d);
 
 async function show() {
   const { data: { session } } = await db.auth.getSession();
@@ -312,12 +320,12 @@ async function load() {
       q(db.from("weekly_snapshots").select("week_start,cash_in_bank_pence").order("week_start", { ascending: false }).limit(1)),
       q(db.from("leads_list").select("*").limit(2000)),
     ]);
-    leadRows = leads; dealRows = deals;
+    leadRows = leads; dealRows = deals; leadByContact = new Map(leads.map(l => [l.contact_id, l]));
     renderLeads(); renderConv();
     funnelInputs = await q(db.from("funnel_inputs").select("measured_on,metric,value").order("measured_on", { ascending: false }));
     funnelSnaps = await q(db.from("funnel_snapshots").select("taken_on,subscribers,live_leads,won_ytd").order("taken_on", { ascending: false }).limit(120));
     const { count: subs } = await db.from("contacts").select("id", { count: "exact", head: true }).eq("kit_state", "active");
-    funnelAuto = { subs: subs ?? 0, live: deals.filter(d => STAGES.some(([k]) => k === d.stage)).length, won: deals.filter(d => d.stage === "won" && d.won_on && d.won_on >= yearStart).length };
+    funnelAuto = { subs: subs ?? 0, live: deals.filter(isLive).length, won: deals.filter(d => d.stage === "won" && d.won_on && d.won_on >= yearStart).length };
     renderFunnel();
     render({ roster, deals, invoices, payments, projects, snap: snaps[0] });
     $("asof").textContent = "Updated " + new Date().toLocaleString("en-GB", {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"});
@@ -328,7 +336,7 @@ async function load() {
 
 function render({ roster, deals, invoices, payments, projects, snap }) {
   const won = deals.filter(d => d.stage === "won" && d.won_on && d.won_on >= yearStart).sort((a, b) => b.won_on.localeCompare(a.won_on));
-  const live = deals.filter(d => STAGES.some(([k]) => k === d.stage));
+  const live = deals.filter(isLive), openDeals = deals.filter(isOpenDeal);
   const cashYear = payments.reduce((s, p) => s + p.amount_pence, 0);
   const cashMonth = payments.filter(p => p.paid_on >= monthStart).reduce((s, p) => s + p.amount_pence, 0);
   const unpaid = invoices.filter(i => i.status === "AUTHORISED" && i.total_pence > i.amount_paid_pence);
@@ -362,11 +370,16 @@ function render({ roster, deals, invoices, payments, projects, snap }) {
   }).join("") : `<tr><td class="empty">Nothing due this week.</td></tr>`;
 
   const max = Math.max(1, ...STAGES.map(([k]) => live.filter(d => d.stage === k).length));
+  /* Mailing-list people with no next step are one line, not a wall of names (Neil, 17 Nov 2026). Anyone with an open next step is still named. */
   $("pipeline").innerHTML = STAGES.map(([k, label]) => {
-    const rows = live.filter(d => d.stage === k);
+    const rows = openDeals.filter(d => d.stage === k);
     if (!rows.length) return "";
-    return `<div class="bar-row"><span>${label}</span><div class="bar"><span style="width:${rows.length / max * 100}%"></span></div><span class="num">${rows.length}</span></div>
-      <div class="names">${rows.map(d => esc(who(d.contact))).join(", ")}</div>`;
+    const ml = MAILING[k];
+    const inList = isMailing;
+    const listed = rows.filter(inList), named = rows.filter(d => !inList(d));
+    const names = named.map(d => esc(who(d.contact))).join(", ") + (listed.length ? (named.length ? " " : "") + `<span class="pill">${ml[1]} · ${listed.length}</span>` : "");
+    return `<div class="bar-row"><span>${label}</span><div class="bar"><span style="width:${named.length / max * 100}%"></span></div><span class="num">${named.length}</span></div>
+      <div class="names">${names}</div>`;
   }).join("") || `<p class="empty">No live leads.</p>`;
 
   $("won").innerHTML = won.length ? `<tr><th>Family</th><th>Won</th><th class="num">Value</th></tr>` + won.map(d =>
@@ -434,13 +447,12 @@ const COLS = [
   { k: "num", label: "#", f: "text", cls: "w-num" },
   { k: "editor", label: "Editor", f: "select", cls: "w-ed", admin: true },
   { k: "status", label: "Status", f: "select", cls: "w-st" },
-  { k: "pay", label: "Editor paid", f: "select", cls: "w-pay" },
   { k: "session", label: "Rec date", f: "text", cls: "w-date" },
   { k: "v1", label: "V1", f: "text", cls: "w-date" },
   { k: "deadline", label: "Deadline", f: "text", cls: "w-date" },
   { k: "notes", label: "Notes", f: "text", cls: "w-notes" },
 ];
-const GROUP_BY = [["", "No grouping"], ["family", "Family"], ["editor", "Editor"], ["status", "Status"], ["type", "Type"], ["pay", "Editor paid"]];
+const GROUP_BY = [["", "No grouping"], ["family", "Family"], ["editor", "Editor"], ["status", "Status"], ["type", "Type"]];
 const FIELD_OF = { status: "status", type: "session_type", pay: "payment_status" };
 const BLANK_BOARD = () => ({ filt: {}, group: "family", hidden: [], showDone: false, view: "" });
 let OPTS = { status: [], session_type: [], payment_status: [] };
@@ -737,7 +749,18 @@ $("list-add").onclick = async () => {
 };
 
 /* ---------- Funnel: from being seen to being won ---------- */
-let funnelInputs = [], funnelSnaps = [], funnelAuto = { subs: 0, live: 0, won: 0 }, funnelEdit = "";
+let funnelInputs = [], funnelSnaps = [], funnelAuto = { subs: 0, live: 0, won: 0 }, funnelEdit = "", funnelAgo = 30;
+/* Compare-with point for the funnel: 1 month, 3 months, or the start of the year (Neil, 18 Nov 2026). */
+const FUNNEL_POINTS = [["30", "1 month ago"], ["90", "3 months ago"], ["ytd", "1 January"]];
+const agoDays = () => funnelAgo === "ytd" ? Math.max(1, Math.round((new Date(today + "T12:00:00") - new Date(yearStart + "T12:00:00")) / 864e5)) : Number(funnelAgo);
+const wonAt = (ymd) => dealRows.filter(d => d.stage === "won" && d.won_on && d.won_on >= ymd.slice(0, 4) + "-01-01" && d.won_on <= ymd).length;
+function pctOf(now, base) {
+  if (now == null) return "";
+  if (base == null) return `<span class="fn-pct">no earlier figure</span>`;
+  if (!base) return `<span class="fn-pct">${now ? "new" : "="}</span>`;
+  const d = now - base, pc = d / base * 100, sign = d > 0 ? "+" : "";
+  return `<span class="fn-pct">${d > 0 ? "▲" : d < 0 ? "▼" : "="} ${sign}${Math.abs(pc) < 10 ? pc.toFixed(1) : Math.round(pc)}%</span>`;
+}
 const num = (n) => n == null ? "–" : Number(n).toLocaleString("en-GB");
 const daysBefore = (ymd, n) => { const d = new Date(ymd + "T12:00:00"); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
 // Change against the newest figure at least a month older (30 days for daily snapshots, 25 for numbers typed in monthly).
@@ -749,25 +772,26 @@ function change(now, base, baseDate) {
   return `<span class="fn-chg ${cls}">${d > 0 ? "▲" : d < 0 ? "▼" : "="} ${sign}${num(d)}${pct}</span> <span class="muted">vs ${short(baseDate)}</span>`;
 }
 function snapBase(key) {
-  const s = funnelSnaps.find(r => r.taken_on <= daysBefore(today, 30) && r[key] != null);
+  const s = funnelSnaps.find(r => r.taken_on <= daysBefore(today, agoDays()) && r[key] != null);
   return s ? [s[key], s.taken_on] : [null, null];
 }
 function renderFunnel() {
   const latest = (m) => funnelInputs.find(r => r.metric === m);
-  const older = (m, than) => funnelInputs.find(r => r.metric === m && r.measured_on <= daysBefore(than, 25));
+  const older = (m, than) => funnelInputs.find(r => r.metric === m && r.measured_on <= daysBefore(than, Math.max(1, agoDays() - 5)));
   const pair = (a, b) => {
     const x = latest(a), y = latest(b), bx = x && older(a, x.measured_on), by = y && older(b, y.measured_on);
     const both = [[x, bx], [y, by]].filter(([n, o]) => n && o);
-    return { li: x?.value, ig: y?.value, total: x || y ? (x?.value || 0) + (y?.value || 0) : null, asof: [x?.measured_on, y?.measured_on].filter(Boolean).sort().pop(),
+    const baseTot = both.length && both.length === [x, y].filter(Boolean).length ? both.reduce((t, [, o]) => t + o.value, 0) : null;
+    return { baseTot, li: x?.value, ig: y?.value, total: x || y ? (x?.value || 0) + (y?.value || 0) : null, asof: [x?.measured_on, y?.measured_on].filter(Boolean).sort().pop(),
       chg: both.length && both.length === [x, y].filter(Boolean).length ? change(both.reduce((s, [n]) => s + n.value, 0), both.reduce((s, [, o]) => s + o.value, 0), both.map(([, o]) => o.measured_on).sort()[0]) : (x || y ? change(1, null) : "") };
   };
   const imp = pair("li_impressions", "ig_impressions"), fol = pair("li_followers", "ig_followers");
   const STAGE = [
-    { name: "Awareness", what: "Impressions, last month", v: imp.total, social: imp, keys: ["li_impressions", "ig_impressions"] },
-    { name: "Interest", what: "Followers", v: fol.total, social: fol, keys: ["li_followers", "ig_followers"] },
-    { name: "Consideration", what: "Email subscribers (Kit, active)", v: funnelAuto.subs, note: "from Kit, every night", chg: change(funnelAuto.subs, ...snapBase("subscribers")) },
-    { name: "Intent", what: "Live leads", v: funnelAuto.live, note: "open deals, new to proposal", chg: change(funnelAuto.live, ...snapBase("live_leads")) },
-    { name: "Won", what: "Families won this year", v: funnelAuto.won, note: "won deals since 1 Jan", chg: change(funnelAuto.won, ...snapBase("won_ytd")) },
+    { name: "Awareness", what: "Impressions, last month", v: imp.total, social: imp, pct: pctOf(imp.total, imp.baseTot), keys: ["li_impressions", "ig_impressions"] },
+    { name: "Interest", what: "Followers", v: fol.total, social: fol, pct: pctOf(fol.total, fol.baseTot), keys: ["li_followers", "ig_followers"] },
+    { name: "Consideration", what: "Email subscribers (Kit, active)", v: funnelAuto.subs, note: "from Kit, every night", chg: change(funnelAuto.subs, ...snapBase("subscribers")), pct: pctOf(funnelAuto.subs, snapBase("subscribers")[0]) },
+    { name: "Intent", what: "Live leads", v: funnelAuto.live, note: "open deals, engaged to proposal", chg: change(funnelAuto.live, ...snapBase("live_leads")), pct: pctOf(funnelAuto.live, snapBase("live_leads")[0]) },
+    { name: "Won", what: "Families won this year", v: funnelAuto.won, note: "won deals since 1 Jan", chg: change(funnelAuto.won, wonAt(daysBefore(today, agoDays())), daysBefore(today, agoDays())), pct: pctOf(funnelAuto.won, wonAt(daysBefore(today, agoDays()))) },
   ];
   STAGE.forEach(s => { if (s.social) s.chg = s.social.chg; });
   $("funnel").innerHTML = STAGE.map((s, i) => {
@@ -778,10 +802,12 @@ function renderFunnel() {
         ? `<span class="fn-form">LinkedIn <input data-fk="${s.keys[0]}" value="${s.social.li ?? ""}" inputmode="numeric"> Instagram <input data-fk="${s.keys[1]}" value="${s.social.ig ?? ""}" inputmode="numeric"> <button data-fsave="${s.name}">Save</button> <button data-fcancel>Cancel</button></span>`
         : `LinkedIn ${num(s.social.li)} · Instagram ${num(s.social.ig)}${s.social.asof ? " · as of " + short(s.social.asof) : ""} <button class="linkish" data-fedit="${s.name}">${s.v == null ? "add numbers" : "update"}</button>`)
       : s.note;
-    return `${step}<div class="fn-row"><div class="fn-band" style="width:${100 - i * 14}%;opacity:${1 - i * 0.12}"><span class="fn-v">${num(s.v)}</span><span class="fn-n">${s.name}</span></div>
+    return `${step}<div class="fn-row"><div class="fn-band" style="width:${100 - i * 14}%;opacity:${1 - i * 0.12}"><span class="fn-v">${num(s.v)}</span><span class="fn-n">${s.name}</span><span class="fn-pc">${s.pct || ""}</span></div>
       <div class="fn-meta"><strong>${s.what}</strong> ${s.chg || ""}<div class="muted">${meta}</div></div></div>`;
   }).join("");
 }
+$("fn-period").innerHTML = FUNNEL_POINTS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+$("fn-period").addEventListener("change", (e) => { funnelAgo = e.target.value; renderFunnel(); });
 $("funnel").addEventListener("click", async (ev) => {
   const b = ev.target.closest("button"); if (!b) return;
   if (b.dataset.fedit) { funnelEdit = b.dataset.fedit; renderFunnel(); return; }
