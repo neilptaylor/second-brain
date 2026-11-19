@@ -1,0 +1,78 @@
+<html><body>
+<h1>Kit audience tidy and source tracking</h1>
+<p>19 November 2026. Built from Steve's 18 Nov recap, the Lead Gen Referral Analysis sheet, the UTM Link Tracker, Kit and the Supabase CRM.</p>
+
+<h2>Where the list stands</h2>
+<p>338 active subscribers (Kit, synced to Supabase overnight, test addresses left out). This answers Steve's done test for 3 Dec:</p>
+<ul>
+<li><b>Buyers: 16.</b> The person who paid. New tag <b>Buyer</b>.</li>
+<li><b>Family of buyers: 96.</b> Tagged Seg: Past Clients but not Buyer. These are the parents, siblings and partners on past projects.</li>
+<li><b>Everyone else: 222.</b> Of these, 36 have spoken to you one to one, 33 have clicked something in an email, and 153 have only ever been on the list.</li>
+</ul>
+<p>11 people sit in Seg: In Sales and 9 in Seg: In Progress. Both still block broadcasts, as before.</p>
+
+<h2>The tag system now</h2>
+<p>Five families of tag. Every new tag starts with its family name, so Kit's tag list sorts itself.</p>
+<ul>
+<li><b>Seg:</b> where they are with you. Past Clients, Lapsed, Cold (Drifted), In Sales, In Progress. Unchanged, plus 5 buyers who were missing from Past Clients (Strong, Sharmila, Henry, Duncan, Raf).</li>
+<li><b>Buyer, Parent, Child, Second Parent:</b> who they are. Parent and Child are now filled in from the CRM: Child went from 61 to 129, Parent from 35 to 40.</li>
+<li><b>Src:</b> where they came from. 107 Questions 97, Client project 97, Podcast 95, Newsletter page 56, 10 Questions 55, One Deck 36, Personal contacts import 30, Referral 22, Direct outreach 9, Snapshot 5, LinkedIn 3, Instagram 3, Talk or Event 3, Conversation Playbook 1. Someone can have more than one. Only 6 people have no source at all.</li>
+<li><b>Rel:</b> how you know them. Friend 18, Esher Rugby 2, KK 50th 1.</li>
+<li><b>Comms: 1:1:</b> 148 people you have had a real conversation with (call, email, WhatsApp, LinkedIn, or a past project). Anyone without it has only heard from you through the newsletter.</li>
+<li><b>Int:</b> what they clicked in your emails. Stories and films 62, Book a call 24, Christmas 10, Snapshot 8.</li>
+</ul>
+
+<h2>Kept on purpose</h2>
+<p>These look messy but the website or a live Kit automation depends on them. Renaming or deleting them would stop sign-ups getting their emails:</p>
+<ul>
+<li>107 Questions, 10Q, 107Q-liveinspired, 107Q-joblackwell, 107Q-retire, marianne, ConversationPlaybook, BringThisUp, Source: Life With Grief, Record Guide (website forms add these).</li>
+<li>snapshot-founding-five, snapshot-waitlist, Snapshot Founding Wait List, XMAS26 buyer test (Snapshot and Christmas pages).</li>
+<li>Welcome-ed, In Welcome Sequence (active), In Drift Sequence (active), Drift-ED, remove subs, New (Prospective) (live automations use them to move people through your sequences).</li>
+<li>Calendly, Engaged, Snapshot Drip - Send, Automation entry (integration or send lists, left alone).</li>
+</ul>
+
+<h2>Waiting for your yes: 21 tags to delete</h2>
+<p>Nothing on the website, in a live automation or in the CRM uses these. Where a tag held useful information, it has already been copied into a new Src: or Seg: tag. Kit can't undo a deletion.</p>
+<ul>
+<li>Old duplicates, all empty: Segment: Lapsed, Segment: Drift-ED, Segment: Past Clients.</li>
+<li>Import labels: Full Import #1 (171), Imported 27 Feb (162), Imported 15 Jan (1), Imported 22 Apr (1), Imported 7 May, 10 Jun, 17 Nov 2025 (all empty). Now covered by Src: tags.</li>
+<li>Old client labels: Existing/Past Clients (Won) (79) and Won - Recent (9). Now covered by Seg: Past Clients and Buyer.</li>
+<li>One-off sends and old campaigns: Sent - Someday Dangerous (11 Sep) (67), Exclude - joined last 48h (podcast) (37, now Src: Podcast), New(Prospective)-Christmas (98), Not £250 Deal (26), FOMO Barrier (94), FOMO-ed (3), Life&gt;Finance Legacy (0), Parenting Hell (0), Snapshot: watched video (0).</li>
+</ul>
+<p>Two things only you can do in the Kit web app, because the connector can't reach them: delete the three old Segments (Prospective Clients, Past Clients, "not prospective nor past?"), which are built on the old tags and are the wrong 95 Steve flagged. And when you next open the "LP &gt; Welcome Series" automation, remove its New (Prospective) trigger so that tag can go too.</p>
+
+<h2>What the data says</h2>
+<ul>
+<li><b>Your best people are not on the list.</b> Of the 69 Esher rugby contacts and 23 from KK's 50th on the Warm Network tab, only 3 are Kit subscribers. They never opted in, so they must not be added by import. Your personal outreach emails are the right channel. Every reply that says "send me more" gets added by hand, with Rel: Esher Rugby or Rel: KK 50th.</li>
+<li><b>The list is mostly strangers who came for a freebie.</b> 107 Questions, Podcast and 10 Questions together brought in about 250, mainly Parenting Hell listeners and US 107 Questions sign-ups from September. That matches what Steve heard: warm converts, cold doesn't.</li>
+<li><b>Your hot list is 69 people:</b> the 36 you have spoken to plus the 33 who clicked but you have never spoken to. The 24 who have clicked a book-a-call link (Int: Book a call) are the first to look at.</li>
+<li><b>96 family members of past clients</b> already know the work first hand. Each one is a possible second project (the other parent, an in-law) or a referral.</li>
+</ul>
+
+<h2>Source tracking: what was broken and what is built</h2>
+<p><b>Before:</b> your tracker links put a UTM on the end, and the website saved it. But the 107 Questions form only sent three of the five parts to Kit, only if you signed up on the very first page you landed on, and Kit had nowhere to put them, so it threw them away. The other forms (Life With Grief, Snapshot, FAQ, recording guide, payments) sent nothing at all. That is why Kit only shows "107 Questions" and not which post brought them.</p>
+<p><b>Now built (on the Lovable preview, not yet published):</b></p>
+<ul>
+<li>Kit has 8 new fields on every subscriber: First Source, First Medium, First Campaign, First Content, First Landing Page, Signup Page, Signup Date, Latest Content.</li>
+<li>The site remembers the first link someone came in on, across visits, and every sign-up form on the site sends it to Kit.</li>
+<li>First touch is never overwritten. Latest Content updates each time, so you can see that someone came from a LinkedIn post in October and signed up from the Christmas email in November.</li>
+<li>Every sign-up is also logged privately on the site with its visitor ID, so the pages they read before and after signing up can be pulled later.</li>
+<li>Your Kit key is no longer visible in the browser. Same forms, same tags, same automations.</li>
+</ul>
+<p><b>To test before publishing:</b> open a private window at the preview link with <b>?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=test&amp;utm_content=li-1119-test</b> on the end, click to the 107 Questions page, sign up with a spare email, and check the subscriber in Kit shows those values. Then publish in Lovable.</p>
+<p><b>Your part, from now on:</b> every link you post or send comes from the UTM Link Tracker with its own Content ID (li-MMDD-name, kit-MMDD-name). A bare link leaves no trace. In Kit, filter subscribers by First Content to see what each post brought in.</p>
+
+<h2>How it works, explained simply</h2>
+<p>Imagine every link you share is a letter with a return address written on the back. The return address says "LinkedIn, the Laura post, 12 November". That is the UTM.</p>
+<p>When someone clicks, the website reads the return address and writes it on a sticky note it keeps in their browser. If they wander round the site, come back next week, and finally type their email into the 107 Questions box, the website hands Kit the email and the sticky note together.</p>
+<p>Kit staples the note to that person's record. The first note is never thrown away, and the newest one is added on top. So when you look at Sarah in Kit, you can read: "first arrived from the Laura post on LinkedIn, signed up on the 107 Questions page, last came in from the Christmas email."</p>
+<p>Before today the website was writing the sticky note but losing it at the till, so Kit only knew she had downloaded 107 Questions, not why she turned up.</p>
+
+<h2>Next steps</h2>
+<ul>
+<li>Say yes to the 21 deletions.</li>
+<li>Test the preview, then publish.</li>
+<li>Quick-fire sheet in this folder: 338 rows, buyers first, then family, then the 36 you have spoken to, then the 33 clickers. Fill Friend, Parent/Child, Family to tap and How we talk. Start with groups 1 and 3. I'll turn your answers into Kit tags and CRM family trees.</li>
+<li>Build two Kit segments in the web app: "Warm: talk to" (Comms: 1:1 or any Int: tag, not Seg: In Sales, not Buyer) and "Family of buyers" (Seg: Past Clients, not Buyer). These are the audiences for direct asks to book a call.</li>
+</ul>
+</body></html>
