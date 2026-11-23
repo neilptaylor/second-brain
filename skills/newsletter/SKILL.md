@@ -5,6 +5,7 @@ description: "Write newsletter emails for 'Stories That Matter' by Me & My Old M
 
 # Newsletter Skill — Neil Taylor / Me & My Old Man
 ## Version 2.1 — August 2026
+<!-- v2.6 — 2026-11-23: audience rule. Friday newsletter goes to everyone incl. Seg: In Progress; campaigns exclude Buyer, Won, Seg: In Progress, Seg: In Sales (Neil). -->
 <!-- v2.5 — 2026-11-04: Snapshot copy must read knowledge/voice/VOC_Snapshot.md first (Neil). -->
 <!-- v2.4 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v2.3, 2026-09-23: lifted the ban on "snapshot". Snapshot is now a product name, so the word is fine to use. -->
@@ -339,3 +340,9 @@ In anything written as Neil, say "passed" or "passed away", never "died" or "dea
 ## Snapshot copy
 
 Any copy about Snapshot (a post, email, page, slide, carousel, pitch, newsletter line, DM) starts by reading `knowledge/voice/VOC_Snapshot.md` in full. Use the guests' own words from it, verbatim and attributed, for why they did it, who it is for, the price and length feedback, and how they describe it. Never invent a Snapshot quote, and never use a guest's words in client-facing copy without Neil's yes on that quote.
+
+
+## Who gets what (Neil, 23 Nov 2026)
+
+- **Friday newsletter** (stories, what Neil has been up to, credibility, podcast appearances): send to the whole list, including Seg: In Progress. New clients should get it.
+- **Campaigns** (Black Friday, Christmas, anything asking for the next step down the funnel): exclude Buyer, Won, Seg: In Progress and Seg: In Sales. Say so in the broadcast description so the exclusion is set in Kit's UI.
