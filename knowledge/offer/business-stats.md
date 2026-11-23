@@ -15,15 +15,15 @@ version of that sheet's totals.
 sheet and compare its totals with the numbers below. If they differ, tell
 Neil and ask which is right before using either.
 
-## Current numbers (as of 2026-10-16, from the tracker)
+## Current numbers (as of 2026-11-23, from the tracker)
 
-- **Families: 38** (tracker row 38, Sturgess, added 16 Oct 2026)
-- **Hours: 390+** (tracker total 391.5, rounded down, checked 4 Nov 2026)
-- **Countries: 12** (Neil confirmed 38 families and 12 countries on 2 Nov 2026, knowing the tracker's Country # sub-total reads 11 and its family rows run 1 to 36 then 38. Use 38 and 12.)
+- **Families: 40** (tracker rows 39 Ritchie and 40 Hayward, added 12 Nov 2026)
+- **Hours: 400+** (tracker footer Total Hours 403, nearest 10, 23 Nov 2026, after Sturgess's 12 parent and 1.5 wrap-up hours moved from columns J and K into D and E. Ritchie and Hayward's planned hours are still parked in tracker columns I to K and do not count until the editor-briefing skill moves them to C to E.)
+- **Countries: 13** (unchanged.)
 
 ## Rounding rules
 
-- **Hours** — round down to the nearest 10. Never round up, never use the sheet's raw total in copy.
+- **Hours** — round to the nearest 10 (Neil, 11 Nov 2026: tracker 389, copy "390"; 23 Nov: 403, copy "400"). Never use the sheet's raw total in copy.
 - **Families** — exact figure, no rounding.
 - **Countries** — exact figure, no rounding.
 
@@ -31,9 +31,9 @@ Neil and ask which is right before using either.
 
 Use whichever framing the skill/platform calls for, but the numbers must
 match this file exactly:
-- "38 families · 12 countries · 380+ hours"
-- "380+ hours of interviews across 38 families"
-- "38 families, 12 countries"
+- "40 families · 13 countries · 400+ hours"
+- "400+ hours of interviews across 40 families"
+- "40 families, 13 countries"
 
 ## Update rule
 
@@ -44,6 +44,6 @@ the last update above.
 
 ## LinkedIn headline (set by Neil 13 Oct 2026)
 
-"Recording parents' life stories that bring families closer | 38 families · 12 countries"
+"Recording parents' life stories that bring families closer | 40 families · 13 countries"
 
 Keeps "parents'" while parents are still the core product. Revisit once Snapshot is live. Swap the numbers whenever they change.

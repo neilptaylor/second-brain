@@ -3,6 +3,7 @@ name: editor-briefing
 description: "Creates an Editor Briefing doc for a client editing session at Me & My Old Man, links it to the Drive editing folder and the matching recording (Riverside or Zoom), reformats the raw transcript into a clean Google Doc and .md file, proposes chapter titles from the transcript (fixed formula for a Child Briefing or Wrap Up, 3-4 house-style options for a Parent Session), fills in the music track for each chapter and logs each selected track against its chapter in the music tracking sheet, moves the session's status on in the Supabase production record, and drafts the Gmail handoff to the assigned editor. Also handles interviewer prep: after the last child in a family is recorded, it builds an Interview Briefing for the parent's Session 1 from all children's transcripts; after a parent's Session 1, it builds a follow-up briefing for Session 2, and so on for later sessions. Use whenever Neil says \"brief the editor for [family/interviewee] session [n]\", \"create the briefing doc for [name]\", \"set up Ch[x]&[y] briefing\", or names a family + chapters + session number for handing a recording to an editor. Trigger even on terse asks like \"briefing for Jim Kumar S2\" — ask for missing pieces rather than skipping."
 ---
 
+<!-- v1.19 — 2026-11-23: Step 3c now fires the moment Neil names a track, same turn, before the doc and email. Neil, Ann Sturgess Ch2 & 3. -->
 <!-- v1.18 — 2026-11-17: Step 3 now downloads every separate speaker track from Riverside into a "Raw Audio (Riverside)" sub-folder, keeps Chrome as the default for Riverside (MCP only a trial shortcut), retitles superseded stub briefings, and never calls a recording clean unchecked. Neil, Henry & Mum Ch1. -->
 <!-- v1.17 — 2026-11-16: Step 5b now runs the testimonial scan itself after a Wrap Up briefing (children's opening answers, first 10 minutes of parent Session 1, the whole Wrap Up), and writes audio, video and written candidates into the family's /refer copy deck. Neil, Tillett set. -->
 <!-- v1.16 — 2026-11-16: status, session type and editor paid are lists in field_options (Neil edits them on the dashboard), not fixed enums. -->
@@ -309,6 +310,11 @@ https://docs.google.com/spreadsheets/d/1DtURDPqUp1rbz6lAGOY_WrCVeoo9l_JcXWJZOQ2f
 Neil uses this tab to check he never repeats a track within one family's audio
 documentary, so a missing row defeats its purpose. It was missed on Tillett
 Ch2 (Tanya) for exactly that reason.
+
+**Trigger: the moment Neil names or links a track** (Neil, 23 Nov 2026, Ann
+Sturgess Ch2 & 3), do this step in that same turn, before building the doc or
+the email, and say in Step 7 which rows are set. Don't wait to be reminded. If
+the row already holds the same track, leave it and say it was already logged.
 
 1. Read the tab with the Sheets connector (`get_values`, range
    `'Family - Selected Tracks'!A1:F400`). Columns: Last Name | First Name |
