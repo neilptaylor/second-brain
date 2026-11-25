@@ -3,7 +3,9 @@ name: "onboarding-complete"
 description: "Runs the wrap-up after a family's 1hr Family Onboarding Call at Me & My Old Man. Drafts the \"everything you need to know\" welcome email (Gmail draft, never sent), builds the family's Google Drive folder structure, and updates the Production Tracker (ticks Onboarding complete on the family bar, puts real dates and times on every session). Trigger when Neil says \"onboarding complete for [family]\", \"send the everything you need to know email for [family]\", \"wrap up onboarding for [family]\", or names a family that just had their onboarding call and wants the welcome email/folder/pipeline set up. Distinct from the `new-client` skill, which builds the *editor* folder tree before a client has even booked — this skill runs after the client-facing onboarding call, builds the *family's own* Drive folder (trees/guides/photos/stories/mementos), and produces the welcome email, not an editor briefing."
 ---
 
-<![CDATA[<!-- v2.0 (2026-11-16): Step 5 now updates the Production Tracker (Supabase projects.onboarding_complete and onboarding_call_at, edits.session_at in UK time) instead of Airtable, and asks Neil for any missing component before writing.
+<![CDATA[<!-- v2.2 (2026-11-25): Step 4 sets sharing itself with share_file: family folder Anyone with the link Viewer, 01 Trees and 03 Photos Anyone with the link Contributor. Replaces the old "flag Content Manager for Neil" rule.
+     v2.1 (2026-11-20): Step 3 draft is built as HTML: hyperlinked anchor text with clean URLs (never bare links), bold numbered headings and lead-in names, no duplicate Thanks/Neil above the signature.
+     v2.0 (2026-11-16): Step 5 now updates the Production Tracker (Supabase projects.onboarding_complete and onboarding_call_at, edits.session_at in UK time) instead of Airtable, and asks Neil for any missing component before writing.
      v1.9 (2026-10-16): link format rule added to Step 3 style rules (direct drive.google.com/file/d/ID/view links, no usp tail, no google.com/url wrapper in the href); Mum & Dad rule restated there.
      v1.8 (2026-10-16): edits Neil made to the sent Sturgess email: photos ask is 10 per parent and "saves us time" (was 30 per parent, "saves us hours"); tree line reads "your parents and grandparents"; when writing to the child, parents are "Mum & Dad"; Gmail signature included; standard homework form as full docs.google.com URL. Sessions line also carried the Brazil-time change for Henry.
      v1.7 (2026-10-16): Airtable base is now apprk3RUXdvZNJ8TF (was app077Z4RXX1PShzN). For a client abroad, show their first sessions in their own timezone and say so in the Sessions line. Step 1 still names a Full CRM table and Won - Recent view, confirm they exist in the new base before relying on them.
@@ -234,16 +236,14 @@ create the top-level folder (at the Shared Drive root per above), the five
 subfolders, and copy each file individually into the right destination,
 matching the master's layout exactly.
 
-**Share the top-level `[Surname]` folder** with **Content Manager** access
-(this Shared Drive uses Content Manager as the standard collaborator role,
-not "Anyone with the link") so the family can upload their own photos and
-family tree docs into it. **The connected Drive MCP tool cannot set sharing
-permissions** — it only has a read-only `get_file_permissions` call, no
-write/create-permission call. This means Step 4 can never fully finish the
-sharing step itself: **always flag in Step 6** that Neil needs to manually
-add the family as Content Manager (or set General access → Anyone with the
-link → Editor, whichever fits) — don't let this slip as a one-off aside,
-treat it as a required checklist item every single run.
+**Set sharing yourself, every run, the moment the folder is built** (Neil,
+25 Nov 2026, Kumar). The Drive connector's `share_file` does it:
+
+- Top-level `[Surname]` folder: `share_file(fileId, permissionId: "anyoneWithLink", role: "reader")`. Anyone with the link can view, always.
+- `01 Trees` and `03 Photos`: `share_file(fileId, permissionId: "anyoneWithLink", role: "writer")`. Anyone with the link is a Contributor, so the family can upload.
+
+Never leave sharing for Neil to do, and never share to named emails instead.
+Confirm both in Step 6.
 
 Copy the shareable link to the top-level folder — this is what goes in the
 email's "Family Project Folder" hyperlink (Step 3).
@@ -264,6 +264,7 @@ The guides are built as HTML in `assets/guides/` and rendered to A4 portrait PDF
 
 Rules:
 - The Child Guide's form link is the master form. If a family has its own form, swap the link in `child-guide.html`, render, and put that PDF in the family's folder.
+- Parent Guide (added 20 Nov 2026): a dashed "Photos homework" box on page 5 (about ten photos per life stage, not the big themes) and a "Family tree homework" box on the Next steps page. Keep both when editing.
 - Parent Guide: one page per life stage with three note lines, questions drawn from Neil's "107 Questions to Ask Your Parents" doc (Drive `1n43KnTuq4MNEpehtj4O4Rn1jwUs6VPhps9TEC1kZ8F0`). No negative prompts ("what did your parents argue about" was cut). Links to the life chart.
 - Child Guide: more questions per stage, no note lines, a siblings benefit (Axel Dumont quote), and a "make it a family project" page (talk to siblings, albums out on the next visit, a project WhatsApp group, Neil's Michael Bolton story).
 - No QR codes. Parents of 70 won't scan them. Clips are clickable thumbnails in the Child Guide, and the Parent Guide prints the words of the quote and says their children can play the clip.
@@ -306,9 +307,8 @@ at the Shared Drive root, not a "Families" subfolder), what's in `02
 Guides` (or what's missing/TBC), and whether Onboarding complete is ticked on the tracker, which session rows got real dates and times vs.
 any sessions you couldn't confidently match or that still need a date from Neil.
 
-**Always explicitly flag, every run, without being asked:** that Neil needs
-to manually set Content Manager (or equivalent edit) access on the new
-family folder, since the Drive tool can't do this. Also flag anything else
+**Always confirm, every run:** the folder is Anyone with the link, Viewer, and
+`01 Trees` and `03 Photos` are Anyone with the link, Contributor. Also flag anything else
 that needed guessing (missing Airtable row, ambiguous guide template,
 timezone uncertainty) so Neil can spot-check before the email goes out.
 ]]>
