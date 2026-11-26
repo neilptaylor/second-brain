@@ -3,6 +3,7 @@ name: editor-briefing
 description: "Creates an Editor Briefing doc for a client editing session at Me & My Old Man, links it to the Drive editing folder and the matching recording (Riverside or Zoom), reformats the raw transcript into a clean Google Doc and .md file, proposes chapter titles from the transcript (fixed formula for a Child Briefing or Wrap Up, 3-4 house-style options for a Parent Session), fills in the music track for each chapter and logs each selected track against its chapter in the music tracking sheet, moves the session's status on in the Supabase production record, and drafts the Gmail handoff to the assigned editor. Also handles interviewer prep: after the last child in a family is recorded, it builds an Interview Briefing for the parent's Session 1 from all children's transcripts; after a parent's Session 1, it builds a follow-up briefing for Session 2, and so on for later sessions. Use whenever Neil says \"brief the editor for [family/interviewee] session [n]\", \"create the briefing doc for [name]\", \"set up Ch[x]&[y] briefing\", or names a family + chapters + session number for handing a recording to an editor. Trigger even on terse asks like \"briefing for Jim Kumar S2\" — ask for missing pieces rather than skipping."
 ---
 
+<!-- v1.22 — 2026-11-26: a voice note Neil links is for the editor to hear. Link it with "please listen first", never transcribe or paraphrase it into the doc; only his typed commentary becomes bullets. A V1 deadline he gives goes in the Vuk email as "V1 Deadline [day] [date]". Neil, Ann Sturgess S2. -->
 <!-- v1.21 — 2026-11-26: Step 4b moves only the briefed session's hours (child 1hr, parent 2hr, wrap up per Neil) from tracker columns H-J to C-E, leaves a "-" when a parked cell empties, then refreshes business-stats.md and commits. Neil, Hayward. -->
 <!-- v1.20 — 2026-11-24: raw Riverside track download is part of every Riverside briefing, always via Chrome (Recordings tab, Download, Raw audio, once per speaker), moved into Raw Audio (Riverside) in the session folder before Step 7. Never left as an open item for Neil. Neil, Rafael Gomes Ch1. -->
 <!-- v1.19 — 2026-11-23: Step 3c now fires the moment Neil names a track, same turn, before the doc and email. Neil, Ann Sturgess Ch2 & 3. -->
@@ -156,6 +157,13 @@ Step 3a reformatted transcript files)
 
 Loom Briefing / Commentary [Heading 3]
 xx
+
+Voice note rule: if Neil gives a voice note (a Drive link or a file in the
+session folder), link it in the Commentary with "please listen to it first".
+Do not transcribe, summarise or paraphrase it into the doc, because he links it
+so the editor hears it in his own voice. You may listen to it yourself to catch
+anything that changes the email or the rest of the job, but none of its content
+is written into the doc. Only commentary he types goes in as bullets.
 
 Music [Heading 3]
 Ch[x] - [track name, hyperlinked — see Step 3 for how to get the real URL]
