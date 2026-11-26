@@ -3,6 +3,8 @@ name: editor-briefing
 description: "Creates an Editor Briefing doc for a client editing session at Me & My Old Man, links it to the Drive editing folder and the matching recording (Riverside or Zoom), reformats the raw transcript into a clean Google Doc and .md file, proposes chapter titles from the transcript (fixed formula for a Child Briefing or Wrap Up, 3-4 house-style options for a Parent Session), fills in the music track for each chapter and logs each selected track against its chapter in the music tracking sheet, moves the session's status on in the Supabase production record, and drafts the Gmail handoff to the assigned editor. Also handles interviewer prep: after the last child in a family is recorded, it builds an Interview Briefing for the parent's Session 1 from all children's transcripts; after a parent's Session 1, it builds a follow-up briefing for Session 2, and so on for later sessions. Use whenever Neil says \"brief the editor for [family/interviewee] session [n]\", \"create the briefing doc for [name]\", \"set up Ch[x]&[y] briefing\", or names a family + chapters + session number for handing a recording to an editor. Trigger even on terse asks like \"briefing for Jim Kumar S2\" — ask for missing pieces rather than skipping."
 ---
 
+<!-- v1.21 — 2026-11-26: Step 4b moves only the briefed session's hours (child 1hr, parent 2hr, wrap up per Neil) from tracker columns H-J to C-E, leaves a "-" when a parked cell empties, then refreshes business-stats.md and commits. Neil, Hayward. -->
+<!-- v1.20 — 2026-11-24: raw Riverside track download is part of every Riverside briefing, always via Chrome (Recordings tab, Download, Raw audio, once per speaker), moved into Raw Audio (Riverside) in the session folder before Step 7. Never left as an open item for Neil. Neil, Rafael Gomes Ch1. -->
 <!-- v1.19 — 2026-11-23: Step 3c now fires the moment Neil names a track, same turn, before the doc and email. Neil, Ann Sturgess Ch2 & 3. -->
 <!-- v1.18 — 2026-11-17: Step 3 now downloads every separate speaker track from Riverside into a "Raw Audio (Riverside)" sub-folder, keeps Chrome as the default for Riverside (MCP only a trial shortcut), retitles superseded stub briefings, and never calls a recording clean unchecked. Neil, Henry & Mum Ch1. -->
 <!-- v1.17 — 2026-11-16: Step 5b now runs the testimonial scan itself after a Wrap Up briefing (children's opening answers, first 10 minutes of parent Session 1, the whole Wrap Up), and writes audio, video and written candidates into the family's /refer copy deck. Neil, Tillett set. -->
@@ -239,7 +241,7 @@ leave the recording line as a placeholder (`Link to Recording - TBC`) and tell
 him those are the things he needs to drop in himself. Don't guess a URL either
 way.
 
-**Download every separate speaker track, every time (Neil, 17 Nov 2026).** The
+**Download every separate speaker track, every time, always via Chrome, never left for Neil (Neil, 17 and 24 Nov 2026).** In Chrome: project page, Recordings tab, each speaker row, Download, Raw audio (not video, not compressed). Each WAV is about 340 MB an hour, so wait for the .crdownload files to clear in ~/Downloads, then move them into the Drive-mounted session folder (~/Library/CloudStorage/GoogleDrive-*/Shared drives/Editing/EDITOR [Editor]/Editing - [Family]/[session folder]/Raw Audio (Riverside)). Do not report the briefing finished until they have landed. The
 project link is given so you can pull each speaker's separate raw audio (the
 `riverside_<name>_raw-audio_...wav` files, one per speaker, plus extra tracks if
 someone's connection dropped) from the project's download/recordings page in
@@ -493,30 +495,40 @@ day from the actual recording, update the row anyway and flag the mismatch in
 Step 7. If the family has no `projects` row at all, tell Neil and point to the
 new-client skill.
 
-## Step 4b: Move the hours into the counted columns (Total Hours tracker)
+## Step 4b: Move this session's hours into the counted columns (Total Hours tracker)
 
-New clients are logged with their planned hours parked in columns I to K of the
+New clients are logged with their planned hours parked in columns H to J of the
 [Total Hours tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit)
-(tab "Total Hrs": I = Child, J = Parent, K = Wrap Up). Only columns C to E on the
+(tab "Total Hrs": H = Child, I = Parent, J = Wrap Up). Only columns C to E on the
 same row (C = Child, D = Parent, E = Wrap Ups) feed the Sub-Total, Total and the
-footer "Total Hours", so hours do not count until they are moved across.
+footer "Total Hours", so hours do not count until they are moved across. Hours
+move one session at a time, when that session has actually been recorded and
+briefed, never earlier and never the whole parked amount in one go (Neil, 26
+Nov 2026: a first run moved Hayward's hours before any Hayward parent session
+had been recorded, and had to be undone).
 
-When you brief a family:
-1. Open the tracker and find the family's row (match the Family column in A to B).
-2. Move that row's hours from I to C, J to D and K to E (cut, not copy: leave I to K
-   empty on that row afterwards). Keep any hours already sitting in C to E, and
-   never overwrite a different figure without telling Neil. If a column is blank
-   in I to K, leave the matching C to E cell alone.
-3. Read back the Sub-Total and the footer "Total Hours" so you can quote the new
+When you brief a session:
+1. Work out the session's hours from its type: a Child session is 1hr, a Parent
+   session is 2hr, a Wrap Up is the hours Neil gives (usually 1 to 1.5). Use the
+   session's actual length if Neil states it.
+2. Open the tracker and find the family's row (match the Family column in B).
+3. Take exactly those hours out of the matching parked cell (Child H to C,
+   Parent I to D, Wrap Up J to E) and add them to the counted cell. Example:
+   Hayward, 2hr parent session: I 12 becomes 10, D blank becomes 2. Add to any
+   hours already in C to E, and never overwrite a different figure without
+   telling Neil.
+4. When a parked cell reaches zero, replace it with "-", not a blank or 0.
+5. Read back the Sub-Total and the footer "Total Hours" so you can quote the new
    total in Step 7.
-4. Refresh `knowledge/offer/business-stats.md` from the tracker (families = rows
+6. Refresh `knowledge/offer/business-stats.md` from the tracker (families = rows
    with a family name, hours = footer Total Hours rounded to the nearest 10,
    countries = the Country # sub-total), and update its date line. Do this here
    even if another prompt normally does it, so the file never lags the tracker.
    If the figures already match, say "business-stats already current" in Step 7.
+7. Commit the business-stats.md change (small, described commit; never push).
 
-If the family has no row, or the hours are not in I to K, tell Neil rather than
-guessing the hours.
+If the family has no row, or the matching parked cell has fewer hours than the
+session, tell Neil rather than guessing.
 
 ## Step 5: Check for an interviewer briefing
 
