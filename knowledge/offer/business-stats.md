@@ -15,10 +15,10 @@ version of that sheet's totals.
 sheet and compare its totals with the numbers below. If they differ, tell
 Neil and ask which is right before using either.
 
-## Current numbers (as of 2026-11-23, from the tracker)
+## Current numbers (as of 2026-11-25, from the tracker)
 
 - **Families: 40** (tracker rows 39 Ritchie and 40 Hayward, added 12 Nov 2026)
-- **Hours: 400+** (tracker footer Total Hours 403, nearest 10, 23 Nov 2026, after Sturgess's 12 parent and 1.5 wrap-up hours moved from columns J and K into D and E. Ritchie and Hayward's planned hours are still parked in tracker columns I to K and do not count until the editor-briefing skill moves them to C to E.)
+- **Hours: 400** (tracker total 398 per Neil, 25 Nov 2026, nearest 10. Previously 403 on 23 Nov, then 393.5 on 25 Nov before Neil's update. History of 23 Nov: after Sturgess's 12 parent and 1.5 wrap-up hours moved from columns J and K into D and E. Ritchie and Hayward's planned hours are still parked in tracker columns I to K and do not count until the editor-briefing skill moves them to C to E.)
 - **Countries: 13** (unchanged.)
 
 ## Rounding rules
