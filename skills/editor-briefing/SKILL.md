@@ -3,6 +3,7 @@ name: editor-briefing
 description: "Creates an Editor Briefing doc for a client editing session at Me & My Old Man, links it to the Drive editing folder and the matching recording (Riverside or Zoom), reformats the raw transcript into a clean Google Doc and .md file, proposes chapter titles from the transcript (fixed formula for a Child Briefing or Wrap Up, 3-4 house-style options for a Parent Session), fills in the music track for each chapter and logs each selected track against its chapter in the music tracking sheet, moves the session's status on in the Supabase production record, and drafts the Gmail handoff to the assigned editor. Also handles interviewer prep: after the last child in a family is recorded, it builds an Interview Briefing for the parent's Session 1 from all children's transcripts; after a parent's Session 1, it builds a follow-up briefing for Session 2, and so on for later sessions. Use whenever Neil says \"brief the editor for [family/interviewee] session [n]\", \"create the briefing doc for [name]\", \"set up Ch[x]&[y] briefing\", or names a family + chapters + session number for handing a recording to an editor. Trigger even on terse asks like \"briefing for Jim Kumar S2\" — ask for missing pieces rather than skipping."
 ---
 
+<!-- v1.23 — 2026-11-27: Steps 3c (music log), 4 (Supabase row), 4b (hours tracker, business-stats refresh, commit) run automatically on every session briefing, never waiting to be asked; Step 7 reports each one. Neil, Peter Sturgess S2. -->
 <!-- v1.22 — 2026-11-26: a voice note Neil links is for the editor to hear. Link it with "please listen first", never transcribe or paraphrase it into the doc; only his typed commentary becomes bullets. A V1 deadline he gives goes in the Vuk email as "V1 Deadline [day] [date]". Neil, Ann Sturgess S2. -->
 <!-- v1.21 — 2026-11-26: Step 4b moves only the briefed session's hours (child 1hr, parent 2hr, wrap up per Neil) from tracker columns H-J to C-E, leaves a "-" when a parked cell empties, then refreshes business-stats.md and commits. Neil, Hayward. -->
 <!-- v1.20 — 2026-11-24: raw Riverside track download is part of every Riverside briefing, always via Chrome (Recordings tab, Download, Raw audio, once per speaker), moved into Raw Audio (Riverside) in the session folder before Step 7. Never left as an open item for Neil. Neil, Rafael Gomes Ch1. -->
@@ -504,6 +505,8 @@ Step 7. If the family has no `projects` row at all, tell Neil and point to the
 new-client skill.
 
 ## Step 4b: Move this session's hours into the counted columns (Total Hours tracker)
+
+**Automatic, every briefing (Neil, 27 Nov 2026).** Steps 3c, 4 and 4b are part of every session briefing. Never wait for Neil to ask for the production record, the hours tracker or business-stats, and say in Step 7 what each now reads (new tracker total, Supabase status).
 
 New clients are logged with their planned hours parked in columns H to J of the
 [Total Hours tracker](https://docs.google.com/spreadsheets/d/1njqBD96T5MLP4GGAK5_PTS-dAM6wX0peIF3AWOOhZA0/edit)
