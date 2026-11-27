@@ -3,6 +3,7 @@ name: editor-briefing
 description: "Creates an Editor Briefing doc for a client editing session at Me & My Old Man, links it to the Drive editing folder and the matching recording (Riverside or Zoom), reformats the raw transcript into a clean Google Doc and .md file, proposes chapter titles from the transcript (fixed formula for a Child Briefing or Wrap Up, 3-4 house-style options for a Parent Session), fills in the music track for each chapter and logs each selected track against its chapter in the music tracking sheet, moves the session's status on in the Supabase production record, and drafts the Gmail handoff to the assigned editor. Also handles interviewer prep: after the last child in a family is recorded, it builds an Interview Briefing for the parent's Session 1 from all children's transcripts; after a parent's Session 1, it builds a follow-up briefing for Session 2, and so on for later sessions. Use whenever Neil says \"brief the editor for [family/interviewee] session [n]\", \"create the briefing doc for [name]\", \"set up Ch[x]&[y] briefing\", or names a family + chapters + session number for handing a recording to an editor. Trigger even on terse asks like \"briefing for Jim Kumar S2\" — ask for missing pieces rather than skipping."
 ---
 
+<!-- v1.24 — 2026-11-27: a multi-child session about Dad (Haywards on Dad) needs its own Dad "Us" row in Supabase edits, like the Mum "Us" row. Create it when missing, copying project, editor and session_type from the Mum row. Neil, Hayward. -->
 <!-- v1.23 — 2026-11-27: Steps 3c (music log), 4 (Supabase row), 4b (hours tracker, business-stats refresh, commit) run automatically on every session briefing, never waiting to be asked; Step 7 reports each one. Neil, Peter Sturgess S2. -->
 <!-- v1.22 — 2026-11-26: a voice note Neil links is for the editor to hear. Link it with "please listen first", never transcribe or paraphrase it into the doc; only his typed commentary becomes bullets. A V1 deadline he gives goes in the Vuk email as "V1 Deadline [day] [date]". Neil, Ann Sturgess S2. -->
 <!-- v1.21 — 2026-11-26: Step 4b moves only the briefed session's hours (child 1hr, parent 2hr, wrap up per Neil) from tracker columns H-J to C-E, leaves a "-" when a parked cell empties, then refreshes business-stats.md and commits. Neil, Hayward. -->
@@ -498,7 +499,9 @@ Update, using `update edits set ... where id = '...'`:
 - Put the briefing doc link in `notes` so the editor can find it from their
   own view, keeping anything already there.
 
-If you can't find a matching row, don't create one blind: tell Neil so he can
+A multi-child session about Dad (for example "Haywards on Dad", all the children together) needs its own Dad "Us" row, exactly as the Mum one has (Neil, 27 Nov 2026, Hayward). If only the Mum "Us" row exists, create the Dad one: same `project_id` and `editor_id`, `who` = 'Us', `session_type` = '1hr Ch', `status` = 'to_edit', `session_at`, `deadline_on` if given, and the briefing link in `notes`. This is the one case where you create a row without asking. Never reuse the Mum row for the Dad session.
+
+For any other missing row, don't create one blind: tell Neil so he can
 check the family and session naming. If the row's `session_at` is a different
 day from the actual recording, update the row anyway and flag the mismatch in
 Step 7. If the family has no `projects` row at all, tell Neil and point to the
