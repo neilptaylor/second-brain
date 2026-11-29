@@ -3,6 +3,7 @@ name: editor-briefing
 description: "Creates an Editor Briefing doc for a client editing session at Me & My Old Man, links it to the Drive editing folder and the matching recording (Riverside or Zoom), reformats the raw transcript into a clean Google Doc and .md file, proposes chapter titles from the transcript (fixed formula for a Child Briefing or Wrap Up, 3-4 house-style options for a Parent Session), fills in the music track for each chapter and logs each selected track against its chapter in the music tracking sheet, moves the session's status on in the Supabase production record, and drafts the Gmail handoff to the assigned editor. Also handles interviewer prep: after the last child in a family is recorded, it builds an Interview Briefing for the parent's Session 1 from all children's transcripts; after a parent's Session 1, it builds a follow-up briefing for Session 2, and so on for later sessions. Use whenever Neil says \"brief the editor for [family/interviewee] session [n]\", \"create the briefing doc for [name]\", \"set up Ch[x]&[y] briefing\", or names a family + chapters + session number for handing a recording to an editor. Trigger even on terse asks like \"briefing for Jim Kumar S2\" — ask for missing pieces rather than skipping."
 ---
 
+<!-- v1.25 — 2026-11-29: Step 5 Case B (the next-session Interview Briefing) now opens with Where we left off, 3 rewind questions and 3 thought-provoking questions to send the parent in advance, all above the run-down of stories shared. Neil, Rowena Hayward S1. -->
 <!-- v1.24 — 2026-11-27: a multi-child session about Dad (Haywards on Dad) needs its own Dad "Us" row in Supabase edits, like the Mum "Us" row. Create it when missing, copying project, editor and session_type from the Mum row. Neil, Hayward. -->
 <!-- v1.23 — 2026-11-27: Steps 3c (music log), 4 (Supabase row), 4b (hours tracker, business-stats refresh, commit) run automatically on every session briefing, never waiting to be asked; Step 7 reports each one. Neil, Peter Sturgess S2. -->
 <!-- v1.22 — 2026-11-26: a voice note Neil links is for the editor to hear. Link it with "please listen first", never transcribe or paraphrase it into the doc; only his typed commentary becomes bullets. A V1 deadline he gives goes in the Vuk email as "V1 Deadline [day] [date]". Neil, Ann Sturgess S2. -->
@@ -605,11 +606,20 @@ number + 1.
    Interview Briefing already exists for *this* session (read it first so
    you're not repeating ground already flagged — e.g. before writing the S3
    briefing, read the S2 briefing that was used going into this recording)
-   covering, in bullets:
-   - Key stories the parent shared in this session
-   - Where the conversation left off / what was cut short by time
-   - 3 suggested "rewind" questions — things to circle back to that deserve
-     more depth
+   covering, in this order (Neil, 29 Nov 2026, Rowena Hayward S2). The first
+   three sit at the very top, above the run-down of stories:
+   - **Where we left off** / what was cut short by time, anything Neil
+     parked or left with them, and any photos or items they promised to send
+   - **3 suggested "rewind" questions** — things to circle back to that
+     deserve more depth, grounded in a moment from the transcript
+   - **3 thought-provoking questions to send in advance** — written for this
+     speaker from what they shared in the session just recorded (their own
+     phrases, regrets, beliefs, the thing they said they had never reflected
+     on), phrased as questions Neil can paste straight into an email so they
+     can think before the next session. One line on why each suits them.
+   - Then the bullet run-down of **key stories the parent shared** in this
+     session, with transcript timestamps
+   - What the session answered (names, dates confirmed) and what is still open
    - Areas the children flagged interest in (from the original Case A
      briefing, if one exists) that still haven't been reached
 3. Create a Google Doc titled `YYYYMMDD Interview Briefing [Parent Full Name]
