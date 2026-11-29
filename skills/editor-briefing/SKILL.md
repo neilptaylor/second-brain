@@ -4,7 +4,7 @@ description: "Creates an Editor Briefing doc for a client editing session at Me 
 ---
 
 <!-- v1.26 — 2026-11-29: V1 deadline is always asked for and set on the dashboard row with status To edit (Step 4). Next-session Interview Briefing now opens with Where we left off, 10 rewind questions, 10 thought-provoking questions (Parent Reflection Guide + 107 Questions doc as sources), replacing v1.25's 3 and 3. New Step 5c drafts the thank-you email to the parent with the same lists for Neil to trim to 2-3, plus the closing questions before the final parent session (S3 unless /new-client says otherwise). Neil, Rowena Hayward S1. -->
-<!-- v1.26 — 2026-11-29: Step 5 Case B gains the advance email to the parent (about 10 questions in total). S2 questions follow the timeline and gaps in the history; the reflective ones belong to S3, which has Neil's 30 minute reflection. Neil, Rowena Hayward S2. -->
+<!-- v1.27 — 2026-11-29: Step 5c weights the advance questions by session. S2 follows the timeline and gaps in the history; reflective questions belong to S3, which has Neil's 30 minute reflection. Neil kept 5 and 5, so every line must be sendable. Neil, Rowena Hayward S2. -->
 <!-- v1.25 — 2026-11-29: Step 5 Case B (the next-session Interview Briefing) now opens with Where we left off, 3 rewind questions and 3 thought-provoking questions to send the parent in advance, all above the run-down of stories shared. Neil, Rowena Hayward S1. -->
 <!-- v1.24 — 2026-11-27: a multi-child session about Dad (Haywards on Dad) needs its own Dad "Us" row in Supabase edits, like the Mum "Us" row. Create it when missing, copying project, editor and session_type from the Mum row. Neil, Hayward. -->
 <!-- v1.23 — 2026-11-27: Steps 3c (music log), 4 (Supabase row), 4b (hours tracker, business-stats refresh, commit) run automatically on every session briefing, never waiting to be asked; Step 7 reports each one. Neil, Peter Sturgess S2. -->
@@ -655,25 +655,6 @@ number + 1.
    already exist as the S3 folder even without an explicit "S.3" suffix) so
    you don't create a duplicate.
 
-4. **Draft the advance email to the parent** (Gmail draft only, never sent;
-   Neil reviews and prunes it). Neil, 29 Nov 2026, Rowena Hayward S2:
-   - Short thank-you for the session, then "where we left off was" with the
-     year, their age and the key event (flag any year or age you inferred),
-     and where the timeline itself stopped if the conversation jumped ahead.
-   - Say the first question next session will be whether anything has come up
-     since last time.
-   - Then about **10 questions in total**, not 10 plus 10 (Neil sent 5 rewind
-     and 5 to think about): a "Circling back to last time" list from moments
-     in the transcript, and a "Ones to think about" list. Both lists are tied
-     to the speaker's own words and numbered.
-   - **S2: focus on the timeline and gaps in the history** (the years, people
-     and places not yet covered), with only a light touch of reflection.
-     **S3: reflective questions**, because S3 carries Neil's 30 minute
-     reflection where the timeline pauses.
-   - Neil's voice, British, no em dashes, no "no pressure" style disclaimers,
-     "passed away" not "died". Address it to the parent's own email from the
-     Gmail history.
-
 ## Step 5b: Wrap Up session — scan for testimonials, then flag the referral page
 
 If this briefing is for a **Wrap Up session**, it is the final chapter and the moment to gather testimonial material for the family's `/refer-[family]` page. Do the scan yourself, the same turn, once the briefing is done (Neil, 16 Nov 2026). Neil forgets it otherwise.
@@ -717,6 +698,16 @@ The body, in this order:
 4. **10 rewind questions** as an HTML `<ul>`, one question per `<li>`, so Neil
    can delete lines down to 2 or 3.
 5. **10 thought-provoking questions**, same format.
+
+**Weight the questions by the next session** (Neil, 29 Nov 2026, Rowena Hayward
+S2). Neil kept 5 rewind and 5 to think about, not 2 to 3, so every line must be
+sendable as written. For an **S2** email, both lists follow the timeline and the
+gaps in the history: years, people, places and life stages not yet covered, drawn
+from the stage questions in the 107 Questions and Parent Reflection Guide, with
+at most a light touch of reflection. The deep, reflective questions belong to
+**S3**, where Neil always runs a 30 minute reflection and stops moving forward on
+the timeline to take stock. The same weighting applies to the thought-provoking
+questions in the S2 Interview Briefing itself (Step 5 Case B).
 
 **Before the final parent session**, add a third block after the lists, again one
 question per `<li>`, using Neil's exact wording:
