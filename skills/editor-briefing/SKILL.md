@@ -3,6 +3,8 @@ name: editor-briefing
 description: "Creates an Editor Briefing doc for a client editing session at Me & My Old Man, links it to the Drive editing folder and the matching recording (Riverside or Zoom), reformats the raw transcript into a clean Google Doc and .md file, proposes chapter titles from the transcript (fixed formula for a Child Briefing or Wrap Up, 3-4 house-style options for a Parent Session), fills in the music track for each chapter and logs each selected track against its chapter in the music tracking sheet, moves the session's status on in the Supabase production record, and drafts the Gmail handoff to the assigned editor. Also handles interviewer prep: after the last child in a family is recorded, it builds an Interview Briefing for the parent's Session 1 from all children's transcripts; after a parent's Session 1, it builds a follow-up briefing for Session 2, and so on for later sessions. Use whenever Neil says \"brief the editor for [family/interviewee] session [n]\", \"create the briefing doc for [name]\", \"set up Ch[x]&[y] briefing\", or names a family + chapters + session number for handing a recording to an editor. Trigger even on terse asks like \"briefing for Jim Kumar S2\" — ask for missing pieces rather than skipping."
 ---
 
+<!-- v1.29 — 2026-11-29: Final-session emails stay short. Each parent gets one two-page PDF (page 1 their own questions, page 2 the quickfire; 12pt, A4, built from HTML with headless Chrome), both attached to the Gmail draft. The Interview Briefing keeps the full 10 and 10, the one-pagers carry the set Neil has chosen. Neil trims drafts in Gmail, so read the live draft before changing it and make a new draft rather than overwrite his. Neil, Ann and Peter Sturgess S3. -->
+<!-- v1.28 — 2026-11-29: The S3 (final session) Interview Briefing opens with "Still to cover from children", cross-referencing the parent's S1 and S2 transcripts against every recorded child's transcript and homework. Step 5c gains the tone of Neil's sent Rowena email, the 10 and 10 counts confirmed, speaker-fit rules, and the final-session quickfire exception (full set from the child's transcript, family round included). Neil, Peter Sturgess S3. -->
 <!-- v1.26 — 2026-11-29: V1 deadline is always asked for and set on the dashboard row with status To edit (Step 4). Next-session Interview Briefing now opens with Where we left off, 10 rewind questions, 10 thought-provoking questions (Parent Reflection Guide + 107 Questions doc as sources), replacing v1.25's 3 and 3. New Step 5c drafts the thank-you email to the parent with the same lists for Neil to trim to 2-3, plus the closing questions before the final parent session (S3 unless /new-client says otherwise). Neil, Rowena Hayward S1. -->
 <!-- v1.27 — 2026-11-29: Step 5c weights the advance questions by session. S2 follows the timeline and gaps in the history; reflective questions belong to S3, which has Neil's 30 minute reflection. Neil kept 5 and 5, so every line must be sendable. Neil, Rowena Hayward S2. -->
 <!-- v1.25 — 2026-11-29: Step 5 Case B (the next-session Interview Briefing) now opens with Where we left off, 3 rewind questions and 3 thought-provoking questions to send the parent in advance, all above the run-down of stories shared. Neil, Rowena Hayward S1. -->
@@ -653,7 +655,30 @@ number + 1.
    that folder now if it doesn't exist yet, checking first whether it already
    exists under a name you haven't matched yet (e.g. `Ch7 & 8 [Name]` might
    already exist as the S3 folder even without an explicit "S.3" suffix) so
-   you don't create a duplicate.
+   you don't create a duplicate. If an earlier briefing for the same session
+   already exists, build a "v2" and retitle the old one "SUPERSEDED by S3 v2: ..."
+   rather than overwriting it.
+
+**For the final session (S3 unless the plan says otherwise), add a first section
+above "Where we left off": "Still to cover from children"** (Neil, 29 Nov 2026,
+Peter Sturgess S3). Re-read this parent's S1 and S2 transcripts in full, then
+every recorded child's transcript about this parent (the Dad or Mum sessions) and
+their homework, and cross-reference them. List each child's wish or claim, tagged
+with the child who said it and in their own words, under three headings: **Not
+asked yet**, **Asked, still thin** (give the S1 or S2 timestamp where it was
+asked and say what was missing) and **Covered, leave alone**. Say which children
+have not been recorded, so Neil knows the list is partial. Never mark something
+as covered without finding it in the transcript.
+
+**Fit the questions to the speaker** (Neil, 29 Nov 2026). The aim is that the
+child feels Neil has personalised the experience to their parent's needs and
+capabilities. For a parent who answers in short concrete lines or whose memory is
+patchy (Peter), rewind questions are single clear scenes taken from what he did
+not answer in detail and what the child wanted to know, and the thought-provoking
+set is replaced by 3 simple big themes (best decision and any regret, advice for
+the grandchildren, faith or what matters). For a reflective parent (Ann), the
+thought-provoking questions are more insightful and tied to her own phrases.
+Neil states which fits each parent; if he has not, ask.
 
 ## Step 5b: Wrap Up session — scan for testimonials, then flag the referral page
 
@@ -725,6 +750,71 @@ the family's `2hr Parent` rows in Supabase for how many parent sessions that
 person has, and treat the last one as final. After a parent S1, the email is for
 S2 and carries no closing questions. After the second-to-last session, the
 email carries them.
+
+**Counts (Neil, 29 Nov 2026):** 10 rewind and 10 thought-provoking, as written
+above. Neil trims in Gmail, so every line must be sendable as written. For a
+parent on the simple fit (see Step 5 Case B), 10 rewind and 3 big themes.
+
+**Tone of the email, taken from Neil's sent Rowena S1 email (29 Nov 2026).**
+Check every draft against these:
+- Open with thanks and one concrete moment ("it was really lovely to hold the
+  space for you"), then straight into where we left off.
+- Where we left off is a scene, not a summary: the year, their age, a vivid small
+  detail ("Dan was a baby holding his breath the morning Richard went back to
+  work, and your mum said she'd be over in half an hour"), then where the story
+  sits in order.
+- The "first thing I'll ask" line names the kind of thing that might have come
+  up: "A name, a smell, something that popped into your head over the weekend."
+- Plain italic headings ("Circling back to last time", "Ones to think about"),
+  numbered lists, and "Here are the questions I might ask, so you can mull them
+  over."
+- Rewind questions quote their own words back and name a moment ("You told me
+  you were an awful girl because you didn't want to share her. What did awful
+  look like?"). Ask who, where, what was said, what it felt like. Chase anything
+  Neil left with them last time ("Last time I left a question with you...").
+- Reflective questions use the guide's or 107 Questions' words where they fit
+  ("Can you think of a moment when your childhood finished?") and are otherwise
+  tailored with a concrete scene ("If she walked into your kitchen today, what
+  would you tell her, and what would you ask her?").
+- Short sign-off ("See you tomorrow, Neil"), no recap, no em dashes.
+These were read from the sent email only, not compared against the draft, so
+refine them when Neil next changes a draft.
+
+**Two-pagers keep the email short** (Neil, 29 Nov 2026, Ann and Peter Sturgess
+S3). For a final-session email, build one two-page PDF per parent (page 1 their
+own questions, page 2 the quickfire), attach both to the Gmail draft, and
+keep the email body to the opening, a line saying the pages are attached and the
+sign-off. Rules:
+- The Interview Briefing keeps the full 10 and 10 (or 10 and 3). The one-pagers
+  carry the set Neil has chosen, which is usually shorter (Peter ended on 4 rewind
+  and 3 themes, Ann on 7 and 3). If he has not chosen, ask.
+- Read the live Gmail draft before building anything: Neil edits it (he changed
+  names to "Dad/Peter", trimmed lists, dropped Top Trumps and the parents
+  question from the quickfire). Use his wording. Never overwrite his draft; create
+  a new draft and say which one is old.
+- Build as HTML with the MMOM look (Lora headings, DM Sans body, terracotta
+  accents, white background so it prints), A4, 12pt for the parent pages so an
+  older reader can print it easily, render with headless Chrome
+  (`--headless=new --no-pdf-header-footer --print-to-pdf`), confirm each is exactly
+  two pages and look at them, then attach with the file reference (sha256 and path). Keep the house-on-fire question in the quickfire (Neil, 29 Nov 2026).
+  Source files live in `scratch/[family]-s3-one-pagers/`.
+- For the parent's own S3 briefing, re-read that parent's S1 and S2 transcripts
+  and the child's session about them (for Ann, Henry's Mum session), and check
+  every detail you quote back to them (a place, a date, a phrase) against the
+  transcript before it goes on a page they will read.
+
+**Final-session exception: share the full quickfire** (Neil, 29 Nov 2026, Peter
+and Ann Sturgess). When Neil asks, put the whole quickfire round the child did into
+the email, so the parents can ponder it first. Take it from the child's
+transcript, never from memory, and check every question against it: food and
+drink, sports and entertainment, happy place, house on fire, Top Trumps, the
+family round (the core family members: driving rank, most likely to get lost,
+break something, fall asleep in a film, cheat at a board game, band name and
+instruments) only if that child session had one, dinner guests ("dead or alive",
+Neil's own wording), what they learned from their parent, and the billboard. Turn
+"your dad" into "you". Note in the doc any question whose answer is missing from
+the transcript. Address the email to whoever Neil names (here Ann and Henry, not
+Peter), and use his dictated opening where he gives one.
 
 ## Step 6: Draft the Gmail handoff to the assigned editor
 
