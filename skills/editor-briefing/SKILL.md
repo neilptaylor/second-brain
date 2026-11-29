@@ -3,6 +3,8 @@ name: editor-briefing
 description: "Creates an Editor Briefing doc for a client editing session at Me & My Old Man, links it to the Drive editing folder and the matching recording (Riverside or Zoom), reformats the raw transcript into a clean Google Doc and .md file, proposes chapter titles from the transcript (fixed formula for a Child Briefing or Wrap Up, 3-4 house-style options for a Parent Session), fills in the music track for each chapter and logs each selected track against its chapter in the music tracking sheet, moves the session's status on in the Supabase production record, and drafts the Gmail handoff to the assigned editor. Also handles interviewer prep: after the last child in a family is recorded, it builds an Interview Briefing for the parent's Session 1 from all children's transcripts; after a parent's Session 1, it builds a follow-up briefing for Session 2, and so on for later sessions. Use whenever Neil says \"brief the editor for [family/interviewee] session [n]\", \"create the briefing doc for [name]\", \"set up Ch[x]&[y] briefing\", or names a family + chapters + session number for handing a recording to an editor. Trigger even on terse asks like \"briefing for Jim Kumar S2\" — ask for missing pieces rather than skipping."
 ---
 
+<!-- v1.26 — 2026-11-29: V1 deadline is always asked for and set on the dashboard row with status To edit (Step 4). Next-session Interview Briefing now opens with Where we left off, 10 rewind questions, 10 thought-provoking questions (Parent Reflection Guide + 107 Questions doc as sources), replacing v1.25's 3 and 3. New Step 5c drafts the thank-you email to the parent with the same lists for Neil to trim to 2-3, plus the closing questions before the final parent session (S3 unless /new-client says otherwise). Neil, Rowena Hayward S1. -->
+<!-- v1.26 — 2026-11-29: Step 5 Case B gains the advance email to the parent (about 10 questions in total). S2 questions follow the timeline and gaps in the history; the reflective ones belong to S3, which has Neil's 30 minute reflection. Neil, Rowena Hayward S2. -->
 <!-- v1.25 — 2026-11-29: Step 5 Case B (the next-session Interview Briefing) now opens with Where we left off, 3 rewind questions and 3 thought-provoking questions to send the parent in advance, all above the run-down of stories shared. Neil, Rowena Hayward S1. -->
 <!-- v1.24 — 2026-11-27: a multi-child session about Dad (Haywards on Dad) needs its own Dad "Us" row in Supabase edits, like the Mum "Us" row. Create it when missing, copying project, editor and session_type from the Mum row. Neil, Hayward. -->
 <!-- v1.23 — 2026-11-27: Steps 3c (music log), 4 (Supabase row), 4b (hours tracker, business-stats refresh, commit) run automatically on every session briefing, never waiting to be asked; Step 7 reports each one. Neil, Peter Sturgess S2. -->
@@ -99,6 +101,8 @@ step, in each editor's own established style.
    then refresh business-stats.md
 5. Check whether this triggers an interviewer briefing (last child session, or
    parent S1, S2, S3...) and build it if so
+5c. After a parent session that is not their last, draft the email to the
+   parent with the thank-you, where we left off and the question lists
 6. Draft the Gmail handoff to the assigned editor
 7. Confirm with Neil
 
@@ -117,6 +121,11 @@ Before starting, make sure you have:
    yourself. It's fine to leave a chapter as "TBC" if he doesn't have a pick yet
    — but once he HAS named a track, the link lookup in Step 3 is mandatory, not
    optional (see below).
+
+6. **V1 deadline** (Neil, 29 Nov 2026) — always ask for it if the request does
+   not already give one, before Step 4 and the editor email. Never leave it
+   blank, never default it. It goes on the dashboard row (Step 4) and in the
+   editor email (Step 6).
 
 If any of these are missing, ask — don't invent chapter numbers or dates.
 
@@ -488,15 +497,19 @@ where p.family_name = 'Kumar' and e.who = 'Jim';
 ```
 
 Update, using `update edits set ... where id = '...'`:
-- `status` to `'to_edit'`. Statuses are a list Neil edits on the dashboard
+- `status` to `'to_edit'` (it reads "To edit" in the CRM dashboard's Editor
+  pipeline section). Statuses are a list Neil edits on the dashboard
   (table `field_options`, `field = 'status'`), so check `select value, label
   from field_options where field = 'status'` if unsure. Seeded values: `tbc`,
   `to_schedule`, `to_record`, `to_brief`, `to_edit`, `to_feedback`,
   `complete`, `paid`. A value not in the list is rejected.
 - `editor_id` to the assigned editor's `editors.id` if it is still null.
 - `session_at` to the recording date if it is blank.
-- `deadline_on` to the V1 deadline if Neil gives one for the handoff email.
-  The editor (or Neil) sets `v1_on` when V1 arrives.
+- `deadline_on` to the V1 deadline. This is always set (Neil, 29 Nov 2026):
+  if he has not given one, ask him before updating the row, do not skip the
+  field. The editor (or Neil) sets `v1_on` when V1 arrives.
+- Read the row back and confirm `status = 'to_edit'` and `deadline_on` match,
+  so the Editor pipeline shows "To edit" with the V1 date. Quote both in Step 7.
 - Put the briefing doc link in `notes` so the editor can find it from their
   own view, keeping anything already there.
 
@@ -606,17 +619,30 @@ number + 1.
    Interview Briefing already exists for *this* session (read it first so
    you're not repeating ground already flagged — e.g. before writing the S3
    briefing, read the S2 briefing that was used going into this recording)
-   covering, in this order (Neil, 29 Nov 2026, Rowena Hayward S2). The first
-   three sit at the very top, above the run-down of stories:
-   - **Where we left off** / what was cut short by time, anything Neil
-     parked or left with them, and any photos or items they promised to send
-   - **3 suggested "rewind" questions** — things to circle back to that
-     deserve more depth, grounded in a moment from the transcript
-   - **3 thought-provoking questions to send in advance** — written for this
-     speaker from what they shared in the session just recorded (their own
-     phrases, regrets, beliefs, the thing they said they had never reflected
-     on), phrased as questions Neil can paste straight into an email so they
-     can think before the next session. One line on why each suits them.
+   covering, in this order (Neil, 29 Nov 2026, Rowena Hayward S1). The first
+   three sit at the very top of the doc, as numbered sections, above the
+   run-down of stories. This replaces the earlier 3 and 3:
+   1. **Where we left off** / what was cut short by time, anything Neil
+      parked or left with them, and any photos or items they promised to send.
+      Name the year, their age and the key event they had just shared or were
+      about to share, so the email in Step 5c can quote it.
+   2. **10 "rewind" questions**: things to circle back to that deserve more
+      depth, each grounded in a moment from the transcript (with timestamp).
+   3. **10 thought-provoking questions**, written for this speaker from what
+      they shared in the session just recorded (their own phrases, regrets,
+      beliefs, the thing they said they had never reflected on). Work from
+      two sources, read both every time: the Parent Reflection Guide
+      (`skills/onboarding-complete/assets/guides/parent-guide.html`, especially
+      stages 08 to 10: work and later life, who you are, the big themes) and
+      the 107 Questions document (Drive file
+      `1np5oBCvEOEIYZvy3w4hCmhP3znC1kOMb`, especially "Big Philosophies,
+      Dreams & Regrets" and "Perspectives, Love & The Big Questions").
+      Adapt, never copy a guide question cold: each must be tied to something
+      this person said, and phrased as an invitation to tell a story, not a
+      yes/no. Do not repeat the closing questions Step 5c adds before the final
+      session (ingredients of a good life, what they have learnt for their
+      kids and grandkids, dinner guests, billboard). One line on why each
+      suits them.
    - Then the bullet run-down of **key stories the parent shared** in this
      session, with transcript timestamps
    - What the session answered (names, dates confirmed) and what is still open
@@ -628,6 +654,25 @@ number + 1.
    exists under a name you haven't matched yet (e.g. `Ch7 & 8 [Name]` might
    already exist as the S3 folder even without an explicit "S.3" suffix) so
    you don't create a duplicate.
+
+4. **Draft the advance email to the parent** (Gmail draft only, never sent;
+   Neil reviews and prunes it). Neil, 29 Nov 2026, Rowena Hayward S2:
+   - Short thank-you for the session, then "where we left off was" with the
+     year, their age and the key event (flag any year or age you inferred),
+     and where the timeline itself stopped if the conversation jumped ahead.
+   - Say the first question next session will be whether anything has come up
+     since last time.
+   - Then about **10 questions in total**, not 10 plus 10 (Neil sent 5 rewind
+     and 5 to think about): a "Circling back to last time" list from moments
+     in the transcript, and a "Ones to think about" list. Both lists are tied
+     to the speaker's own words and numbered.
+   - **S2: focus on the timeline and gaps in the history** (the years, people
+     and places not yet covered), with only a light touch of reflection.
+     **S3: reflective questions**, because S3 carries Neil's 30 minute
+     reflection where the timeline pauses.
+   - Neil's voice, British, no em dashes, no "no pressure" style disclaimers,
+     "passed away" not "died". Address it to the parent's own email from the
+     Gmail history.
 
 ## Step 5b: Wrap Up session — scan for testimonials, then flag the referral page
 
@@ -649,6 +694,47 @@ Say plainly when nothing stands out as audio or video (the Tilletts had none) an
 
 Then flag the next step in your Step 7 report, e.g. "Pull quotes are in the refer-griffiths deck. Run client-handover next to build the /refer-griffiths page." Skip all of this for a Child Briefing or Parent Session.
 
+## Step 5c: Draft the email to the parent (Case B only)
+
+Runs whenever Step 5 Case B built a next-session briefing (Neil, 29 Nov 2026,
+Rowena Hayward S1). It is a menu for Neil, not the final email: he reviews it in
+Gmail and keeps only 2 to 3 questions before sending. No follow-up email is
+needed, since this is a thank-you, not outreach.
+
+Read `knowledge/voice/EMAIL_VOICE_Neil_Taylor.md` and
+`knowledge/voice/VOICE_PROFILE_Neil_Taylor.md` first. Gmail draft only, never
+sent, built as `htmlBody` (see Step 6 for the HTML rules). To: the parent's
+address, found from the onboarding thread or past Gmail threads with them; if
+you cannot find it, leave To blank and say so in Step 7. Never guess it.
+
+The body, in this order:
+1. A short, warm thank you for the session, with one concrete moment from it
+   (a name, a story), not a generic line.
+2. **Where we left off**: the year, their age and the key event that happened or
+   the one they were about to share (taken from section 1 of the briefing).
+3. One sentence saying the first question next time will be whether anything
+   has come up for them since the last session.
+4. **10 rewind questions** as an HTML `<ul>`, one question per `<li>`, so Neil
+   can delete lines down to 2 or 3.
+5. **10 thought-provoking questions**, same format.
+
+**Before the final parent session**, add a third block after the lists, again one
+question per `<li>`, using Neil's exact wording:
+- What do you believe to be the ingredients to a good life?
+- What have you learnt about life that you'd like your kids and grandkids to know?
+- You're hosting a dinner, you need to invite 3 dinner guests from any moment in
+  time, dead or alive, preferably not family or friends, who would you like to
+  invite?
+- If the billboard in Piccadilly Circus was yours for the day, what message would
+  you write for the world to see?
+
+The final parent session is S3 unless the family's plan says otherwise: Neil
+sets a different number at the start of the project in `new-client`, so check
+the family's `2hr Parent` rows in Supabase for how many parent sessions that
+person has, and treat the last one as final. After a parent S1, the email is for
+S2 and carries no closing questions. After the second-to-last session, the
+email carries them.
+
 ## Step 6: Draft the Gmail handoff to the assigned editor
 
 This step always runs — don't ask Neil first, just draft it and mention it in
@@ -665,7 +751,8 @@ updated in Step 4.
    the address by checking it against actual past briefing threads to that
    exact address before using it.
 2. Follow that editor's saved style exactly, including whether a rate and/or
-   deadline should be quoted. Link the Step 2 briefing doc using "here" or
+   deadline should be quoted. The V1 deadline from Step 4 always goes in as
+   "V1 Deadline [day] [date]". Link the Step 2 briefing doc using "here" or
    "is here" as the link text, matching Neil's established pattern — don't
    restate the full briefing content in the email body.
 3. **All editor rates are always quoted in GBP (£) — never USD, and never any
@@ -699,8 +786,10 @@ updated in Step 4.
 Summarize what was created/updated: the doc link, the Drive folder link, the
 transcript Google Doc + .md links, whether the recording link needs to be
 added by hand (Riverside without Chrome access), the music tracks used (or
-left TBC), the status change in Supabase (and any date/naming mismatch flagged),
-the Gmail draft created (recipient + subject), and — if applicable — the
+left TBC), the status change in Supabase ("To edit" plus the V1 deadline date,
+and any date/naming mismatch flagged), the Gmail draft created for the editor
+(recipient + subject), the Gmail draft to the parent from Step 5c if one was
+built (recipient, and whether it carries the closing questions), and — if applicable — the
 interviewer briefing you built (or the mismatch you flagged, or that Neil
 asked to hold it back), and — if this was a Wrap Up session — the referral-landing-page
 flag from Step 5b. Keep this short — a few lines, not a report.
