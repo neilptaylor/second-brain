@@ -12,6 +12,7 @@
 | Christmas 2026 offer | `knowledge/offer/christmas-2026-offer.md` | Who gets what, 23 December deadline, referral rules |
 | Lessons | `knowledge/lessons.md` | Every correction Neil has made, logged as rules |
 | Systems | `knowledge/systems-map.md` | Which tool connects to what |
+| Sales funnel tracking | `knowledge/sales-funnel-tracking.md` | Discovery, sales call and win definitions, /call-done, dashboard numbers |
 | Skills | `skills/` | 23 skills: content, sales, delivery, ops |
 | Automations | `workflows/scheduled-tasks/` | 22 scheduled tasks |
 
