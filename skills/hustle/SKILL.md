@@ -2,6 +2,7 @@
 name: hustle
 description: "Neil's one skill for every follow-up he owes, in two halves. SALES / LEAD GEN (prospects in the Supabase CRM, the chase ladder, LinkedIn Asking Engine DMs, calls, proposals, lapsed re-opens) and NETWORK (referrals, clients' testimonials and referral pages, PR and press, partnerships, collabs, events, old-pals replies, connectors). Runs a cross-source sweep of Supabase, Gmail, Trello and Calendar, then returns who needs what, what stage they are at and a draft. Invoke with 'hustle' or '/follow-ups'. Also use for 'who's due', 'run the pipeline', 'follow-ups today', 'what's outstanding', 'cleanse the list', 'who's gone quiet', 'what do I send', 'chase [name]', 'nudge', 'park it', 'go/no-go', 're-open [lead]', 'referral ask', 'thank you email', 'welcome email for [new client]', 'WhatsApp voice note for', 'LinkedIn outreach', 'today's five', 'PR chase', 'pitch [journalist/outlet]', 'events I should apply to', 'chase [organiser]', or any DM, pitch or press message. Replaces the old follow-up and sales-hustle skills."
 ---
+<!-- v2.19 — 2026-11-30: bank screenshots go to weekly_snapshots as cash in bank; "X is lapsed" closes the deal, action and card with no exit message; when Neil has moved a card to Done This Week, the next step gets a new card (Neil). -->
 <!-- v2.18 — 2026-11-30: sweep starts the Calendar step with private.calls_awaiting_outcome, Calendly bookings also go to log_call_booking, sales.md no longer ticks held flags for booked calls (Neil). -->
 <!-- v2.17 — 2026-11-30: held calls are logged through private.log_call_done into the calls log (the dashboard's source for discovery and sales counts); Won means the deposit is collected, a yes alone is agreed; after a call Neil uses /call-done (Neil). -->
 <!-- v2.16 — 2026-11-25: any draft that carries a tracked link shows the full URL inline, never a tracker row reference like "[S18]"; a link the person can't see gets replaced by one grabbed by hand (Neil, Zoe). -->
@@ -148,6 +149,12 @@ Log the touch and write the NEXT step, dated: touch 2 three to four days later, 
 Never write Airtable.
 
 Every parked Sales lead also gets a Google Calendar reminder at 9am on its date, with the drafted message in the description.
+
+## Cash, lapses and done cards (Neil, 30 Nov 2026)
+
+- **Bank screenshots are cash in bank.** When Neil shares Revolut (or any bank) balances, add them up and write this week's Monday row in `weekly_snapshots`: `cash_in_bank_pence`, and in `extra` the source and each account (`cash_source`, `main_gbp_pence`, `savings_pence`). Upsert on `week_start`, never overwrite another week. The dashboard's top tile reads the newest row and says where it came from. Xero's bank feed has shown the same figure for weeks at a time, so his screenshot beats it.
+- **"X is lapsed" means do it, now, no exit message.** In one transaction: log any shared messages verbatim first, set `deals.stage = 'lapsed'`, `contacts.temperature = 'Lapsed'`, close the open action (`status 'done'`, `trello_card_id = null`), and move the card to "Done This Week" with a one-line comment ("Lapsed 30 Nov (Neil). No exit message."). Only draft an exit message if Neil asks for one. They go on the 4 to 6 week drip from then.
+- **Cards Neil has moved to Done This Week stay there.** It means he has acted on them. The next step gets a new card on Lead Gen (or Backlog), labelled "Lead Gen & Sales", and the new card id goes on the new action. Still one open card per person.
 
 ## Never
 

@@ -13,7 +13,7 @@ How discovery calls, sales calls and wins are counted, where the numbers live, a
 
 - **Supabase `calls`**: one row per prospect call. Type, status (booked, held, cancelled, no_show), date, outcome, next step, Fathom link. A trigger keeps `deals.discovery_on` and `sales_call_on` in step.
 - **`private.sales_kpis()`**: every number on the dashboard's Sales funnel row and monthly chart.
-- **Dashboard:** https://mmom-crm.meandmyoldman.workers.dev, the Sales funnel section at the top.
+- **Dashboard:** https://mmom-crm.meandmyoldman.workers.dev. Since 30 Nov 2026 the top row is the numbers that run the business: Cash in bank (newest `weekly_snapshots` row, Xero or Neil's bank screenshots), Cash in this month, Owed, Live leads, Show rate (calls since 1 Sep held out of held, no-show and cancelled), Close rate (sales call to deposit) and Average sale (won this year with a value). The Sales funnel section sits under it, then one Funnel (Awareness, Consideration, Intent over 28 days, then Subscriber to sale, bars to scale). Double-click any number to open the rows behind it, read live from `calls`, `deals`, `payments`, `invoices`, `weekly_snapshots` and `contacts`.
 
 ## The flow
 
