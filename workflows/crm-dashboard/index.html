@@ -242,7 +242,7 @@ button.linkish{border:0;background:none;padding:0 0 0 4px;color:var(--accent);te
   <section id="convsec">
     <h2>Sales conversion</h2>
     <div class="stats" id="conv-stats"></div>
-    <p class="sub">One row per discovery call. Changes here update the lead, and the numbers above follow.</p>
+    <p class="sub">One row per family with a discovery call, read-only. To change a call, use /call-done in Claude Code.</p>
     <div class="scroll" style="max-height:560px;overflow-y:auto"><table id="conv"><thead id="chead"></thead><tbody id="cbody"></tbody></table></div>
     <div id="conv-msg" class="sub" style="min-height:1.4em;margin-top:8px"></div>
   </section>
@@ -1035,32 +1035,19 @@ function renderConv() {
   const calls = dealRows.filter(d => d.discovery_call).sort((a, b) => (a.discovery_on || "9").localeCompare(b.discovery_on || "9"));
   const stat = (label, from) => {
     const set = calls.filter(d => d.discovery_on && d.discovery_on >= from);
-    const disc = set.length, sales = set.filter(d => d.sales_call).length, won = set.filter(d => d.stage === "won").length, lost = set.filter(d => OUTCOME(d) === "lost").length;
+    const disc = set.length, sales = set.filter(d => d.sales_call).length, won = set.filter(d => d.won_on).length, lost = set.filter(d => OUTCOME(d) === "lost").length;
     return `<div class="stat"><h3>${label}</h3><div><span>Discovery calls</span><b>${disc}</b></div><div><span>Sales calls</span><b>${sales}</b></div><div><span>Discovery to sales call</span><b>${pc(sales, disc)}</b></div><div><span>Won</span><b>${won}</b></div><div><span>Lost</span><b>${lost}</b></div><div><span>Closed from discovery</span><b>${pc(won, disc)}</b></div><div><span>Closed from sales call</span><b>${pc(won, sales)}</b></div></div>`;
   };
   $("conv-stats").innerHTML = stat("Since Nov-25", "2025-11-01") + stat("Since Aug-26", "2026-08-01");
-  $("chead").innerHTML = `<tr><th class="num">#</th><th>Discovery</th><th>Last</th><th>First</th><th>Sales call</th><th>Outcome</th><th class="num">Value £</th></tr>`;
-  $("cbody").innerHTML = calls.map((d, i) => `<tr data-id="${d.id}"><td class="num">${i + 1}</td>
-    <td><input class="w-date" data-cf="discovery_on" value="${d.discovery_on ? fmtD(d.discovery_on) + (d.discovery_on < today.slice(0, 4) + "-01-01" ? "-" + d.discovery_on.slice(2, 4) : "") : ""}" placeholder="–"></td>
+  /* Read-only since 30 Nov 2026: calls are logged in the calls table (/call-done, Calendly, Fathom), so edits here would bypass it. */
+  $("chead").innerHTML = `<tr><th class="num">#</th><th>Discovery</th><th>Last</th><th>First</th><th>Sales call</th><th>Outcome</th><th>Won (deposit)</th><th class="num">Value £</th></tr>`;
+  const dt = (v) => v ? fmtD(v) + (v < today.slice(0, 4) + "-01-01" ? "-" + v.slice(2, 4) : "") : "";
+  const outc = (d) => d.won_on ? "Won" : OUTCOME(d) === "lost" ? "Lost" : ["lapsed","closed"].includes(d.stage) ? "Lapsed" : "Open";
+  $("cbody").innerHTML = calls.map((d, i) => `<tr><td class="num">${i + 1}</td><td>${dt(d.discovery_on) || "–"}</td>
     <td><strong>${esc(d.contact?.last_name)}</strong></td><td>${esc(d.contact?.first_name)}</td>
-    <td><input type="checkbox" data-cf="sales_call"${d.sales_call ? " checked" : ""}></td>
-    <td><select data-cf="outcome">${[["open","Open"],["won","Won"],["lost","Lost"]].map(([k, t]) => opt(k, t, OUTCOME(d) === k)).join("")}</select></td>
-    <td class="num"><input class="w-val" data-cf="value" value="${d.value_pence ? Math.round(d.value_pence / 100) : ""}"></td></tr>`).join("");
+    <td>${d.sales_call ? (dt(d.sales_call_on) || "yes, date unknown") : ""}</td><td>${outc(d)}</td><td>${dt(d.won_on)}</td>
+    <td class="num">${d.value_pence ? Math.round(d.value_pence / 100).toLocaleString("en-GB") : ""}</td></tr>`).join("");
 }
-$("conv").addEventListener("change", async (ev) => {
-  const el = ev.target, f = el.dataset.cf, tr = el.closest("tbody tr");
-  if (!f || !tr) return;
-  const d = dealRows.find(x => x.id === tr.dataset.id);
-  let patch;
-  if (f === "discovery_on") { const v = parseD(el.value); if (v === undefined) { $("conv-msg").textContent = "Date like 14-Dec, or 14/12/25 for last year."; return; } patch = { discovery_on: v, discovery_call: true }; }
-  else if (f === "sales_call") patch = { sales_call: el.checked };
-  else if (f === "value") { const n = Number(el.value.replace(/[£,\s]/g, "")); patch = { value_pence: el.value.trim() === "" ? null : Math.round(n * 100) }; if (Number.isNaN(n)) { $("conv-msg").textContent = "A number, please."; return; } }
-  else if (f === "outcome") patch = el.value === "won" ? { stage: "won", won_on: d.won_on || today, lost_on: null } : el.value === "lost" ? { stage: "lost", lost_on: today } : { stage: d.sales_call ? "sales_call" : "discovery", won_on: null, lost_on: null };
-  const { error } = await db.from("deals").update(patch).eq("id", d.id);
-  $("conv-msg").textContent = error ? "Couldn't save: " + error.message : "Saved.";
-  if (error) return;
-  Object.assign(d, patch); renderConv();
-});
 
 db.auth.onAuthStateChange(() => {});
 show();
