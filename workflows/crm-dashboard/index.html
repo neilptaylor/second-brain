@@ -179,6 +179,7 @@ button.linkish{border:0;background:none;padding:0 0 0 4px;color:var(--accent);te
   <section id="salessec">
     <h2>Sales funnel <span class="sub" style="font-weight:400">calls from Calendly, Fathom and /call-done. Won is the date the deposit lands</span></h2>
     <div class="kpis" id="salekpis"></div>
+    <div id="awaiting" class="sub" style="margin:-6px 0 14px"></div>
     <h3 style="margin:6px 0 18px;font-family:Lora,serif;font-weight:500">By month since September</h3>
     <div class="mchart" id="mchart"></div>
     <div class="legend"><span style="--c:var(--muted)">Discovery calls</span><span style="--c:var(--accent)">Sales calls</span><span style="--c:var(--good)">Won</span></div>
@@ -412,6 +413,8 @@ function renderSales(k) {
     tile("Sales call to won", pct(cs), `since 1 Sep · ${cs.won} of ${cs.calls} · ${cs.open} still open`),
     `<div class="kpi wonbox"><div class="label">Won</div>${wrow("This year", w.year)}${wrow("Quarter", w.quarter)}${wrow("Month", w.month)}<div class="note" style="margin-top:6px">${agreed ? "Agreed, awaiting deposit: " + agreed : "No one waiting on a deposit"}</div></div>`
   ].join("");
+  const aw = k.awaiting || [];
+  $("awaiting").innerHTML = aw.length ? `<span class="pill flag">Waiting for /call-done</span> ` + aw.map(a => `${esc(a.name)} (${a.type === "discovery" ? "discovery" : "sales"}, ${short(a.at.slice(0, 10))})`).join(", ") : "";
   const rows = k.monthly || [];
   const max = Math.max(1, ...rows.flatMap(r => [r.dc, r.sc, r.won]));
   const bar = (cls, v, t) => `<div class="b ${cls}" style="height:${Math.round(130 * v / max)}px" title="${t}: ${v}"><i>${v}</i></div>`;

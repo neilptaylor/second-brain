@@ -2,6 +2,7 @@
 name: proposal
 description: Generates a personalised Me & My Old Man sales proposal HTML file for a named prospective client. ALWAYS use this skill when Neil types /proposal followed by any client name, or asks to "create a proposal for", "write a proposal for", "build a deck for", or "generate a proposal for" any person. The skill reads the client's Fathom sales call transcript from Google Drive, the current offer ladder (options A to D, see knowledge/offer/pricing.md), and the latest testimonials, then produces a complete branded 6–12 slide HTML deck in the MMOM light design system. One command → finished proposal file, ready to open in browser and print to PDF.
 ---
+<!-- v1.8 — 2026-11-30: Step 5 sets the deal to Proposal with its value in Supabase once sent, follow-up via hustle (sales funnel tracking). -->
 <!-- v1.7 — 2026-11-04: Snapshot copy must read knowledge/voice/VOC_Snapshot.md first (Neil). -->
 <!-- v1.6 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.5 — 2026-07-23: Gold→Bronze→Silver anchor ordering; single-price separate-interview model replaces dual options; full standalone value table required for all three tiers, not just the recommended one; bonuses+guarantee merged into one dedicated closing slide; added one-week booking urgency discount. Lessons from Sam Tillett proposal V2→V3 rebuild. -->
@@ -13,6 +14,8 @@ description: Generates a personalised Me & My Old Man sales proposal HTML file f
 
 <!-- v3.1 — 2026-09-29: Snapshot taken out of proposals entirely, per Neil. It is offered at handover (referral reward) and via the Past Clients drip, never on a deck. -->
 
+<!-- v4.4 — 2026-11-10: agnostic deck rules: price range starts at A £2,400; memento tiles labelled with count and type; what you get / what you really get; why bullets upbeat. -->
+<!-- v4.3 — 2026-11-10: re-check every number in an existing deck against the tracker before editing; why-slide quotes sit apart from bullets. -->
 <!-- v4.2 — 2026-11-10: one house-template section (Petts V4): slides 5 to 8 four-stage build, slide 9, bonuses policy from the decision paper, next steps, PDF check. Replaces the Petts V2 to V4 rule blocks. -->
 <!-- v4.1 — 2026-11-10: Prepare / Share / Listen / Reflect stage labels on every approach slide; no over-arrow; options row says "A bonus, shown on the next page". -->
 <!-- v4.0 — 2026-11-10: bonuses not extras (Mementos and grandchildren never priced, V10.14 D prices); over-arrow stops on the core's top edge; Listen back stage between core and wrap-up; Mementos as the bonus slide; next steps four lines. -->
@@ -78,6 +81,11 @@ Slides:
 
 - **Four steps at most, one short sub-line each, no quotes on the slide.**
 - **Families, hours, countries:** open the Total Hours tracker every time and use its Total row (379.5 on 10 Nov 2026, so "375+"). Never reuse a figure from an earlier deck or `business-stats.md`.
+- **Editing an existing deck (master or client):** before changing anything, find every families, hours and countries figure already in it and replace it from today's tracker Total row. Old decks carry stale numbers (the discovery master said 400+ hours on 10 Nov 2026, tracker said 379.5).
+- **Why slide:** short bullets on the left, quotes on the right in their own column, never a quote inside a bullet. One "Imagine..." line at most.
+- **Agnostic (discovery) deck pricing:** one slide, a range from the lowest one-parent LIST (A, no children interviewed) to the highest (D, four children separately), per `pricing.md`. Left side: "What you get" (a professionally produced audio documentary of your parents' lives, their stories in their voices, forever) then "What you really get" (feeling closer to the people you love in 12 weeks than you have in 12 years).
+- **Why slide tone:** celebration and connection now, never "while they're still here". Two-line bullets get the dot centred vertically and even padding above and below the rule.
+- **Mementos slide:** each tile carries its count and type above it ("1 montage", "3 waveform"), so nobody has to guess which example is which. No unlabelled extra tiles.
 - **PDF:** print each slide as a 1920x1080 flex column, render every page to an image and check it before sending; check the HTML's div tags balance per slide, or later slides run together.
 
 ## Rules from the Raf Gomes V3 (2026-10-30)
@@ -455,6 +463,8 @@ Build a single self-contained HTML file:
 [matched_client_folder]/[YYYYMMDD] [FirstName LastName] Proposal.html
 ```
 where YYYYMMDD = today's date.
+
+**Update the CRM (since 30 Nov 2026, feeds the dashboard):** once Neil says the proposal has gone, set the deal to Proposal: `update deals set stage = 'proposal', value_pence = <quoted price in pence> where id = '<deal id>'`. Then hand the follow-up to `hustle` (one Trello card, the action, the Gmail follow-up draft). If `/call-done` already logged `proposal_sent`, only the value needs setting. Never mark Won here: Won is the deposit landing.
 
 **Output this private note in the conversation (not in the HTML):**
 

@@ -22,7 +22,7 @@ How discovery calls, sales calls and wins are counted, where the numbers live, a
 | A call is booked in Calendly | `discovery-session-crm-logger` logs it as a booked call (discovery or sales), creates or updates the lead, and makes the Sales Call Drive folder | Automatic, daily |
 | Neil comes off a call | He types `/call-done [name] [outcome] [next step]`, for example `/call-done Dedman sales, proposal, deck Thursday` | Neil, ten seconds |
 | Straight after | `call-done` marks the call held and moves the deal. It files the Fathom summary and transcript, then sets the follow-up through hustle: Trello card, Supabase action, Gmail draft and follow-up, booking link | Claude |
-| Fathom recaps | `fathom-transcript-filer` picks up any call that `/call-done` missed | Automatic |
+| Fathom recaps | `fathom-transcript-filer` marks any recorded call held (`private.mark_call_held`) even with no `/call-done`. Calls past their time with no recording and no `/call-done` (in-person, phone) show on the dashboard as "Waiting for /call-done" (`private.calls_awaiting_outcome`), and hustle asks about them | Automatic |
 | Sunday 5pm | `xero-weekly-pull` copies payments and stamps Won on any deal whose deposit has landed (`private.stamp_won_from_payments`) | Automatic |
 | Any time | The dashboard reads it all live. Refresh the page | Neil |
 | Monthly | Look at the Sales funnel row and the month chart. Ask Claude for anything deeper | Neil |
@@ -47,4 +47,7 @@ Ask Claude in Claude Code. These are the queries behind the common questions (Su
 - From 31 Aug onwards, call dates come from Calendly bookings checked against Fathom recordings.
 - Corrected on the way: Gomes discovery 16 Oct (was 6 Nov), Ritchie discovery 30 Oct and sales call 2 Nov (the sheet had the booking date, 20 Oct).
 - Lorna and Stuart Walker share one discovery call (27 Nov), logged against Lorna's deal.
-- Owain Walbyoff's discovery (4 Dec, in person, London) has a noon placeholder time.
+- Making It Happen calls that never happened (Neil, 30 Nov): Gem Catlin 21 Sep (no_show, ghosted), Rachel Eeckelaers 10 Nov (cancelled). Raf Gomes: sales calls 6 and 10 Nov; the 13 Nov call is not counted.
+- The 15 Oct 20min discovery booking was the Normans' wrap up, so it is not counted.
+- Discovery calls are the 30min and 20min Discovery Sessions and the Friends & Warm Intros chat (Neil). One-off Calendly events ("Life Stories | Lorna & Stuart Walker") aren't caught by the booking logger. `/call-done` or the Fathom filer logs them once they're held.
+- Owain Walbyoff's discovery: 4 Dec, in person, London, 12 noon UK. Tom Dedman's sales call: 30 Nov (time not given).

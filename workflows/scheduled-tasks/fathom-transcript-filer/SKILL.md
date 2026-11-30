@@ -2,6 +2,7 @@
 name: fathom-transcript-filer
 description: Check Calendar for prospect calls since the last run; if any, file the Fathom summary (Google Doc) and full transcript (Markdown) into the Sales Call folder and log the call as a touch in Supabase.
 ---
+<!-- v2, 30 Nov 2026: 5c marks the call held in the calls log via private.mark_call_held instead of writing deal flags -->
 
 You are running an automated task. Follow these steps exactly with no user interaction. Do not ask questions. Take the write actions described below (they are the point of the task).
 
@@ -67,7 +68,7 @@ If STEP 3 failed, skip 5b and note it.
 - Find the contact: `select id, first_name, last_name from contacts where email ilike '<participant email>' or '<participant email>' = any(other_emails::text[]) or (first_name ilike '<first>%' and last_name ilike '<last>%')`. If none or more than one, do not guess: flag it in STEP 6.
 - Dedupe: skip if a touch already exists with `source_ref` = the Fathom call URL.
 - Insert: `insert into touches (contact_id, deal_id, occurred_on, channel, direction, summary, source_ref, created_by) values (<contact>, (select id from deals where contact_id = <contact> order by created_at desc limit 1), '<YYYY-MM-DD>', 'call', 'out', '<one line: call type and the main outcome from the recap>', '<Fathom URL>', 'fathom-transcript-filer')`.
-- If the contact has a deal: set `discovery_call = true, discovery_on = '<date>'` for a discovery call, or `sales_call = true, sales_call_on = '<date>'` for a sales or proposal call. Never change `stage` to won or lost: that is Neil's call.
+- Mark the call held in the calls log (since 30 Nov 2026, this feeds the dashboard): `select private.mark_call_held('<contact id>', '<YYYY-MM-DD>', '<Fathom URL>', 'fathom:<recording id>');`. It turns the matching Calendly booking into a held call, or logs a new one and guesses the type (it returns "(guessed)"). It sets the deal's discovery and sales call dates through a trigger. Never write those deal fields by hand, and never change `stage`: the outcome comes from Neil's `/call-done`. In STEP 6, list any "(guessed)" call so Neil can confirm it with `/call-done`.
 - Do not write Airtable.
 
 ## STEP 6 — Report
