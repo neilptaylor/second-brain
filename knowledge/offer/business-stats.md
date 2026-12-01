@@ -17,11 +17,11 @@ Neil and ask which is right before using either.
 
 ## Current numbers (as of 2026-12-01, from the tracker)
 
-Update 1 Dec 2026: tracker total 399 after Ann Sturgess S3's 2 parent hours moved from I to D (nearest 10, copy stays 400). The tracker's Country # sub-total now reads 16 against the 13 below, and Gomes is row 40, so families and countries below need a check with Neil before they are quoted.
+Update 1 Dec 2026 (Neil): **410 hours, 16 countries, 40 families.** Use these in copy. Tracker total read 399 after Ann Sturgess S3's 2 parent hours moved from I to D, and Neil confirmed 410 (presumably footer total including Snapshot).
 
-- **Families: 40** (tracker rows 39 Ritchie and 40 Hayward, added 12 Nov 2026)
-- **Hours: 400** (tracker total 397 on 29 Nov 2026 after Rowena Hayward S1's 2 parent hours moved from I to D, nearest 10 so copy stays 400; footer Total Hours 406 including Snapshot. Before that: tracker total 395 on 27 Nov 2026 after Peter Sturgess S2's 2 parent hours moved from I to D, nearest 10 so copy stays 400. The tracker read 393 just before that, so the 402 logged here on 26 Nov no longer matches the sheet (Hayward's hours were reverted in it the same day). Earlier: tracker total 402 on 26 Nov 2026 after Hayward's Haywards-on-Dad child session added 2 hours to column C, nearest 10 so copy stays 400. Was 400 earlier on 26 Nov after Ann Sturgess S2's 2 parent hours moved from I to D. Was 398 on 25 Nov. Previously 403 on 23 Nov, then 393.5 on 25 Nov before Neil's update. History of 23 Nov: after Sturgess's 12 parent and 1.5 wrap-up hours moved from columns J and K into D and E. Ritchie and Hayward's planned hours are still parked in tracker columns I to K and do not count until the editor-briefing skill moves them to C to E.)
-- **Countries: 13** (unchanged.)
+- **Families: 40** (confirmed by Neil 1 Dec 2026; tracker rows 39 Ritchie and 40 Hayward, added 12 Nov 2026)
+- **Hours: 410** (Neil, 1 Dec 2026; earlier: 400, tracker total 397 on 29 Nov 2026 after Rowena Hayward S1's 2 parent hours moved from I to D, nearest 10 so copy stays 400; footer Total Hours 406 including Snapshot. Before that: tracker total 395 on 27 Nov 2026 after Peter Sturgess S2's 2 parent hours moved from I to D, nearest 10 so copy stays 400. The tracker read 393 just before that, so the 402 logged here on 26 Nov no longer matches the sheet (Hayward's hours were reverted in it the same day). Earlier: tracker total 402 on 26 Nov 2026 after Hayward's Haywards-on-Dad child session added 2 hours to column C, nearest 10 so copy stays 400. Was 400 earlier on 26 Nov after Ann Sturgess S2's 2 parent hours moved from I to D. Was 398 on 25 Nov. Previously 403 on 23 Nov, then 393.5 on 25 Nov before Neil's update. History of 23 Nov: after Sturgess's 12 parent and 1.5 wrap-up hours moved from columns J and K into D and E. Ritchie and Hayward's planned hours are still parked in tracker columns I to K and do not count until the editor-briefing skill moves them to C to E.)
+- **Countries: 16** (Neil, 1 Dec 2026, matches the tracker Country # sub-total; was 13.)
 
 ## Rounding rules
 
@@ -33,9 +33,9 @@ Update 1 Dec 2026: tracker total 399 after Ann Sturgess S3's 2 parent hours move
 
 Use whichever framing the skill/platform calls for, but the numbers must
 match this file exactly:
-- "40 families · 13 countries · 400+ hours"
-- "400+ hours of interviews across 40 families"
-- "40 families, 13 countries"
+- "40 families · 16 countries · 410+ hours"
+- "410+ hours of interviews across 40 families"
+- "40 families, 16 countries"
 
 ## Update rule
 
@@ -46,6 +46,6 @@ the last update above.
 
 ## LinkedIn headline (set by Neil 13 Oct 2026)
 
-"Recording parents' life stories that bring families closer | 40 families · 13 countries"
+"Recording parents' life stories that bring families closer | 40 families · 16 countries"
 
 Keeps "parents'" while parents are still the core product. Revisit once Snapshot is live. Swap the numbers whenever they change.
