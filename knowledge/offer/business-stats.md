@@ -15,7 +15,9 @@ version of that sheet's totals.
 sheet and compare its totals with the numbers below. If they differ, tell
 Neil and ask which is right before using either.
 
-## Current numbers (as of 2026-11-29, from the tracker)
+## Current numbers (as of 2026-12-01, from the tracker)
+
+Update 1 Dec 2026: tracker total 399 after Ann Sturgess S3's 2 parent hours moved from I to D (nearest 10, copy stays 400). The tracker's Country # sub-total now reads 16 against the 13 below, and Gomes is row 40, so families and countries below need a check with Neil before they are quoted.
 
 - **Families: 40** (tracker rows 39 Ritchie and 40 Hayward, added 12 Nov 2026)
 - **Hours: 400** (tracker total 397 on 29 Nov 2026 after Rowena Hayward S1's 2 parent hours moved from I to D, nearest 10 so copy stays 400; footer Total Hours 406 including Snapshot. Before that: tracker total 395 on 27 Nov 2026 after Peter Sturgess S2's 2 parent hours moved from I to D, nearest 10 so copy stays 400. The tracker read 393 just before that, so the 402 logged here on 26 Nov no longer matches the sheet (Hayward's hours were reverted in it the same day). Earlier: tracker total 402 on 26 Nov 2026 after Hayward's Haywards-on-Dad child session added 2 hours to column C, nearest 10 so copy stays 400. Was 400 earlier on 26 Nov after Ann Sturgess S2's 2 parent hours moved from I to D. Was 398 on 25 Nov. Previously 403 on 23 Nov, then 393.5 on 25 Nov before Neil's update. History of 23 Nov: after Sturgess's 12 parent and 1.5 wrap-up hours moved from columns J and K into D and E. Ritchie and Hayward's planned hours are still parked in tracker columns I to K and do not count until the editor-briefing skill moves them to C to E.)
