@@ -22,7 +22,7 @@
 
 **Sales** — hustle (sales, lead gen and network follow-ups), sales-strategist, voice-check, proposal, podcast-pr
 
-**Delivery** — new-client, client-folder-setup, onboarding-complete, onboarding, editor-briefing
+**Delivery** — new-client, client-folder-setup, onboarding-complete, onboarding, editor-briefing, VukFinance (pay and log Vuk's invoices)
 
 **Ops** — morning, weekly-action-plan, voice-profile-refresh, form-response-to-doc
 
