@@ -5,6 +5,7 @@ description: "Creates an Editor Briefing doc for a client editing session at Me 
 
 <!-- v1.29 — 2026-11-29: Final-session emails stay short. Each parent gets one two-page PDF (page 1 their own questions, page 2 the quickfire; 12pt, A4, built from HTML with headless Chrome), both attached to the Gmail draft. The Interview Briefing keeps the full 10 and 10, the one-pagers carry the set Neil has chosen. Neil trims drafts in Gmail, so read the live draft before changing it and make a new draft rather than overwrite his. Neil, Ann and Peter Sturgess S3. -->
 <!-- v1.28 — 2026-11-29: The S3 (final session) Interview Briefing opens with "Still to cover from children", cross-referencing the parent's S1 and S2 transcripts against every recorded child's transcript and homework. Step 5c gains the tone of Neil's sent Rowena email, the 10 and 10 counts confirmed, speaker-fit rules, and the final-session quickfire exception (full set from the child's transcript, family round included). Neil, Peter Sturgess S3. -->
+<!-- v1.30 — 2026-12-01: V1 deadline is never a question for Neil. Source it from his request, then his sent emails and threads with the editor, then sibling rows; set it with the status update; sweep every row of the family each briefing and fix missing or changed deadlines from Gmail (Step 4, Input 6). Neil, Sturgess and Hayward. -->
 <!-- v1.26 — 2026-11-29: V1 deadline is always asked for and set on the dashboard row with status To edit (Step 4). Next-session Interview Briefing now opens with Where we left off, 10 rewind questions, 10 thought-provoking questions (Parent Reflection Guide + 107 Questions doc as sources), replacing v1.25's 3 and 3. New Step 5c drafts the thank-you email to the parent with the same lists for Neil to trim to 2-3, plus the closing questions before the final parent session (S3 unless /new-client says otherwise). Neil, Rowena Hayward S1. -->
 <!-- v1.27 — 2026-11-29: Step 5c weights the advance questions by session. S2 follows the timeline and gaps in the history; reflective questions belong to S3, which has Neil's 30 minute reflection. Neil kept 5 and 5, so every line must be sendable. Neil, Rowena Hayward S2. -->
 <!-- v1.25 — 2026-11-29: Step 5 Case B (the next-session Interview Briefing) now opens with Where we left off, 3 rewind questions and 3 thought-provoking questions to send the parent in advance, all above the run-down of stories shared. Neil, Rowena Hayward S1. -->
@@ -124,10 +125,15 @@ Before starting, make sure you have:
    — but once he HAS named a track, the link lookup in Step 3 is mandatory, not
    optional (see below).
 
-6. **V1 deadline** (Neil, 29 Nov 2026) — always ask for it if the request does
-   not already give one, before Step 4 and the editor email. Never leave it
-   blank, never default it. It goes on the dashboard row (Step 4) and in the
-   editor email (Step 6).
+6. **V1 deadline** (Neil, 29 Nov and 1 Dec 2026) — never blank, and never a
+   question Neil has to answer first. Take it from, in order: what he says in
+   the request; the deadlines in his sent emails and threads with the editor
+   (Gmail, `to:` the editor, newest first, including any date the editor
+   pushed back on and Neil accepted, and any "correction" email); the date on
+   the family's sibling sessions still open on the dashboard. Set it on the
+   dashboard row (Step 4) and put it in the editor email (Step 6) in the same
+   run, and state the date and where it came from in Step 7 so he can change
+   it. Only ask if there is no signal at all.
 
 If any of these are missing, ask — don't invent chapter numbers or dates.
 
@@ -507,9 +513,18 @@ Update, using `update edits set ... where id = '...'`:
   `complete`, `paid`. A value not in the list is rejected.
 - `editor_id` to the assigned editor's `editors.id` if it is still null.
 - `session_at` to the recording date if it is blank.
-- `deadline_on` to the V1 deadline. This is always set (Neil, 29 Nov 2026):
-  if he has not given one, ask him before updating the row, do not skip the
-  field. The editor (or Neil) sets `v1_on` when V1 arrives.
+- `deadline_on` to the V1 deadline. This is always set, in the same update
+  as status (Neil, 1 Dec 2026: "I shouldn't have to ask"). Source it as in
+  Input 6, never block on Neil. The editor (or Neil) sets `v1_on` when V1
+  arrives; if the editor's email carries the V1 link, set `v1_on` to its date.
+- **Sweep the whole family, every briefing** (Neil, 1 Dec 2026, Sturgess and
+  Hayward): read `deadline_on` and `v1_on` for every `edits` row of the
+  family, and for any row with a briefing sent but no deadline, or whose
+  deadline differs from the latest email or thread with the editor, fix it
+  from the Gmail threads. Convert "end of next week", "Friday next week" and
+  "end of this week" to the actual date from the email's send date. A deadline
+  Neil later corrects by email ("Rowena's can be end of next week") replaces
+  the earlier one. Say in Step 7 which rows you changed.
 - Read the row back and confirm `status = 'to_edit'` and `deadline_on` match,
   so the Editor pipeline shows "To edit" with the V1 date. Quote both in Step 7.
 - Put the briefing doc link in `notes` so the editor can find it from their
