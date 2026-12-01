@@ -2,6 +2,7 @@
 name: hustle
 description: "Neil's one skill for every follow-up he owes, in two halves. SALES / LEAD GEN (prospects in the Supabase CRM, the chase ladder, LinkedIn Asking Engine DMs, calls, proposals, lapsed re-opens) and NETWORK (referrals, clients' testimonials and referral pages, PR and press, partnerships, collabs, events, old-pals replies, connectors). Runs a cross-source sweep of Supabase, Gmail, Trello and Calendar, then returns who needs what, what stage they are at and a draft. Invoke with 'hustle' or '/follow-ups'. Also use for 'who's due', 'run the pipeline', 'follow-ups today', 'what's outstanding', 'cleanse the list', 'who's gone quiet', 'what do I send', 'chase [name]', 'nudge', 'park it', 'go/no-go', 're-open [lead]', 'referral ask', 'thank you email', 'welcome email for [new client]', 'WhatsApp voice note for', 'LinkedIn outreach', 'today's five', 'PR chase', 'pitch [journalist/outlet]', 'events I should apply to', 'chase [organiser]', or any DM, pitch or press message. Replaces the old follow-up and sales-hustle skills."
 ---
+<!-- v2.21 — 2026-12-01: evening sync, a 6pm daily unattended run (task hustle-evening-sync, or "evening sync") that reads the last 2 days of Gmail and updates Supabase, the dashboard, cards and PR rows, drafts replies, and puts every question on one card for the morning (Neil: "spending more time on generating, chasing leads, vs updating status"). -->
 <!-- v2.20 — 2026-11-30: every run reads the inbox and acts on it unasked: PR threads update pr_conversations (the dashboard PR box) and their cards, replies get drafted, stale Gmail drafts are listed. Neil: "review my inbox and clean up dashboard, trello cards, draft new messages, instead of me telling you". -->
 <!-- v2.19 — 2026-11-30: bank screenshots go to weekly_snapshots as cash in bank; "X is lapsed" closes the deal, action and card with no exit message; when Neil has moved a card to Done This Week, the next step gets a new card (Neil). -->
 <!-- v2.18 — 2026-11-30: sweep starts the Calendar step with private.calls_awaiting_outcome, Calendly bookings also go to log_call_booking, sales.md no longer ticks held flags for booked calls (Neil). -->
@@ -166,6 +167,25 @@ Neil should never have to say "X replied" or "I emailed Y". Every run, and whene
 3. **Things Neil tells you in passing ("Poppy is asking Aimee tomorrow", "Sarah doesn't want to be the central story")** go on the card and the row straight away, and change any other draft they touch (Sarah's answer changes Katherine's and Sadie's next messages).
 4. **Stale drafts get listed, never left.** Gmail drafts older than 5 days that were never sent: one line each at the end of the run (who, how old, send or bin). Drafts for someone now lapsed, lost or closed are flagged for deletion. Claude never deletes a draft without Neil's yes.
 5. **Cards Neil marked complete or moved to Done This Week** are not reopened. The next step gets a new card.
+
+## Evening sync, 6pm daily (Neil, 1 Dec 2026)
+
+Neil's goal: the CRM updates itself, so his time goes on generating and chasing leads, not on telling Claude who replied. The scheduled task `hustle-evening-sync` runs this every day at 18:00, and Neil can run it any time with "evening sync" or "sync the CRM". It is the bookkeeping half of hustle only. Nobody is there to answer, so it never stops to ask: every question goes on the questions card and is answered in the morning.
+
+**Window:** Gmail `newer_than:2d`, so a night the Mac was off is caught the next evening. Dedupe on `touches.source_ref = 'gmail:<message id>'`, so a second run in a day writes nothing twice.
+
+Run in this order, writing as it goes:
+
+1. **Sent.** Every email Neil sent in the window: `touches` row (`direction 'out'`), close or move the open action, rename and re-date the one card, update `pr_conversations` for a journalist. The sent text beats the draft (see "When Neil says sent").
+2. **Inbound.** Every thread where someone else spoke last: `touches` row (`direction 'in'`), action due today, card moved to Lead Gen and its `Last:` line rewritten, a reply drafted in the thread (Gmail draft, never sent) with `gmail_draft_id` on the action. Journalists and PR update `pr_conversations` instead of a deal. Someone new showing interest is logged with `private.log_lead`, Lead Source left null and named on the questions card.
+3. **Calendly.** New, moved and cancelled bookings in the window through `log_lead` and `log_call_booking`, the same calls the discovery logger makes (it dedupes, so double logging is safe).
+4. **Stage moves Gmail proves.** A deposit receipt or Stripe payment email means won (`won_on` = paid date); a "no thanks" means lost with `lost_reason` in their words; a proposal Neil sent means `stage 'proposal'`. Anything less clear goes on the questions card, never guessed.
+5. **Roster gaps.** `select * from hustle_roster`: every `action_missing` gets an action, every `card_missing` a card, every `unchecked` row rebuilt from Gmail and `checked_on` set. The 60-day-cold batch rule still holds: names only on the questions card.
+6. **Trello tidy.** Cards due within 7 days move to Lead Gen, later ones to Backlog. A card with no Supabase row gets one. Cards in Done This Week are left alone.
+7. **Questions card.** One card on Lead Gen, `Evening sync · <D Mon> · questions`, due 9am tomorrow, label "Lead Gen & Sales", replacing yesterday's if Neil has not moved it. TLDR lines, blank line between: calls awaiting an outcome (`private.calls_awaiting_outcome`), LinkedIn and WhatsApp people whose card is older than its due date ("screengrab the latest for: X, Y"), new leads needing a Lead Source, stage moves it would not guess, Gmail drafts older than 5 days (send or bin). If there are no questions, no card.
+8. **Report.** Save `scratch/hustle-sync/<YYYY-MM-DD>.md`: counts (touches logged, actions moved, cards created, moved, renamed, drafts written, stages changed), one line per person touched, the reconciliation line, anything that failed or a connector that was not reachable. The 7am morning brief opens with it.
+
+**Never in the evening sync:** send, schedule-send or delete anything (emails, drafts, cards); write Airtable; reopen a card Neil moved to Done This Week; draft a first touch to a cold lead (that is the morning hustle run, with Neil there). Replies to people who wrote in are fine: they are drafts Neil reads in the morning.
 
 ## Never
 
