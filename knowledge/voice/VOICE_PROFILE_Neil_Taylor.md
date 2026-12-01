@@ -471,7 +471,7 @@ This section captures the exact language your clients use to describe what happe
 *✨ NEW JUNE 15 INSIGHT: "Forevermore" is Emily's word, not a phrase anyone coached her toward. Not "for years" or "again and again" — forevermore. The permanence clients feel isn't just practical ("I'll be able to replay it"); it's closer to a covenant. The most powerful testimonial language arrives unprompted, in casual debriefs, when clients aren't performing for anyone.*
 
 **UNINTERRUPTED ATTENTION (therapeutic element)**
-- "I don't think anyone has ever given him so much attention without anyone interrupting him"
+- "I don't think anyone has ever given him so much attention without anyone interrupting him" (Annika Johansson, daughter)
 - "There is nothing else our family should have spent the time doing over those few weeks"
 - "Spending dedicated time talking about one person, with busy daily life it isn't just unusual, I'm not sure it has ever happened"
 - "It was soothing... Just nice to hear dad talking about our family"
@@ -607,6 +607,16 @@ Unlike most client-voice material above, this call was operational — a debrief
 - On referring friends: "It's because of the cost... my best friend's dad's already dead... I've got quite a few friends whose parents are already dead." — Alex Cheyney, naming the real referral barrier: not interest, but price and timing
 
 *NEIL INSIGHT: Alex's "better representation of my dad... more of his real character" when siblings were in the room complicates the usual framing that 1:1 interviews go deepest — sometimes the family dynamic itself is what relaxes a closed-book parent. And her time-of-day observation is a genuinely new operational insight: a closed-book parent isn't just a personality type, they're also a person who's more or less guarded depending on the hour. Worth testing "when does your dad have his cup of tea" as a discovery-call question. Separately, her referral answer is a useful reality check: it's not that people don't want to refer, it's that the two blockers are price and timing (parent already gone) — neither of which is a persuasion problem.*
+
+**✨ NEW DECEMBER (monthly refresh, 14 Oct to 1 Dec 2026):**
+
+- "I don't think they would ever have said the things that they said without having had this opportunity, really. And it may well have been when they no longer have me. Then they said, oh, I wish I'd said that, you know. ... But now they can, and now they have." — Colin Best, wrap-up call, 20 Oct 2026
+- "You have managed to capture the essence of my life and cleverly edited all those hours of interviews!" — Dr Laila Tillett (parent), email, 25 Nov 2026
+- "I think part of it is the process. ... having something to be able to listen to and share, but also having gone through it." — Rachel Eeckelaers, discovery call, 3 Nov 2026
+- "they're very unassuming people and so they wouldn't even necessarily think that they've got like lots to share in that way" — Rachel Eeckelaers, 3 Nov 2026
+- "it's supposed to be a really lovely gift that you give people, and I don't want it to be a kind of like, oh my God, you've ripped up all these feelings that I thought had disappeared from us, like, 40 years ago." — Theo J., discovery call, 27 Nov 2026 *(check consent before public use: private family matter)*
+
+*NEIL INSIGHT: Colin's line is the father's side of Nicola's "he hears how important he is to us": the children said the things people usually save for after, and he was there to hear them. Rachel's "wouldn't even necessarily think they've got lots to share" is the parent-side anxiety seen from the child who has to lead. Two shifts this month: the buyer's central question is increasingly "what might come out and who hears it" (Theo, and the Walkers with a mother who has early-stage dementia and a difficult childhood), and the first lead lost to "we'll do it ourselves given the price point and the sophistication of AI tooling". Full set in `VOC_Intelligence_System.md`, sections AA to AE.*
 
 ### How this informs Neil's voice:
 

@@ -1,6 +1,6 @@
 # VOC Intelligence System — June 2026 Update
 ### Me & My Old Man | Living Document
-**Last updated:** February 2026 (baseline PDF) → **Updated:** June 2026 → **Updated:** June 22, 2026 (automated monthly run)
+**Last updated:** February 2026 (baseline PDF) → **Updated:** June 2026 → **Updated:** June 22, 2026 (automated monthly run) → **Updated:** 1 December 2026 (monthly refresh, window 14 Oct to 1 Dec 2026, see "MONTHLY REFRESH 2026-12" at the end)
 **Sources June 2026 update:** 8 Fathom transcripts (Feb 16–June 15, 2026) + web research
 **Sources July 2026 monthly run:** 6 Fathom transcripts (June 12–16, 2026) + 3 delivery/feedback calls + web research (Substack, Memorial Merits, caregiver burnout statistics)
 **120-day window:** Feb 22 – June 22, 2026
@@ -760,6 +760,8 @@ Nicola is a clinical psychologist. Useful framing for the grief and memorial off
 - "The fact that the kids see it as exceptional and different and something that only happens for a short period of time makes me feel fantastic"
 *NEIL INSIGHT (to confirm): Edd is the dad who chose to be more open than his own father. The Snapshot is proof of presence for children who see his work as the exception. Same pull as Sam and Ed, with a partner as a second listener.*
 
+**Feedback call, 20 November 2026** (Riverside "Snapshot Feedback"). The value he names is small and specific: "I really enjoy capturing individual little nuggets of time which I just won't remember in a year's time and now I've got that record of those." On the offer: "I think you move on in life so quickly, being able to get a capture of a moment in time and go back to that in a year's time, two years' time, five years time, I'm really pleased I spent the time doing it." Price reasoning: "It's not just your time, but it's your kind of setup, it's your prep and it's your editing." Full set in `VOC_Snapshot.md`.
+
 ## NEW SECTION X: SNAPSHOT INTERVIEWEE, GEOFF GRIFFITHS (recorded 20 October 2026)
 
 **Customer type: Snapshot interviewee, not a life-story client** (he has also done Me & My Old Man with his dad, so he is warm, not cold). Fourth recording of the Snapshot Founding Five pilot. Geoff is 40, sold his agency (Built Visible) and has just left the buyer's group, partner Em, sons River (nearly four) and Raffy (six months). Thinks like the ICP: reflective, in the messy middle, aware the children will not remember. Source: Riverside transcript, Drive `Snapshot/01 Founding Five/03 Clients - Internal/Geoff Griffiths/`. Verbatim, filler trimmed only with "...".
@@ -900,3 +902,88 @@ Geoff posted unprompted on LinkedIn about doing the experience with his dad Vaug
 | Emma Fletcher Snapshot recording | 14 Oct 2026 | Snapshot interview (Founding Five pilot) | Forgetting the kids' childhood, year of limbo, not present, I tried my best, legacy without a talent, annual ritual, format feedback |
 | Sam Ulph Snapshot recording | 15 Oct 2026 | Snapshot interview (Founding Five pilot) | Writing to his children, the dad's wish to show strength, no time for the kids, post-business identity, beating himself up |
 | Edd Heaton Snapshot recording | 23 Oct 2026 | Snapshot interview (Founding Five pilot) | Open with his kids more than his dad was, partner as a second listener, balance of senior career and young children, no Me & My Old Man mention |
+
+---
+
+# MONTHLY REFRESH 2026-12 (1 December 2026)
+
+Window: 14 Oct to 1 Dec 2026 (the "Last updated" note at the top had not moved since June, so this run started from the last logged life-story entries, 5 and 13 Oct). Sources: 6 Fathom calls (Colin Best wrap-up, Chris Ritchie x1, Rachel Eeckelaers, Lorna and Stuart Walker, Theo J.), 2 Gmail threads (Laila Tillett, Dele A.). No new Snapshot material beyond what is already in `VOC_Snapshot.md`. The Drive referral and handover folders held nothing newer than 22 Oct. Verbatim, filler trimmed only with "...". Where Fathom merged two speakers under one label, the quote is attributed to the call, not a single person.
+
+## NEW SECTION AA: THE PARENT WON'T START IT (THE CHILD HAS TO LEAD)
+
+Parents who are unassuming, give their time to everyone else, and would say yes but never ask. The buyer is the one carrying it.
+- "they're very unassuming people and so they wouldn't even necessarily think that they've got like lots to share in that way", **Rachel Eeckelaers**, discovery call, 3 Nov 2026
+- "it's very hard to get them to do things for themselves.", **Rachel Eeckelaers**, 3 Nov 2026
+- "I think me leading on it would help, because I think they wouldn't lead on it, but I think there's an interest there.", **Rachel Eeckelaers**, 3 Nov 2026
+- "dad will mention something random like oh this that was like the time when I picked potatoes all summer like or like you're just like sorry what when were you in a farm picking potatoes", **Rachel Eeckelaers**, 3 Nov 2026 (the sideways story, same pattern as the salt farm in India)
+- "I think part of it is the process. ... having something to be able to listen to and share, but also having gone through it.", **Rachel Eeckelaers**, 3 Nov 2026 (dream outcome named as the process, not the file)
+
+*Reinforces Section A and Section J. Rachel's trigger is two-fold: a grandmother's unfinished autobiography she has never read, and a grandfather's voice recorded reading the Bible at his own funeral. Voice appears again as the thing that is already precious.*
+- "I recorded him reading like a Bible, the Bible reading... And it was just really nice to have his voice on something.", **Rachel Eeckelaers**, 3 Nov 2026
+
+## NEW SECTION AB: THE SENSITIVE FAMILY HISTORY (WHO GETS TO HEAR WHAT)
+
+Third month running that a buyer's real question is not "will they talk" but "what might come out and who will hear it". Two prospects this month, both with a family history that could hurt someone still living. Neil's answers on the calls were separate tracks (a "dad only" version) and redaction, plus starting with a lighter family to build a reference point.
+
+**Check consent before public use: private family matters, dementia and a family break-up. Do not use any of AB publicly.**
+- "it's supposed to be a really lovely gift that you give people, and I don't want it to be a kind of like, oh my God, you've ripped up all these feelings that I thought had disappeared from us, like, 40 years ago.", **Theo J.**, discovery call, 27 Nov 2026 *(booked as Tom Jackson)*
+- "I would like to get a frame of reference to be able to pitch to Holly", **Theo J.**, 27 Nov 2026 (wants a reference family before he asks his own, so he starts with his partner's parents)
+- "Intentionally avoiding the middle bit where, you know, some indiscretions may have occurred.", **Theo J.**, 27 Nov 2026
+- "my mum is a really sentimental woman like she's going to cry all the way through this and she's very closely attached to her parents who are obviously sort of gone now", **Theo J.**, 27 Nov 2026
+- "she had quite a difficult childhood. And so. There's parts, I'd say, of kind of, like, memory that she just doesn't want to revisit.", **Lorna and Stuart W.**, discovery call, 27 Nov 2026
+- "I'm probably just also kind of quite sensitive to her at the moment in terms of, like, what does she want to talk about or not talk about?", **Lorna and Stuart W.**, 27 Nov 2026
+- "I think two hours would just be too long for my mum now. ... she just would just be too intense and too much for her.", **Lorna and Stuart W.**, 27 Nov 2026 (early-stage dementia, energy not memory is the constraint)
+- "if she has any kids, like, they're never going to meet.", **Lorna and Stuart W.**, 27 Nov 2026 (the grandchild who will not know her; same pull as Hannah and Isla in Fear 7)
+- "she was kind of like, had the sharpest intellect in the room, like in her day.", **Lorna and Stuart W.**, 27 Nov 2026 (the daughter sees "a very old woman", the story holds the woman who ran her own business in the 80s)
+
+*Pattern: the 2-hour session length and "one parent, one track" are sales assets for this buyer, not just logistics. The question to pre-empt on the call is "what do we do about the parts of the story that are not ours to tell".*
+
+## NEW SECTION AC: THE SIBLING WHO SEES TOO LITTLE OF THE OTHER SIBLING
+
+- "I don't see enough of my sister as it is", **Chris Ritchie**, 30 Oct 2026 (why he chose the joint sibling interview)
+- "I'd use it as an excuse to say, right, come on, I'm going to put the time in the diary.", **Chris Ritchie**, 30 Oct 2026
+- "I'd rather do it in the same room. ... It'd be more fun.", **Chris Ritchie**, 30 Oct 2026
+- "she gets all the, all the attention now, of mum and dad, I get none. ... it's a family joke, basically.", **Chris Ritchie**, 30 Oct 2026
+- On his teenage daughters being interviewed: "I think it's a good learning experience for them as well, quite frankly, is sitting down, talking openly with... somebody they haven't met before", **Chris Ritchie**, 30 Oct 2026
+
+## NEW SECTION AD: AFTER DELIVERY, THE CHILDREN SAID IT WHILE HE WAS STILL HERE
+
+Colin Best's wrap-up call (20 Oct 2026, he is the Ticking Clock buyer from Fear 1). The first father's-side version of Nicola's "he hears how important he is to us" (Section M).
+- "it's been very good, very, very well worth the time and the money. And, there's always going to be something now that they can look back on and I can keep re-listening.", **Colin Best**, 20 Oct 2026
+- "as a dad, was quite nice to hear my kids being so kind. Well, not just kind, but they were so appreciative of their childhood, really.", **Colin Best**, 20 Oct 2026
+- "I don't think they would ever have said the things that they said without having had this opportunity, really. And it may well have been when they no longer have me. Then they said, oh, I wish I'd said that, you know.", **Colin Best**, 20 Oct 2026
+- "But now they can, and now they have.", **Colin Best**, 20 Oct 2026
+- "I know when she listened to herself and David, she was kind of on a high going back into school and telling everybody how enjoyable and how good it had been.", **Colin Best**, 20 Oct 2026, on his daughter Elizabeth
+- Laila Tillett, the parent, after the final package: "You have managed to capture the essence of my life and cleverly edited all those hours of interviews!", **Laila Tillett**, email, 25 Nov 2026
+
+## NEW SECTION AE: OBJECTIONS AND LEAKS
+
+**"Lovely idea" then it drifts.** The satisfied client names the referral problem in his own words.
+- "Oh yes, that would be a nice thing to do, but then it rifts off into the background.", **Colin Best**, 20 Oct 2026
+- "I keep selling it, but nobody's buying at the moment.", **Colin Best**, 20 Oct 2026
+- "it's how you get people To actually make a step, isn't it?", **Colin Best**, 20 Oct 2026
+
+**"We'll do it ourselves, with AI."** First lead lost on this reason in the log. Came in via a friend's LinkedIn praise, asked for ballpark costs, then declined.
+- "I came across your service via a friend who was praising it on Linkedin.", **Dele A.**, email, 13 Oct 2026
+- "We've decided to try and do this ourselves given the price point and the sophistication of AI tooling.", **Dele A.**, email, 23 Nov 2026
+
+*Counter, from the corpus not from Neil's pitch: Colin Best on written memoirs ("fairly flat"), Sam Tillett's two-page biography, Geoff Griffiths' Desert Island Discs. The DIY attempt fails because of the deflection and the missing independent interviewer, not because of tooling.*
+
+## SOURCE LOG: DECEMBER 2026 REFRESH
+
+| Source | Date | Type | Key themes |
+|---|---|---|---|
+| Colin Best wrap-up and testimonial call | 20 Oct 2026 | Post-delivery | Children said it while he was alive, "rifts off into the background" |
+| Chris Ritchie (second call) | 30 Oct 2026 | Sales, option choice | Joint sibling interview, grandchildren, "see too little of my sister" |
+| Rachel Eeckelaers discovery call | 3 Nov 2026 | Sales discovery | Parents won't start it, unfinished autobiography, voice at a funeral, process as the outcome |
+| Lorna and Stuart Walker discovery call | 27 Nov 2026 | Sales discovery | Dementia, difficult childhood, 2-hour limit, grandchild who will not meet her |
+| Theo J. (Tom Jackson) discovery call | 27 Nov 2026 | Sales discovery | Half-sibling, redaction, start with a lighter family |
+| Laila Tillett email | 25 Nov 2026 | Post-delivery reply | "Capture the essence of my life" |
+| Dele A. emails | 13 Oct, 23 Nov 2026 | Inbound, lost lead | DIY with AI tooling, price point |
+
+## MONTHLY SUMMARY 2026-12
+
+**New quotes:** 31 (Fathom 28, Gmail 3). Fathom: Colin Best 8, Rachel Eeckelaers 6, Lorna and Stuart W. 5, Theo J. 4, Chris Ritchie 5. Gmail: Laila Tillett 1, Dele A. 2.
+**Strongest:** "I don't think they would ever have said the things that they said without having had this opportunity... And it may well have been when they no longer have me.", Colin Best
+**Consent flags:** all of Section AB (Theo J., Lorna and Stuart W.): private family matters, dementia, a half-sibling and a family break-up. Not for public use without checking.
+**Ops note (not VOC):** Jim Kumar reported on 26 Nov that replying to Neil's "everything you need to know" email bounced as spam. Worth checking sender settings.
