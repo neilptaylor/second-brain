@@ -26,7 +26,7 @@ Style, applies everywhere including plain chat replies:
 
 Facts:
 
-- Never quote a price without reading `knowledge/offer/pricing.md` first. The pricing in `README.md` is out of date, and so is every tier figure in the old Drive CLAUDE.md.
+- Never quote a price without reading `knowledge/offer/pricing.md` first. `README.md` carries no prices, `pricing.md` is the only source. Every tier figure in the old Drive CLAUDE.md is out of date.
 - Never write in Neil's voice without reading `knowledge/voice/VOICE_PROFILE_Neil_Taylor.md` first.
 - The A to D option labels are internal. Families see Hero Story, Family Documentary, Full Chorus.
 - Never invent, composite or embellish a family story. Every story used is real.
