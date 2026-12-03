@@ -1,6 +1,6 @@
 # VOC Intelligence System — June 2026 Update
 ### Me & My Old Man | Living Document
-**Last updated:** February 2026 (baseline PDF) → **Updated:** June 2026 → **Updated:** June 22, 2026 (automated monthly run) → **Updated:** 1 December 2026 (monthly refresh, window 14 Oct to 1 Dec 2026, see "MONTHLY REFRESH 2026-12" at the end)
+**Last updated:** February 2026 (baseline PDF) → **Updated:** June 2026 → **Updated:** June 22, 2026 (automated monthly run) → **Updated:** 1 December 2026 (monthly refresh, window 14 Oct to 1 Dec 2026, see "MONTHLY REFRESH 2026-12" at the end) → **Updated:** 3 December 2026 (short top-up, window 1 to 3 Dec 2026, see "TOP-UP 2026-12-03" at the end)
 **Sources June 2026 update:** 8 Fathom transcripts (Feb 16–June 15, 2026) + web research
 **Sources July 2026 monthly run:** 6 Fathom transcripts (June 12–16, 2026) + 3 delivery/feedback calls + web research (Substack, Memorial Merits, caregiver burnout statistics)
 **120-day window:** Feb 22 – June 22, 2026
@@ -987,3 +987,29 @@ Colin Best's wrap-up call (20 Oct 2026, he is the Ticking Clock buyer from Fear 
 **Strongest:** "I don't think they would ever have said the things that they said without having had this opportunity... And it may well have been when they no longer have me.", Colin Best
 **Consent flags:** all of Section AB (Theo J., Lorna and Stuart W.): private family matters, dementia, a half-sibling and a family break-up. Not for public use without checking.
 **Ops note (not VOC):** Jim Kumar reported on 26 Nov that replying to Neil's "everything you need to know" email bounced as spam. Worth checking sender settings.
+
+---
+
+# TOP-UP 2026-12-03 (3 December 2026)
+
+Window: 1 to 3 Dec 2026, two days after the monthly refresh. Sources: Fathom (no new calls), Gmail (one lost-for-now thread, plus Hayward family logistics with no customer language). Nothing new in Snapshot, the Drive referral folder or the Testimonials doc. Verbatim, spelling as sent.
+
+## AF: "TOO MUCH COST TO DIGEST" (TIMING, NOT DOUBT)
+
+Jonathan Pettemerides, a warm lead who wanted the sibling version with his sister, stepped back on 1 Dec. Same shape as Colin Best's "rifts off into the background" (Section AE) from the buyer's side: the intent is real, the moment is not.
+- "Absolutely intend to do this Tayls but the timing is off for us.", **Jonathan P.**, Calendly cancellation note, 1 Dec 2026
+- "Bluntly its too much cost to digest in the middle of relocation/house sale pending etc so rather we revisit in the spring.", **Jonathan P.**, 1 Dec 2026
+- "promise intent remains. Lets revisit when things are more settled", **Jonathan P.**, 1 Dec 2026
+- "Rather we do the main approach and do it properly once things settle down.", **Jonathan P.**, email, 1 Dec 2026 (chose to wait for the full sibling version rather than drop to the parent-only option)
+
+*Pattern: the objection is cash flow and life load, not value. He turned down the cheaper shape because the sibling element is what he wants. Revisit early March, per Neil's reply.*
+
+| Source | Date | Type | Key themes |
+|---|---|---|---|
+| Jonathan Pettemerides cancellation and email | 1 Dec 2026 | Lost for now | Cost to digest during a move, intent remains, waits for the full version |
+
+## MONTHLY SUMMARY 2026-12-03 (top-up)
+
+**New quotes:** 4 (Gmail 4, Fathom 0). Thin: two days since the 1 Dec refresh and no calls recorded.
+**Strongest:** "Bluntly its too much cost to digest in the middle of relocation/house sale pending etc so rather we revisit in the spring.", Jonathan P.
+**Consent flags:** none. The Hayward emails carry a bereavement (a late first husband), so nothing from them was quoted.
