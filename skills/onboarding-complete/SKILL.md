@@ -5,6 +5,7 @@ description: "Runs the wrap-up after a family's 1hr Family Onboarding Call at Me
 
 <![CDATA[<!-- v2.2 (2026-11-25): Step 4 sets sharing itself with share_file: family folder Anyone with the link Viewer, 01 Trees and 03 Photos Anyone with the link Contributor. Replaces the old "flag Content Manager for Neil" rule.
      v2.1 (2026-11-20): Step 3 draft is built as HTML: hyperlinked anchor text with clean URLs (never bare links), bold numbered headings and lead-in names, no duplicate Thanks/Neil above the signature.
+     v2.1 (2026-12-06): Getting Ready guide is now 7 pages. New page 3 "Have a go first" carries the Riverside test link (riverside.com/studio/podcast-ZtSak/bmtj-zwlr), explains they stop at "Waiting for host" because Neil is not there, and says the real link is in the original invite plus the automatic email "Link for our call in 1hr" an hour before each session. Replaced in place (Drive Manage versions) in Master, Ritchie, Hayward, Gomes and Kumar.
      v2.0 (2026-11-16): Step 5 now updates the Production Tracker (Supabase projects.onboarding_complete and onboarding_call_at, edits.session_at in UK time) instead of Airtable, and asks Neil for any missing component before writing.
      v1.9 (2026-10-16): link format rule added to Step 3 style rules (direct drive.google.com/file/d/ID/view links, no usp tail, no google.com/url wrapper in the href); Mum & Dad rule restated there.
      v1.8 (2026-10-16): edits Neil made to the sent Sturgess email: photos ask is 10 per parent and "saves us time" (was 30 per parent, "saves us hours"); tree line reads "your parents and grandparents"; when writing to the child, parents are "Mum & Dad"; Gmail signature included; standard homework form as full docs.google.com URL. Sessions line also carried the Brazil-time change for Henry.
@@ -256,7 +257,7 @@ The guides are built as HTML in `assets/guides/` and rendered to A4 portrait PDF
 
 | File in Master `02 Guides` | Source | Who it's for |
 |---|---|---|
-| `Getting Ready for Your Sessions.pdf` | `getting-ready.html` | Everyone. Riverside step by step, headphones and mic, six things for a good session |
+| `Getting Ready for Your Sessions.pdf` | `getting-ready.html` | Everyone. Test-room link (page 3), Riverside step by step, headphones and mic, six things for a good session |
 | `01 Children/Child Reflection Guide.pdf` | `child-guide.html` | The children. Includes the set-up job: Chrome, a test run the day before, someone on hand |
 | `02 Parents/01 Parent Reflection Guide.pdf` | `parent-guide.html` | The parent. Print-first, 13pt body, private and "I'll always have a prompt" on page 3 |
 | `02 Parents/03 Parent Life Chart.pdf` | `life-chart.html` | The parent. A4 landscape, five years per page, one row per year |
