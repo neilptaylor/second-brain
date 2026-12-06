@@ -5,6 +5,7 @@ description: "Write newsletter emails for 'Stories That Matter' by Me & My Old M
 
 # Newsletter Skill — Neil Taylor / Me & My Old Man
 ## Version 2.1 — August 2026
+<!-- v2.7, 2026-12-07: house style. Subject and preview in lower case, no full stop on the preview. Stacked lines for lists and runs of short sentences, a blank line only between beats, "Neil" on its own line (Neil, Kit Drift rebuild). -->
 <!-- v2.6 — 2026-11-23: audience rule. Friday newsletter goes to everyone incl. Seg: In Progress; campaigns exclude Buyer, Won, Seg: In Progress, Seg: In Sales (Neil). -->
 <!-- v2.5 — 2026-11-04: Snapshot copy must read knowledge/voice/VOC_Snapshot.md first (Neil). -->
 <!-- v2.4 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
@@ -182,6 +183,8 @@ When Neil needs options before sending. Produce 3–5 variants, different approa
 - Never a listicle headline for regular newsletters
 - Under 50 characters preferred for mobile
 
+**House style (Neil, 7 Dec 2026):** subject and preview are all lower case, and the preview has no full stop: "we talk about the dishwasher" / "that's the level we're at". This applies to broadcasts, sequences and drips.
+
 **Good examples:**
 - "We talk about the dishwasher" / "That's the level we're at." ✓
 - "A dream about a green tweed jacket" / "It came out of nowhere. Four hours in." ✓
@@ -241,6 +244,17 @@ Patterns to avoid:
 **Opening:** Scene-first. Never a framing device.
 
 **Paragraph rhythm:** Long builds pressure, short drops it. Bold sparingly — for real emphasis only.
+
+**Line spacing (Neil, 7 Dec 2026, his writing style):** a list, or a run of short sentences, sits on stacked lines with no gap between them. A blank line goes only between beats. "Neil" sits on its own line with a blank line either side. In Kit, build a stacked run as one paragraph with line breaks inside it, never as separate paragraphs.
+
+```
+The kids' health.
+The weather.
+If the boiler man had been.
+Then I was at pick-up.
+
+Twelve minutes. Not one real thing said.
+```
 
 **The try-this action:** One per email maximum. Specific, low-barrier, doable this week.
 

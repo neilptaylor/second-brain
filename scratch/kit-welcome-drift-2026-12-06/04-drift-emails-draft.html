@@ -1,118 +1,102 @@
 <html><body>
-<h1>The Drift v3: email drafts (6 Dec 2026)</h1>
-<p>Six emails after the Welcome, 21 days in all. Drafts for Neil. Nothing is in Kit yet.</p>
-<p><b>Timing (days from the Welcome):</b> Welcome day 0, D1 day 4, D2 day 8, D3 day 11, D4 day 14, D5 day 16, D6 day 18, exit tag day 21. The gaps go 4, 4, 3, 3, 2, 2.</p>
-<p><b>Kit delays:</b> the automation waits 4 days after the Welcome, then starts the Drift. D1 has a delay of 0. After that the delays are D2 4, D3 3, D4 3, D5 2 and D6 2 days. Then the automation waits 3 days and adds the exit tags.</p>
-<p><b>Call link (all emails):</b> https://calendly.com/meandmyoldman/30min-family-story-discovery-session?utm_source=kit&amp;utm_medium=email&amp;utm_campaign=the-drift&amp;utm_content=[email number]</p>
-<p><b>Placeholders</b> look like <b>[ASSET: ...]</b> or <b>[NEIL: ...]</b>. Your to-do list is in the plan doc, section 0.</p>
+<h1>The Drift v3: email drafts (v2, 7 Dec 2026)</h1>
+<p>Six emails after the Welcome, 21 days in all. Built in Kit as unpublished drafts (see doc 2, section 7). The change log is at the bottom.</p>
+<p><b>Timing (days from the Welcome):</b> Welcome day 0, D1 day 4, D2 day 8, D3 day 11, D4 day 14, D5 day 16, D6 day 18, exit tags day 21. Sends Monday to Friday only, 9am Madrid, so a weekend adds a day or two.</p>
+<p><b>House style for these emails (from your edits):</b> subject and preview in lower case, no full stop on the preview. Lists and runs of short sentences sit on stacked lines with no gap. A blank line only between beats.</p>
+<p><b>Call link (all emails):</b> https://calendly.com/meandmyoldman/30min-family-story-discovery-session?utm_source=kit&amp;utm_medium=email&amp;utm_campaign=the-drift&amp;utm_content=[email]</p>
+<p><b>Placeholders</b> look like <b>[ASSET: ...]</b>. Your to-do list is in the plan doc, section 0.</p>
 <hr>
 <h2>D1, day 4: the dishwasher, and the family-type poll</h2>
-<p><b>Subject:</b> We talk about the dishwasher<br><b>Preview:</b> That's the level we're at.<br><b>Tags on click:</b> Type: Catch-Up / Type: Greatest Hits / Type: Between Two Worlds / Type: Drips and Drabs / Type: Don't Go There. The P.S. link for In memory readers adds Int: In memory audio.</p>
+<p><b>Subject:</b> we talk about the dishwasher<br><b>Preview:</b> that's the level we're at<br><b>Tags on click:</b> Type: Catch-Up / Type: Greatest Hits / Type: Between Two Worlds / Type: Drips and Drabs / Type: Don't Go There. The In memory P.S. link adds Int: In memory audio.</p>
 <p>Hey,</p>
 <p>A while back I spoke to my mum.</p>
 <p>We talked for twelve minutes. I know it was twelve because I checked afterwards, wondering where the time went.</p>
-<p>The kids' health. The weather. Whether the boiler man had been. A dishwasher making a noise it didn't used to make. A letter from the energy company she wasn't sure about.</p>
-<p>Then I was at pick-up.</p>
+<p>The kids' health.<br>The weather.<br>If the boiler man had been.<br>A dishwasher making a noise it didn't used to make.<br>A letter from the energy company she wasn't sure about.<br>Then I was at pick-up.</p>
 <p>Twelve minutes. Not one real thing said.</p>
-<p>What I didn't tell her: I'd been thinking about her a lot. About her brother's health. About the stories she told at the dinner table when I was nine. About the fact that I don't actually know what her twenties were like.</p>
-<p>Nobody stopped loving each other. Life just got full.</p>
-<p>Family after family, I've noticed every family tells its story in one of five ways. Nobody chose theirs. It just happened while everyone was busy.</p>
-<p><b>Which one sounds like home?</b></p>
-<p>→ <a href="#">Catch-Up</a>: we talk all the time, we just never get past "how's work" and "how's Dad's hip"<br>→ <a href="#">Greatest Hits</a>: five stories at every dinner, and I still don't know where he grew up<br>→ <a href="#">Between Two Worlds</a>: I built a life somewhere new, and the calls home default to the weather<br>→ <a href="#">Drips and Drabs</a>: a tidbit at Christmas, a fragment at a funeral, never the full picture<br>→ <a href="#">Don't Go There</a>: the stories are all in there, we've just never found a way to hear them</p>
+<p>What I didn't tell her: I'd been thinking about her a lot.<br>About her brother's health.<br>About the stories she told at the dinner table when I was nine.<br>About the fact that I don't actually know what her twenties were like.</p>
+<p>And because of what I do now everyday, I realise it's this natural drift.</p>
+<p>Nobody has stopped loving each other. Life just gets full.</p>
+<p>After 410 hours now, I've noticed every family tells its story in one of five ways.</p>
+<p>Nobody chose theirs. It just happened while everyone was busy.<br><b>Which one sounds like home?</b><br>→ <a href="#">Catch-Up</a>: we talk all the time, we just never get past "how's work" and "how's Dad's hip"<br>→ <a href="#">Greatest Hits</a>: five stories at every dinner, and I still don't know where he grew up<br>→ <a href="#">Between Two Worlds</a>: I live far away from home, and the visits are so packed, we never talk<br>→ <a href="#">Drips and Drabs</a>: a tidbit at Christmas, a fragment at a funeral, never the full picture<br>→ <a href="#">Don't Go There</a>: the stories are all in there, we've just never found a way to hear them</p>
 <p>Click the one that fits. You'll get a short page on that pattern, and the one question that tends to open it up.</p>
 <p>Neil</p>
-<p><b>[Kit conditional block. Only readers tagged Who: In memory see this P.S.]</b><br><code>{% if subscriber.tags contains "Who: In memory" %}</code></p>
-<p>P.S. You told me you've already lost someone, so this one is just for you. Last year a wife asked me to capture the life story of her husband, who'd passed away, for the children he would never meet. This is her, in her own words. <a href="#">Listen to her (ASSET: length)</a></p>
-<p><code>{% else %}</code></p>
-<p>P.S. Next time you ring, skip the dishwasher. Try: "Tell me something about your life I don't know." Then count to five before you say anything.</p>
-<p><code>{% endif %}</code></p>
-<p><b>[ASSET: the five Lovable type pages, one per link. The wife's audio as an unlisted YouTube video or a page on the site. Until it moves, keep the current filekit player link.]</b></p>
+<p><b>[Kit conditional block. Only readers tagged Who: In memory see the first P.S.]</b></p>
+<p><code>{% if subscriber.tags contains "Who: In memory" %}</code></p>
+<p>P.S. You told me you've already lost someone, so this one is just for you. Last year a wife asked me to capture the life story of her husband, who'd passed away, for the children he would never meet. This is Sarah, in her own words. <a href="https://youtu.be/acCqlvpRNJk">Listen to Sarah (1 min)</a><br><code>{% else %}</code><br>P.S. Next time you ring, skip the dishwasher. Try: "Tell me something about your life I don't know." Then count to five before you say anything.<br><code>{% endif %}</code></p>
+<p><b>[ASSET: the five Lovable type pages. Copy decks are in doc 5. The links point to meandmyoldman.co.uk/family/[type] and will 404 until the pages are live.]</b></p>
 <hr>
-<h2>D2, day 8: the transformation (the green tweed jacket, and Stephen)</h2>
-<p><b>Subject:</b> It came out of nowhere<br><b>Preview:</b> Four hours in. A story nobody had heard.<br><b>Tag on click:</b> Int: Stories and films</p>
+<h2>D2, day 8: what happened next (Jessica and the Noifelds)</h2>
+<p><b>Subject:</b> we booked family trips<br><b>Preview:</b> what happened after the recordings<br><b>Tag on click:</b> Int: Stories and films</p>
 <p>Hey,</p>
-<p>It was the second family I ever worked with.</p>
-<p>The dad was a brilliant storyteller. Warm, generous, didn't need much prompting. Four hours across two sessions: childhood, career, marriage, being a dad. I thought we were done.</p>
-<p>Then, in the last session, he almost talked over me. He wanted to tell me about a dream he'd had about his own dad.</p>
-<p>"I was there, and my dad came up to me. He was wearing his green tweed jacket, the one he always wore. He held out his hand. I grabbed it. And we just started walking."</p>
-<p>He paused.</p>
-<p>"He was really real. He was in 3D. It was the most real dream I've ever had. And then I woke up."</p>
-<p>I rang his son afterwards. Stephen's a mate of mine. Had his dad ever told him that dream?</p>
-<p>He hadn't. Not Stephen, not his mum, nobody.</p>
-<p>It took four hours for that story to find its way out. He wasn't hiding it. Nobody had ever made enough room for it.</p>
-<p>When it was all done, Stephen said this:</p>
-<p>"Value now, value going through the process. Value in the future to whoever wants to listen to it."</p>
-<p>You can hear me tell the jacket story, and Stephen say it himself, here:</p>
-<p>→ <a href="#">Hear the dream, and Stephen (ASSET: length, about 90 secs)</a></p>
+<p>It was Ben's idea.</p>
+<p>His dad, Ronen, wasn't well. He was going through treatment.</p>
+<p>Ben thought his dad might like somewhere else to put his mind for a while.<br>The travels.<br>The adventures.<br>The joyful years.</p>
+<p>So we recorded. Ronen, his wife, his children.</p>
+<p>I thought that was the job. Capture the stories, craft the episodes, hand them over.</p>
+<p>It wasn't the end of anything.</p>
+<p>When I spoke to Ben's sister Jessica afterwards, she told me what happened next.<br>They'd booked family trips.<br>They were spending more time together.<br>And they'd been to the places Ronen talks about in his recordings. He wasn't well enough to go, so his best friend took them instead. Every place he'd described.</p>
+<p>"So we brought it to life."</p>
+<p>You can hear Jessica tell it herself, here:<br>→ <a href="https://www.meandmyoldman.co.uk/clip?utm_source=kit&amp;utm_medium=email&amp;utm_campaign=the-drift&amp;utm_content=d2-jessica">Watch Jessica (1 min 40)</a></p>
 <p>Neil</p>
-<p>P.S. The stories that matter most are rarely the ones people are ready to tell. They're the quiet ones underneath, waiting for a room big enough.</p>
-<p><b>[ASSET: Neil on the Terry Willis podcast (youtube.com/watch?v=21DyjC-4IU4) telling the jacket story, cut with Stephen Value.mp4 (Drive, Turners). Unlisted on YouTube.]</b></p>
+<p>P.S. Every family has a Ben. The one who has the idea, and then actually says it out loud. Sometimes it's you.</p>
+<p><b>[ASSET: done. Jessica's short (https://youtube.com/shorts/U7cG2oH5e6k) is already on /clip. The UTM tells us the visit came from this email.]</b></p>
 <hr>
 <h2>D3, day 11: the siblings</h2>
-<p><b>Subject:</b> "I thought this was about Dad's stories. I was wrong."<br><b>Preview:</b> The bit nobody sees coming.<br><b>Tag on click:</b> Int: Siblings</p>
+<p><b>Subject:</b> "i thought this was about dad's stories. i was wrong."<br><b>Preview:</b> the bit nobody sees coming<br><b>Tag on click:</b> Int: Siblings</p>
 <p>Hey,</p>
-<p>Every family I work with comes in for the same reason. Mum or Dad. Their stories, their voice.</p>
-<p>That's real. But it's not what surprises them.</p>
-<p>A few weeks in, the family WhatsApp group changes. It's been logistics for years, the odd meme, a photo of the kids. Then someone shares a photo of Mum you've never seen. Someone sends a voice note at 11pm, laughing about something Dad said in his session.</p>
+<p>Every family I work with comes in for the same reason. Mum or Dad.</p>
+<p>Their stories, their voices.<br>But it's not what surprises them.</p>
+<p>A few weeks in, the family WhatsApp group changes.<br>It's been logistics for years, the odd meme, a photo of the kids.<br>Then someone shares a photo of Mum you've never seen.<br>Someone sends a voice note at 11pm, laughing about something Dad said in his session.</p>
 <p>And the brothers and sisters start talking. Properly.</p>
-<p>One brother told me:</p>
-<p>"We've earned way more than ten episodes. We've earned a connection that wasn't existing."</p>
+<p>One brother told me: "We've earned way more than ten episodes. We've earned a connection that wasn't existing."</p>
 <p>Not a connection that broke. One that had never been built. When do siblings ever sit down and talk about the family they grew up in?</p>
-<p>Here are four of them, in their own words:</p>
-<p>→ <a href="#">Watch them (ASSET: 60 secs)</a></p>
-<p>Everyone comes for the parent. Nobody expects the siblings.</p>
+<p>Here are four of them, in their own words:<br>→ <a href="https://youtu.be/8ZlRqI6IfYw">Watch them (1 min)</a><br>Everyone comes for the parent. Nobody expects the siblings.</p>
 <p>Neil</p>
 <p>P.S. If you've got a brother or sister who'd recognise themselves in this, forward it on. A nudge from a newsletter can work where a nudge from you hasn't.</p>
-<p><b>[ASSET: 60-sec montage of Axel, Delphine Dumont, Leah Johansson and Laura Frith, each on their siblings. Sharp, with pace. Unlisted on YouTube.]</b></p>
 <hr>
-<h2>D4, day 14: hear the work</h2>
-<p><b>Subject:</b> I've never let you hear one<br><b>Preview:</b> Two weeks of emails, and not a single minute of it.<br><b>Tag on click:</b> Int: Hear the work</p>
+<h2>D4, day 14: hear the work (Abel and Keith)</h2>
+<p><b>Subject:</b> i've never let you hear one<br><b>Preview:</b> two weeks of emails, and not a single minute of it<br><b>Tag on click:</b> Int: Hear the work</p>
 <p>Hey,</p>
-<p>Two weeks of emails from me. A dishwasher, a green tweed jacket, a WhatsApp group that came back to life.</p>
+<p>Two weeks of emails from me.<br>A dishwasher.<br>A family trip to places a dad could only describe.<br>A WhatsApp group that came back to life.</p>
 <p>And I've never once let you hear what I actually make.</p>
-<p>So here's a minute of the Smiths.</p>
-<p><b>[NEIL: one or two lines on who's speaking and what the moment is. I won't describe it until you tell me.]</b></p>
-<p>→ <a href="https://www.meandmyoldman.co.uk/clip?utm_source=kit&amp;utm_medium=email&amp;utm_campaign=the-drift&amp;utm_content=d4-smiths-memento">Listen to the Smiths (ASSET: length)</a></p>
-<p>One mum, Jane, said something straight after her sessions that I still think about:</p>
-<p>"It was like my epitaph, but I was present."</p>
-<p>She heard what her children think of her. Not in a eulogy. Now, while she could take it in.</p>
+<p>So here's Abel, and his dad, Keith.</p>
+<p>Keith, aged four or five, wrestling with his own dad. The cellar door hadn't shut properly. The match finished with the two of them at the bottom, in the coal.</p>
+<p>"Standing there covered in coal dust, just giggling like mad."</p>
+<p>Then Keith, about his dad: "That's my idea of parenting."<br>→ <a href="https://youtu.be/8GTBfATOPwo">Listen to Abel and Keith (3 mins)</a></p>
+<p>Abel told me that by the last three chapters it hit him how much this would mean "5 years down the line, 10 years down the line, 20 years down the line".</p>
 <p>Neil</p>
 <p>P.S. Headphones help. So does a quiet room.</p>
 <hr>
 <h2>D5, day 16: the invitation</h2>
-<p><b>Subject:</b> Someone has to go first<br><b>Preview:</b> It's probably you.<br><b>Tag on click:</b> Int: Book a call</p>
+<p><b>Subject:</b> someone has to go first<br><b>Preview:</b> it's probably you<br><b>Tag on click:</b> Int: Book a call</p>
 <p>Hey,</p>
 <p>In every family I've worked with, there's one person who made it happen.</p>
-<p>Not the closest to Mum or Dad. Not the one with the most free time. The one who stopped thinking about it and did something.</p>
-<p>They always sound the same:</p>
-<p>"I've been meaning to do this for years."</p>
-<p>"I just knew if I didn't make it happen, nobody would."</p>
-<p>Your brother won't bring it up. It isn't on your sister's radar. And your parents would never ask, because they don't think their stories are worth the fuss.</p>
-<p>So it falls to you. I know the weight of that.</p>
-<p>The good news: the person who goes first doesn't carry it for long. The moment you say "I want us to do this", everyone else exhales. Your sister says "I've been thinking the same." Your dad says "I didn't think anyone was interested."</p>
+<p>Not the closest to Mum or Dad.<br>Not the one with the most free time.<br>The one who stopped thinking about it and did something.</p>
+<p>They always sound the same:<br>"I've been meaning to do this for years."<br>"I just knew if I didn't make it happen, nobody would."</p>
+<p>Your brother won't bring it up. It isn't on your sister's radar.<br>And your parents would never ask, because they don't think their stories are worth the fuss.</p>
+<p>So it falls to you.<br>I know the weight of that.</p>
+<p>The good news: the person who goes first doesn't carry it for long.</p>
+<p>The moment you say "I want us to do this", everyone else exhales.<br>Your sister says "I've been thinking the same."<br>Your dad says "I didn't think anyone was interested."</p>
 <p>If you want to talk it through, book a call. Thirty minutes. You tell me about your mum or dad and the rest of the family. I'll ask a few questions, and I'll tell you honestly whether this is something I can help with.</p>
 <p>Here's me explaining the thirty minutes, so you know what you're walking into:</p>
 <p><b>[ASSET: 45-sec call video. Script in the plan doc, section 9.]</b></p>
-<p>→ <a href="https://calendly.com/meandmyoldman/30min-family-story-discovery-session?utm_source=kit&amp;utm_medium=email&amp;utm_campaign=the-drift&amp;utm_content=d5-call">Book a 30-minute call</a></p>
-<p>One thing worth knowing. I do every interview myself, so I take on five families a month, and I book my award-winning editors in for each one before we start. <b>[NEIL: optional, only if true at send time: "January has [X] places left."]</b></p>
+<p>→ <a href="https://calendly.com/meandmyoldman/30min-family-story-discovery-session?utm_source=kit&amp;utm_medium=email&amp;utm_campaign=the-drift&amp;utm_content=d5-call">Book a 30-minute call</a><br>One thing worth knowing. I do every interview myself, so I only take on five families a month, and I book my award-winning editors in for each one before we start.</p>
 <p>Neil</p>
 <p>P.S. If you're not ready for a call, tell one person this week. A partner, a sibling, a friend. Say it out loud: "I want to hear Mum's stories properly." That's going first too.</p>
 <hr>
 <h2>D6, day 18: what people ask before they book</h2>
-<p><b>Subject:</b> What if he won't talk?<br><b>Preview:</b> And the other two things everyone asks me.<br><b>Tag on click:</b> Int: Book a call</p>
+<p><b>Subject:</b> what if he won't talk?<br><b>Preview:</b> and the other two things everyone asks me<br><b>Tag on click:</b> Int: Book a call</p>
 <p>Hey,</p>
 <p>Three things come up on almost every call. Here are my honest answers.</p>
 <p><b>"He won't talk. He's just not like that."</b></p>
 <p>Most of the dads I sit with were described to me that way first. Some are shy. Some are the life of the party and still say nothing about themselves.</p>
-<p>What changes is who's asking. One son told me afterwards:</p>
-<p>"I wouldn't have got it any other way. Even if I'd asked him myself. Having someone who isn't me, my brother, my sister, it was different. He told stuff he'd never told us."</p>
-<p>If your dad's the shy sort, I'm happy to have a chat with him first. He'll meet me, realise I'm a regular bloke who just wants to help him share some stories for his kids and grandkids, and it tends to go from there.</p>
-<p><b>"What if something comes out?"</b></p>
-<p>Stories, not skeletons. I'm not there to dig up family secrets. I'm there to capture how someone actually lived: the small details, the phrase only they say, the way they laugh at their own jokes.</p>
+<p>What changes is who's asking.</p>
+<p>One son told me afterwards:<br>"I wouldn't have got it any other way. Even if I'd asked him myself. Having someone who isn't me, my brother, my sister, it was different. He told stuff he'd never told us."</p>
+<p>If your dad's the shy sort, I'm happy to have a chat with him first.<br>He'll meet me, realise I'm a regular bloke who just wants to help him share some stories for his kids and grandkids, and it tends to go from there.</p>
+<p><b>"What if something comes out?"</b><br>Stories, not skeletons. I'm not there to dig up family secrets. I'm there to capture how someone actually lived: the small details, the phrase only they say, the way they laugh at their own jokes.</p>
 <p><b>"Can't we just do it ourselves?"</b></p>
 <p>You can, and I'd love you to try. In 2013 Dad and I started a biography of sorts. We got to twelve pages. They're lovely. But I can't hear him in them.</p>
-<p>If you'd like to talk about your family, the call is thirty minutes.</p>
-<p>→ <a href="https://calendly.com/meandmyoldman/30min-family-story-discovery-session?utm_source=kit&amp;utm_medium=email&amp;utm_campaign=the-drift&amp;utm_content=d6-call">Book a 30-minute call</a></p>
+<p>If you'd like to talk about your family, the call is thirty minutes.<br>→ <a href="https://calendly.com/meandmyoldman/30min-family-story-discovery-session?utm_source=kit&amp;utm_medium=email&amp;utm_campaign=the-drift&amp;utm_content=d6-call">Book a 30-minute call</a></p>
 <p>Neil</p>
 <p>P.S. I started Me &amp; My Old Man because I didn't go first with my own dad, Patrick. I had every intention. I had the questions in my head. What I didn't have was a deadline. Then dementia took the window. Six days after he passed away, my son was born. His middle name is Patrick. I can't go back. You still can.</p>
 <hr>
@@ -123,11 +107,24 @@
 <h2>Two alternative hooks per email</h2>
 <table border="1" cellpadding="4">
 <tr><td><b>Email</b></td><td><b>Hook A (subject / first line)</b></td><td><b>Hook B (subject / first line)</b></td></tr>
-<tr><td>D1</td><td>Twelve minutes, and the dishwasher won / "I timed a phone call with my mum once."</td><td>Five kinds of family. Which is yours? / "Every family tells its story in one of five ways."</td></tr>
-<tr><td>D2</td><td>The green tweed jacket / "He held out his hand. I grabbed it."</td><td>Four hours in / "I thought we were done. He didn't."</td></tr>
-<tr><td>D3</td><td>The group chat came back to life / "It was 11pm when the voice note came in."</td><td>Everyone comes for Mum and Dad / "Nobody books for the siblings."</td></tr>
-<tr><td>D4</td><td>A minute of the Smiths / "Headphones on for this one."</td><td>"It was like my epitaph, but I was present." / Open on Jane's line.</td></tr>
-<tr><td>D5</td><td>It's probably you / "In every family, one person makes it happen."</td><td>Your brother won't bring it up / "So it falls to you."</td></tr>
-<tr><td>D6</td><td>"He's just not like that" / "Most dads were described to me that way first."</td><td>Twelve pages / "In 2013 Dad and I started writing his life story."</td></tr>
+<tr><td>D1</td><td>twelve minutes, and the dishwasher won / "I timed a phone call with my mum once."</td><td>five kinds of family. which is yours? / "Every family tells its story in one of five ways."</td></tr>
+<tr><td>D2</td><td>it was ben's idea / "His dad, Ronen, wasn't well."</td><td>so we brought it to life / "His best friend took them instead."</td></tr>
+<tr><td>D3</td><td>the group chat came back to life / "It was 11pm when the voice note came in."</td><td>everyone comes for mum and dad / "Nobody books for the siblings."</td></tr>
+<tr><td>D4</td><td>covered in coal dust / "Keith was four or five, wrestling with his dad."</td><td>that's my idea of parenting / Open on Keith's line.</td></tr>
+<tr><td>D5</td><td>it's probably you / "In every family, one person makes it happen."</td><td>your brother won't bring it up / "So it falls to you."</td></tr>
+<tr><td>D6</td><td>"he's just not like that" / "Most dads were described to me that way first."</td><td>twelve pages / "In 2013 Dad and I started writing his life story."</td></tr>
 </table>
+<hr>
+<h2>Change log (7 Dec 2026)</h2>
+<ol>
+<li>Your line spacing is now the house style: stacked lines for lists and short runs, a blank line only between beats. Applied to every email, and built that way in Kit.</li>
+<li>Every subject and preview is lower case, with no full stop on the preview.</li>
+<li>D1: your edits kept word for word (the 410 hours line, "Between Two Worlds" rewritten, the drift line). The In memory P.S. now links to Sarah's audio on YouTube (1 min) and names her.</li>
+<li>D2 is rewritten around Jessica and the Noifelds: Ben's idea, Ronen's treatment, the family trips, and his best friend taking them to every place Ronen described. Link goes to /clip with a d2 UTM. The green tweed jacket and Stephen are out of the Drift and free for a broadcast.</li>
+<li>D3: the link is live (siblings montage, 59 secs).</li>
+<li>D4 is now Abel and Keith ("Standing the Test of Time", 3 mins): the coal cellar, "That's my idea of parenting", and Abel's "5 years down the line" line. Jane's epitaph line comes out of D4 and stays available for the Warm drip.</li>
+<li>D5: the "January has X places left" placeholder is gone. The series stays timeless: "I only take on five families a month".</li>
+<li>Hooks updated for D2 and D4.</li>
+<li>Sign-offs: "Neil" sits on its own line with a blank line either side in every email (D3 and D5 fixed).</li>
+</ol>
 </body></html>
