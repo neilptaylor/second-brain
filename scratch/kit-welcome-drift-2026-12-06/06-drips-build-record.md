@@ -28,8 +28,16 @@ LIVE 7 Dec 2026. All 23 emails published, router and Booked automations on, exit
 
 - Clip B live in Drifted 1: Nicola, Geoff and dad at the pub, https://youtu.be/paRRrLVt7FY (tag Int: Stories and films).
 - Clip C live in Story Hunter 1: the Josephides olive story, https://youtube.com/shorts/DC4i57_t1mA (tag Int: Hear the work). Replaced the Terry Willis link. Preview text now "eight hours, and one they'd never heard".
-- Clip A cut, waiting for its YouTube link: Geoff to his dad, "I felt like you really warmed up, dad", 21s, from the Griffiths wrap up (Families/Griffiths/06 Extras/Geoff testimonial.mp4, 1:18.7 to 1:40.1, Neil's panel cropped out). Goes in Closed book 1 after "He told stuff he'd never told us."
+- Clip A live in Closed book 1 (10700660): Geoff to his dad, "I felt like you really warmed up, dad", 21s, https://youtube.com/shorts/HM6W7Mgx1jA (tag Int: Stories and films). Recut so Geoff fills the frame. Sits after "He told stuff he'd never told us." with the line "And here's Geoff, telling his own dad how much he'd opened up."
 - All three cuts: Drive, Claude Outputs/Drip clips 2026-12-07.
+
+## Who does what around a call (agreed with Neil, 7 Dec)
+
+- Calendly sends every before-call email, tied to the meeting itself. Discovery calls keep their existing Brian and Noel emails (1hr, 24hr, 48hr). Making It Happen gets new clips only, so a family doing discovery then Making It Happen never sees a repeat.
+- Kit only tags. Booked automation 2400244 now runs: Heat: Booked, exit the router (2400242), end. The "before we talk" email (10700650) no longer sends.
+- Every live call type redirects to https://meandmyoldman.co.uk/booked with event details passed, which tags Heat: Booked via the kit-booked function: 45min and 30min Making It Happen, 1hr Discovery, 1hr Family Story Discovery, 1hr Family Discovery, 30min and 20min Family Story Discovery, 45min Warm Intros. Warm Intros lost its custom confirmation links (website, Instagram, LinkedIn) as a result; they're still saved in Calendly, just not shown.
+- A call booked through the Calendly connector (create_invitee) doesn't tag. Book through the booking page instead.
+- Making It Happen email 1 (1hr after booking, Vaughan clip, Drive 1k8h-RMfO5gqdv9yO8l6S5ZUHk4tRXl6s) drafted, not saved: waiting on Neil's yes to the exact text. Email 2 (24hr before) still to draft.
 
 ## Adding the assets later
 

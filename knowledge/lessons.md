@@ -813,3 +813,9 @@ A lapsed lead who has said no to recording their parent (Adrian Gregory, Rupert 
 ## 7 Dec 2026: one scarcity line, and it has to be true
 - Neil's real capacity as of 7 Dec: five families a month, one place left in January. Use exactly that in every chase (Tom, Rachel, Brownie, Dougie). Vague lines like "my pipeline's filling up" confuse Neil and the client. Never mix it with "January is booked, deposits for February" while a January place is still open.
 - Deposit only after a price is agreed (Tom, Petts). If the call hasn't fixed who's involved and the price (Rachel, Brownie, Dougie), chase the call with the scarcity line, then ask for the deposit on the call.
+
+## 7 Dec 2026: Calendly before-call emails and redirects
+- FINDING (Calendly email editor): inserting a variable drops focus, and shift+Home selects the whole body, so a pasted link can wipe the email. RULE: insert the link first, build the text round it, add the variable last, then read the preview.
+- FINDING (Calendly redirects): the confirmation redirect and the email automations can't be set by API or connector, only in the web app (event type, More options, Confirmation page). Closing the editor pane straight after Save throws an "unsaved changes" box; wait three seconds first.
+- RULE (Calendly automations): an automation that emails clients needs Neil's yes to the exact text before it is saved, same as any send.
+- FINDING (disk): with under 1 GB free, the Google Drive mount times out on every read. Check df before cutting clips.
