@@ -1,4 +1,4 @@
-# The Drift v3: email drafts (v2, 7 Dec 2026)
+# The Drift v3: email drafts (v2.1, 7 Dec 2026)
 
 Six emails after the Welcome, 21 days in all. Built in Kit as unpublished drafts (see doc 2, section 7). The change log is at the bottom.
 
@@ -45,6 +45,7 @@ Nobody has stopped loving each other. Life just gets full.
 After 410 hours now, I've noticed every family tells its story in one of five ways.
 
 Nobody chose theirs. It just happened while everyone was busy.
+
 **Which one sounds like home?**
 → [Catch-Up](#): we talk all the time, we just never get past "how's work" and "how's Dad's hip"
 → [Greatest Hits](#): five stories at every dinner, and I still don't know where he grew up
@@ -179,6 +180,8 @@ P.S. Headphones help. So does a quiet room.
 
 ## D5, day 16: the invitation
 
+*Live without the call video for now. When it's recorded, this goes back in above the call link: "Here's me explaining the thirty minutes, so you know what you're walking into:" then the video.*
+
 **Subject:** someone has to go first
 **Preview:** it's probably you
 **Tag on click:** Int: Book a call
@@ -208,10 +211,6 @@ Your sister says "I've been thinking the same."
 Your dad says "I didn't think anyone was interested."
 
 If you want to talk it through, book a call. Thirty minutes. You tell me about your mum or dad and the rest of the family. I'll ask a few questions, and I'll tell you honestly whether this is something I can help with.
-
-Here's me explaining the thirty minutes, so you know what you're walking into:
-
-**[ASSET: 45-sec call video. Script in the plan doc, section 9.]**
 
 → [Book a 30-minute call](https://calendly.com/meandmyoldman/30min-family-story-discovery-session?utm_source=kit&utm_medium=email&utm_campaign=the-drift&utm_content=d5-call)
 One thing worth knowing. I do every interview myself, so I only take on five families a month, and I book my award-winning editors in for each one before we start.
@@ -304,3 +303,6 @@ About 110 words. Look at the lens, and say it the way you'd say it to a friend.
 7. D5: the "January has X places left" placeholder is gone. The series stays timeless: "I only take on five families a month".
 8. Hooks updated for D2 and D4.
 9. Sign-offs: "Neil" sits on its own line with a blank line either side in every email (D3 and D5 fixed).
+10. The gap you put above "Which one sounds like home?" in D1 is back, in this doc and in Kit.
+11. This doc is now built so every blank line shows as a gap in Google Docs. The old build put each line in its own paragraph with no space, which is why your spacing disappeared.
+12. Going live now without the Patrick clip and the call video. The Welcome links stay on /mystory and D5 runs without the video line until you record it.

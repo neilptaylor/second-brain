@@ -1,4 +1,4 @@
-# 5. Lovable copy decks: five family types, In memory, and /book (7 Dec 2026)
+# 5. Lovable copy decks: five family types, In memory, /book and /booked (v2, 7 Dec 2026)
 
 Seven short pages. Readers arrive from one click in D1 (or the Welcome, for In memory), so each page does one job: "that's literally us", then one small thing to try, then the call.
 
@@ -8,12 +8,28 @@ Seven short pages. Readers arrive from one click in D1 (or the Welcome, for In m
 2. H1: the type name
 3. The line they clicked, in quotes
 4. A short portrait (who this family is)
-5. "In their words": two or three real lines from families, anonymised
-6. "Why it happens": one paragraph, no blame
-7. "The question that tends to open it up"
-8. "Three things to try this week"
-9. Call block: one line, one button, "Book a 30-minute call"
-10. Footer link back to the newsletter
+5. **Early call button**, straight under the portrait: one line, one button (copy below, the same on every page)
+6. "In their words": two or three real lines from families, anonymised
+7. "Why it happens": one paragraph, no blame
+8. "The question that tends to open it up"
+9. "Three things to try this week"
+10. Call block at the end: the page's own line, one button, "Book a 30-minute call"
+11. Footer link back to the newsletter
+
+**Why two buttons.** Someone who reads the portrait and thinks "that's us" is ready then, not six sections later. The early button catches them. The end button catches the ones who needed the tips first. Both go to the same place, with utm_content [slug]-top and [slug]-end, so we can see which one gets pressed.
+
+**Early call button copy (every family-type page):**
+
+If this is your family, I'd love to hear about them.
+[Book a 30-minute call]
+
+On /in-memory the early button sits under the opening and reads: "If there's someone you'd like to start with, I'm here." [Book a 30-minute call]
+
+**Imagery, optional for v1.** Go without if it costs you time. If you have them to hand:
+
+1. **Your headshot** by the end call block, small and round. A face next to the button makes a stranger more likely to book. This is the one worth doing.
+2. **One photo per page**, only if it's real and you have permission: hands holding an old photo, a kitchen table with two mugs, a phone on a table mid-call. No stock photos of smiling families, they read as an advert.
+3. **/in-memory:** nothing apart from the Sarah embed.
 
 **The Kit tag is set by the click in D1, so the pages need no form.** The call button goes to /book once it exists (doc 2, section 8). Until then, Calendly: https://calendly.com/meandmyoldman/30min-family-story-discovery-session?utm_source=lovable&utm_medium=page&utm_campaign=the-drift&utm_content=[slug]
 
@@ -293,7 +309,27 @@ If there's someone you'd like to start with, tell me about them. Thirty minutes,
 **H1:** Thirty minutes, about your family
 **Line under it:** You tell me about your mum or dad, and the rest of the family. I'll ask a few questions, then tell you honestly whether I can help. You don't need anything figured out.
 **Then:** the Calendly 30-minute inline embed, full width.
-**Build note for Lovable:** use Calendly's inline embed so the UTMs on the page address pass through to the booking.
+**Build note for Lovable:** use Calendly's inline embed so the UTMs on the page address pass through to the booking. Point every call button on the family pages at /book (keeping the page's UTMs), not straight at Calendly.
+
+---
+
+## /booked (the thank-you page after booking)
+
+**Page title:** You're booked in | Me & My Old Man
+**H1:** You're booked in
+**Line under it:** Thank you. You'll get a calendar invite from Calendly in the next minute or two.
+**Then:**
+
+Nothing to prepare.
+Bring a cuppa, and have a think about one thing before we talk: who in the family would be first to say yes?
+
+See you soon,
+Neil
+
+**Build note for Lovable (paste as is):**
+When the page loads, read invitee_email, utm_source, utm_medium, utm_campaign and utm_content from the page address. If invitee_email is there, send a POST to https://qzyriepsoxfcnziydobk.supabase.co/functions/v1/kit-booked with a JSON body {"email": invitee_email, "utm_source": ..., "utm_medium": ..., "utm_campaign": ..., "utm_content": ...}. Do it once, in the background, and show the page whatever the response. No form, no login.
+
+**One setting for you in Calendly (2 minutes):** the 30-minute event, Booking page options, Confirmation page: "Redirect to an external site", URL https://meandmyoldman.co.uk/booked, and tick "Pass event details to your redirected page". That's what hands /booked the email and UTMs, which tags Heat: Booked in Kit, which stops D5 and D6 asking them to book again.
 
 ---
 

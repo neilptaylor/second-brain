@@ -1,25 +1,29 @@
-# 2. The Drift v4: Data and Plan (updated 7 Dec 2026)
+# 2. The Drift v4.1: Data and Plan (live 7 Dec 2026)
 
 Replaces "The Drift v3" doc. The emails are in doc 4, the tags and drips in doc 3, the Lovable copy in doc 5. Every decision and change is logged at the bottom.
 
-## 0. Status: what's built, what's still yours
+## 0. Status: live in Kit since Mon 7 Dec
 
-**Built in Kit, all switched off and waiting for your review (section 7 has the links):** the Welcome, D1 to D6, every tag, every link trigger, the entry automation and the exit automation.
+**Live now:**
 
-**Assets, done:**
+- The Welcome and D1 to D6 are published. D1 to D6 send Monday to Friday, 9am Madrid.
+- Both v3 automations are on: Entry (lead magnets into the Welcome) and Welcome + Drift + Exit tags.
+- The Welcome links go to /my-story with UTMs. The /mystory links were 404s, caught before go-live.
+- D5 has no video placeholder. D5 and D6 skip the booking ask for anyone tagged Heat: Booked.
+- The kit-booked function is live in Supabase. It tags Heat: Booked when /booked sends it an email.
 
-- **D1 In memory P.S.:** Sarah's audio, https://youtu.be/acCqlvpRNJk (56 secs).
-- **D2:** Jessica, https://youtube.com/shorts/U7cG2oH5e6k (1 min 40). Readers go to /clip, where she already lives.
-- **D3:** the siblings montage, https://youtu.be/8ZlRqI6IfYw (59 secs).
-- **D4:** Abel on his dad Keith, "Standing the Test of Time", https://youtu.be/8GTBfATOPwo (3 mins).
-- **Playbook edits:** done by you.
+**Old automations:**
 
-**Still yours:**
+- 107Q (1942366) and Playbook (2064123) no longer take new people. Their 107Q and Playbook triggers now point at a tag nobody gets, "ZZ Retired trigger (never apply)". The 98 people already in them finish as normal.
+- Still on: 10Q (1928234) and FOMO LP (1763635). Their forms aren't in the new Entry automation yet, so switching them off would leave new 10Q and LP sign-ups with nothing.
+- Still on: the tag housekeeping pair (2070159, 2070161). They retire once the old Drift is empty.
 
-1. **Welcome:** record the Patrick clip (tomorrow). Send me the YouTube link and I'll swap the seven Welcome links over from /mystory. They're highlighted in yellow in Kit.
-2. **D5:** record the 45-second call video (script in section 9). Until then D5 carries a yellow placeholder in Kit.
-3. **Lovable:** build the five family-type pages and the In memory page from doc 5. The D1 links already point at their slugs, so they must be live before D1 goes out.
-4. **Publish** in the order set out in section 7.
+**Still yours, in this order:**
+
+1. **By Thu 10 Dec: the Lovable pages** from doc 5 (five family types, In memory, /book, /booked). D1 goes out on Fri 11 Dec at the earliest, and its links 404 until these exist.
+2. **Calendly:** set the redirect to /booked (doc 5 has the two-minute steps).
+3. **Record the Patrick clip.** Send me the link and it goes into the Welcome.
+4. **Record the 45-second call video** (script in section 9). It goes back into D5.
 
 ## 1. The objective
 
@@ -154,6 +158,15 @@ About 110 words. Say it to the lens, as you'd say it to a friend.
 ---
 
 ## Decisions and change log
+
+**v4.1, 7 Dec 2026 (go-live):**
+
+1. Everything published and switched on. Your call was to go live now and add the two recordings later.
+2. Kit's "Hold at entry" would have frozen the 95 people already in 107Q, so it wasn't used. The old triggers were repointed instead.
+3. The Welcome links were fixed from /mystory (404) to /my-story.
+4. D1 to D6 send Monday to Friday. They had been set to every day.
+5. /book and /booked go ahead. They stop booked people being asked to book again, and they tie each booking to the email that sent it.
+6. The drips after day 21 are designed in doc 3 v4 and on the whiteboard. They aren't built in Kit yet.
 
 **v4, 7 Dec 2026 (from your green and orange notes):**
 

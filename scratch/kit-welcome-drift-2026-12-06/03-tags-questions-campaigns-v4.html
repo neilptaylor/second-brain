@@ -1,0 +1,149 @@
+<html><body>
+<h1>3. Tags, Questions and Campaigns v4 (7 Dec 2026)</h1>
+<p>Replaces v3. Everyone leaves the Drift with tags, and the tags decide what they get next. The flow map is in the artifact (section 0). Decisions and changes are logged at the bottom.</p>
+<p><br></p>
+<p><b>Your to-do is in doc 2, section 0. The clip briefs for the drips are in section 5.</b></p>
+<h2>0. The flow map</h2>
+<p>Every path, every email and what each one serves, as a mind map: https://claude.ai/artifact/4dguq2mEXxjWLGwXQ8kzF6 (the "Flow map" section).</p>
+<h2>1. How the loop works</h2>
+<ol><li><b>Drift</b>, 21 days. The Welcome plus six emails. Two polls and four content clicks build a profile.</li><li><b>Exit</b>, day 21 (three days after D6). Every reader gets one Heat tag, and their Stage moves to Drip.</li><li><b>Segment drip</b>, straight away. Three emails over 7 to 10 days, written for that Heat tag.</li><li><b>Listen</b>, 3 weeks. Saturday broadcasts only. Clicks keep adding Int tags.</li><li><b>Rest</b>, 4 weeks. Saturday broadcasts only, no drips.</li><li><b>Re-score.</b> Heat is recalculated from the last 7 weeks, and the next drip fires. Back to step 3.</li></ol>
+<p><br></p>
+<p>Drips never fire while someone has Seg: In Sales, Seg: In Progress, Buyer or Won. Cold readers stay on the list (section 4).</p>
+<h2>2. Tags</h2>
+<h3>Stage (yes, add it: one per person, alongside Heat)</h3>
+<p>Heat says how warm someone is. Stage says where they are in the loop. Without Stage you can't tell a Warm reader who's resting from a Warm reader halfway through a drip, and Kit needs that to know what to send next.</p>
+<p><br></p>
+<p>Stage: Welcome / Stage: Drift / Stage: Drip / Stage: Listen / Stage: Rest</p>
+<p><br></p>
+<p>In the rebuild these replace the three tags doing the job today: Welcome (Active), In Drift Sequence (active) and Drift-ED.</p>
+<h3>Heat (one per person, replaced at every re-score)</h3>
+<table border="1" cellpadding="4"><tr><th><b>Tag</b></th><th><b>Rule at exit</b></th><th><b>Next</b></th></tr><tr><td>Heat: Booked</td><td>Calendly booking during the Drift</td><td>Hand to Seg: In Sales, no drip</td></tr><tr><td>Heat: Hot</td><td>Clicked a call link (Int: Book a call), didn't book</td><td>Hot drip, plus your hustle list</td></tr><tr><td>Heat: Warm</td><td>Clicked at least one content link (D2, D3 or D4)</td><td>Warm drip</td></tr><tr><td>Heat: Quiet</td><td>Opened in the last 21 days, no clicks</td><td>Quiet drip</td></tr><tr><td>Heat: Cold</td><td>No opens in the last 21 days</td><td>Cold, stays on broadcasts</td></tr></table>
+<p><br></p>
+<p><b>One change:</b> Warm is now "one or more content clicks", not "two or more". Kit's automation conditions can check whether a tag is there, but they can't count clicks. Every rule above is a yes/no tag check, or Kit's "opened in the last X days" check, so the exit automation can run all of it with no workaround.</p>
+<h3>Who (Welcome poll)</h3>
+<p>Who: Mum / Who: Dad / Who: Both / Who: In-laws / Who: Partner / Who: Friend / Who: In memory</p>
+<p><br></p>
+<p>"In memory" replaces "Lost", which read like a lost lead. These readers get Sarah's audio in D1 and their own drip after the Drift.</p>
+<h3>Type (D1 poll)</h3>
+<p>Type: Catch-Up / Type: Greatest Hits / Type: Between Two Worlds / Type: Drips and Drabs / Type: Don't Go There</p>
+<h3>Int (set by the link they click)</h3>
+<table border="1" cellpadding="4"><tr><th><b>Email</b></th><th><b>Link</b></th><th><b>Tag</b></th></tr><tr><td>D1 (In memory P.S. only)</td><td>Listen to Sarah</td><td>Int: In memory audio (new)</td></tr><tr><td>D2</td><td>Watch Jessica (/clip)</td><td>Int: Stories and films (existing)</td></tr><tr><td>D3</td><td>Watch them (siblings montage)</td><td>Int: Siblings (new)</td></tr><tr><td>D4</td><td>Listen to Abel and Keith</td><td>Int: Hear the work (new)</td></tr><tr><td>D5, D6</td><td>Book a 30-minute call</td><td>Int: Book a call (existing)</td></tr><tr><td>Any broadcast</td><td>Snapshot or Christmas links</td><td>Int: Snapshot, Int: Christmas (existing)</td></tr></table>
+<p><br></p>
+<p><b>Int: Closed book is gone.</b> In v1 it was set by clicking the Playbook, which has now left the Drift. Whether a family is "closed book" now comes from the Type poll: Greatest Hits and Don't Go There.</p>
+<h3>Tidy-up</h3>
+<p>Agreed: retire once everyone has moved across. That means the 174 people in the old Drift have finished, and the old automations are off.</p>
+<p><br></p>
+<ul><li>Replaced by Stage tags: Welcome (Active), In Drift Sequence (active), Drift-ED, Segment: Drift-ED.</li><li>No longer used: Engaged (12), Automation entry, Snapshot Founding Wait List (0, duplicates snapshot-waitlist).</li><li><b>BringThisUp stays.</b> The new entry automation uses it as the Bring It Up trigger.</li></ul>
+<p><br></p>
+<p>I'll check each one has no live automation or form on it before deleting.</p>
+<p><br></p>
+<p><b>Kept:</b> remove subs, marianne, 107Q-retire and 107Q-joblackwell. These are your podcast-source tags.</p>
+<h2>3. Questions that collect data</h2>
+<table border="1" cellpadding="4"><tr><th><b>Where</b></th><th><b>Question</b></th><th><b>Answers (each one a link trigger)</b></th><th><b>Why it matters</b></th></tr><tr><td>Welcome</td><td>Who's on your mind as you read this?</td><td>My mum / My dad / Both of them / My in-laws / My partner / My friend / Someone I've already lost</td><td>Picks the drip and the pronouns.</td></tr><tr><td>D1</td><td>Which one sounds like home?</td><td>The five family types</td><td>Picks the Warm variant and the objection to handle. Each answer opens that type's page.</td></tr><tr><td>Warm and Quiet drips, email 1 or 2</td><td>What's stopping you from asking?</td><td>He won't open up / The siblings won't agree / The price / The timing's not right / I don't know where to start</td><td>Kit tags the answer, and the next email serves the matching reply (section 4).</td></tr><tr><td>Hot drip, email 2</td><td>What would make now the right time?</td><td>A birthday coming up / A health scare / I'm ready, just busy / Christmas</td><td>Finds the occasion buyer and the ticking-clock buyer.</td></tr><tr><td>Saturday broadcast, quarterly</td><td>Which stories do you want more of?</td><td>Closed-book dads / Siblings / Grief and the ones we've lost / Questions to ask / Behind the mic</td><td>Keeps the newsletter pointed at what they click.</td></tr></table>
+<p><br></p>
+<p>Always pair a poll with a reply ask. Clicks tell you who they are. A reply tells you why.</p>
+<h2>4. The drips, segment by segment</h2>
+<p>You were right: the plan collected Who, Type and Int, then sent nearly everyone the same thing. This is the fix. Three layers decide what each reader gets.</p>
+<p><br></p>
+<ol><li><b>Heat picks the drip.</b> Booked, In memory, Hot, Warm, Quiet or Cold.</li><li><b>Type picks the Warm variant.</b> Closed book, Drifted or Story Hunter.</li><li><b>Who and Int change the words and the asset inside every email.</b> One email, with Kit's conditional blocks, so "your dad" reads "your mum" for a Who: Mum reader, and a clip clicker gets a clip while an audio listener gets audio.</li></ol>
+<p><br></p>
+<p><b>Who goes where at day 21 (checked in this order, first match wins):</b></p>
+<p><br></p>
+<table border="1" cellpadding="4"><tr><th><b>Order</b></th><th><b>If they have</b></th><th><b>They get</b></th><th><b>Why first</b></th></tr><tr><td>1</td><td>Heat: Booked</td><td>Before our call (1 email)</td><td>Never ask a booked person to book</td></tr><tr><td>2</td><td>Who: In memory</td><td>In memory drip</td><td>Grief overrides heat. No urgency, ever</td></tr><tr><td>3</td><td>Heat: Hot</td><td>Hot drip</td><td>Closest to a call</td></tr><tr><td>4</td><td>Heat: Warm</td><td>Warm drip, variant by Type</td><td>Interested, needs the right story</td></tr><tr><td>5</td><td>Heat: Quiet</td><td>Quiet drip</td><td>Reading, not clicking. Find the blocker</td></tr><tr><td>6</td><td>Heat: Cold</td><td>One last email, then broadcasts</td><td>Don't chase</td></tr></table>
+<p><br></p>
+<p><b>Warm with no Type tag</b> (skipped the D1 poll): Int: Siblings or Int: Stories and films go to Drifted. Int: Hear the work goes to Story Hunter. Anyone else goes to Story Hunter.</p>
+<p><br></p>
+<p><b>Who, in every email.</b> One Kit snippet at the top of each drip email sets the words: Who: Mum gives "your mum", Who: Dad "your dad", Both "your mum and dad", In-laws "your in-laws", Partner "your partner's parents", Friend "the person you're thinking of", no tag "your mum or dad".</p>
+<p><br></p>
+<p>Every drip link carries utm_campaign=drip-[name] and utm_content=[email number], so a booking shows which drip email sent it.</p>
+<h3>Before our call (Heat: Booked)</h3>
+<p><b>Objective:</b> they turn up, relaxed, with someone in mind. Show-up rate is the number.</p>
+<p><br></p>
+<table border="1" cellpadding="4"><tr><th><b>#</b></th><th><b>When</b></th><th><b>Message</b></th><th><b>Asset</b></th><th><b>CTA</b></th></tr><tr><td>1</td><td>On booking</td><td>"Here's what the 30 minutes are." Bring a cuppa, nothing to prepare. One thing to think about: who in the family would be first to say yes.</td><td>[ASSET: 45-sec call video]</td><td>Reply: "Who are you thinking of?"</td></tr></table>
+<p><br></p>
+<p>Then out of the loop. Seg: In Sales takes over.</p>
+<h3>In memory (Who: In memory, any heat)</h3>
+<p><b>Objective:</b> move from "it's too late" to "who's still here". Then a call. Pain is the doorway, never the destination.</p>
+<p><br></p>
+<table border="1" cellpadding="4"><tr><th><b>#</b></th><th><b>Day</b></th><th><b>Objective</b></th><th><b>Message</b></th><th><b>Asset</b></th><th><b>CTA</b></th></tr><tr><td>1</td><td>1</td><td>Get a reply</td><td>Colin had every photo of Doreen, but no record of her voice. What you can still capture: the parent who's still here, the aunt, the friend.</td><td>None</td><td>Reply: "Who's still around who knew them?"</td></tr><tr><td>2</td><td>4</td><td>Show it's possible</td><td>Sarah, recording the people who loved her husband for children he'd never meet. If they already clicked her audio in D1, this moves to what she said afterwards.</td><td>The /in-memory page</td><td>Read Sarah's story</td></tr><tr><td>3</td><td>8</td><td>The call</td><td>Harriet: "I'm determined for it not to happen again." Regret into action.</td><td>Harriet's verbatim (section 4a)</td><td>Book a call, "at your pace"</td></tr></table>
+<h3>Hot (clicked a call link, didn't book)</h3>
+<p><b>Objective:</b> a booking within 10 days. They've looked at the calendar, so something stopped them. Find out what.</p>
+<p><br></p>
+<table border="1" cellpadding="4"><tr><th><b>#</b></th><th><b>Day</b></th><th><b>Objective</b></th><th><b>Message</b></th><th><b>Asset</b></th><th><b>CTA</b></th></tr><tr><td>1</td><td>1</td><td>Lower the stakes</td><td>"You had a look at the calendar. Here's what the 30 minutes actually are."</td><td>[ASSET: 45-sec call video]</td><td>Book a call</td></tr><tr><td>2</td><td>3</td><td>Learn the trigger</td><td>One question: "What would make now the right time?" A birthday coming up / A health scare / I'm ready, just busy / Christmas</td><td>Timing poll (tags Time: Birthday, Time: Health, Time: Busy, Time: Christmas)</td><td>Click an answer, or reply</td></tr><tr><td>3</td><td>6</td><td>Book, with their reason</td><td>The reply to their timing answer (conditional block), plus "I take on five families a month".</td><td>[ASSET: one client line per timing answer, e.g. a family who did it before a birthday]</td><td>Book a call</td></tr></table>
+<p><br></p>
+<p>Plus a short personal email from you on day 2, from the hustle list. The drip is the safety net, your email is the one that books.</p>
+<h3>Warm: Closed book (Type: Greatest Hits or Don't Go There)</h3>
+<p><b>Objective:</b> take down "he won't talk". The fix for both types is someone from outside the family doing the asking.</p>
+<p><br></p>
+<table border="1" cellpadding="4"><tr><th><b>#</b></th><th><b>Day</b></th><th><b>Objective</b></th><th><b>Message</b></th><th><b>Asset</b></th><th><b>CTA</b></th></tr><tr><td>1</td><td>1</td><td>Proof it happens</td><td>"Most dads were described to me as 'not like that' first."</td><td>[ASSET: Clip A, a son or daughter surprised a guarded parent opened up, 30 to 60 secs]</td><td>Watch</td></tr><tr><td>2</td><td>4</td><td>Find the blocker, give a tool</td><td>"What's stopping you from asking?" plus the Conversation Playbook as a gift</td><td>Objection poll (Obj tags), the Playbook</td><td>Click an answer</td></tr><tr><td>3</td><td>7</td><td>The call</td><td>The answer to their objection, then the offer from D6: "I'm happy to have a chat with him first."</td><td>None</td><td>Book a call</td></tr></table>
+<h3>Warm: Drifted (Type: Catch-Up or Between Two Worlds)</h3>
+<p><b>Objective:</b> give the family a shared reason to talk, and bring a sibling in. Siblings book together.</p>
+<p><br></p>
+<table border="1" cellpadding="4"><tr><th><b>#</b></th><th><b>Day</b></th><th><b>Objective</b></th><th><b>Message</b></th><th><b>Asset</b></th><th><b>CTA</b></th></tr><tr><td>1</td><td>1</td><td>Show the after</td><td>"The group chat came back to life."</td><td>[ASSET: Clip B, a parent or two siblings on what changed between them]</td><td>Watch</td></tr><tr><td>2</td><td>4</td><td>A small win this week</td><td>The Weekly Family Call template. 15 people clicked it in the old Drift, your fourth-best link.</td><td>Weekly Family Call template</td><td>Get the template, then "forward this to your sibling"</td></tr><tr><td>3</td><td>7</td><td>The call</td><td>Between Two Worlds readers: "It's all recorded online, nobody has to fly." Catch-Up readers: "You already talk every week. This gives the calls somewhere to go."</td><td>None</td><td>Book a call</td></tr></table>
+<h3>Warm: Story Hunter (Type: Drips and Drabs, or clicked Hear the work)</h3>
+<p><b>Objective:</b> they want the whole picture. Show them what "all at once" sounds like, and what they'd be holding at the end.</p>
+<p><br></p>
+<table border="1" cellpadding="4"><tr><th><b>#</b></th><th><b>Day</b></th><th><b>Objective</b></th><th><b>Message</b></th><th><b>Asset</b></th><th><b>CTA</b></th></tr><tr><td>1</td><td>1</td><td>Let them hear more</td><td>"You've heard the stories. You've never heard them all at once."</td><td>[ASSET: Clip C, a different family from Abel and Keith, 60 secs]. Until it exists: you on the Terry Willis podcast, the jacket story at 33 mins (23 clicks, your top link)</td><td>Listen</td></tr><tr><td>2</td><td>4</td><td>Find the blocker</td><td>"What's stopping you from asking?"</td><td>Objection poll (Obj tags)</td><td>Click an answer</td></tr><tr><td>3</td><td>7</td><td>Show the finished thing</td><td>The answer to their objection, then what a family ends up holding: chapters, artwork, the album on their phone.</td><td>[ASSET: screenshot of a family's chapters in Apple Music, with their OK]</td><td>Book a call</td></tr></table>
+<h3>Quiet (opened, didn't click)</h3>
+<p><b>Objective:</b> a first click. They read you, so the content's fine. Something's in the way.</p>
+<p><br></p>
+<table border="1" cellpadding="4"><tr><th><b>#</b></th><th><b>Day</b></th><th><b>Objective</b></th><th><b>Message</b></th><th><b>Asset</b></th><th><b>CTA</b></th></tr><tr><td>1</td><td>1</td><td>One click</td><td>One question, nothing else: "What's stopping you from asking?"</td><td>Objection poll</td><td>Click an answer</td></tr><tr><td>2</td><td>4</td><td>Answer it</td><td>About 150 words, the conditional block for their answer (section 4a)</td><td>The matching asset: Playbook, Clip B, or Snapshot</td><td>One link</td></tr><tr><td>3</td><td>7</td><td>The smallest step</td><td>The Snapshot, with what they pay coming off a full audio documentary. Price read from pricing.md on the day. Copy starts from VOC_Snapshot.md.</td><td>The Snapshot page</td><td>See the Snapshot</td></tr></table>
+<h3>Cold (no opens in 21 days)</h3>
+<p><b>Objective:</b> one more chance, then leave them be.</p>
+<p><br></p>
+<table border="1" cellpadding="4"><tr><th><b>#</b></th><th><b>Day</b></th><th><b>Message</b></th><th><b>CTA</b></th></tr><tr><td>1</td><td>1</td><td>Your best email, the dishwasher, under a new subject line</td><td>The family-type poll</td></tr></table>
+<p><br></p>
+<p>Then Saturday broadcasts only. A click on anything moves them to Quiet or Warm at the next re-score.</p>
+<h3>After every drip</h3>
+<p>Listen (3 weeks, Saturday broadcasts, clicks keep adding Int tags), then Rest (4 weeks), then re-score and the next drip. Second time round, a reader gets the variant they haven't had: a Closed book reader who's still Warm moves to Story Hunter, and so on.</p>
+<h2>4a. Objection answers, Harriet, and keeping Cold readers</h2>
+<p><b>Your question: does email 2 need variations, and does Kit do it automatically?</b> Yes to both, and you only build one email. Each poll answer in email 1 is a link trigger that adds a tag, for example "Obj: Won't open up". Email 2 then holds five short blocks wrapped in Kit's conditional content:</p>
+<p><br></p>
+<p><code>{% if subscriber.tags contains "Obj: Won't open up" %}</code> the shy and closed-book answer, plus the Playbook <code>{% elsif subscriber.tags contains "Obj: Siblings" %}</code> the siblings answer, plus Clip B ... <code>{% else %}</code> a general version for anyone who didn't click <code>{% endif %}</code></p>
+<p><br></p>
+<p>Kit collects the answer when they click, and serves the right block when email 2 sends. Nobody fills in a form, and you never touch it by hand.</p>
+<p><br></p>
+<p><b>Snapshot pricing for email 3</b> is checked against pricing.md on the day the copy is written. Today: £199 for the next 10 new customers or until Wed 23 Dec 2026, then £249. What they pay comes off a full audio documentary. The copy will start from VOC_Snapshot.md.</p>
+<p><br></p>
+<p><b>Harriet, for email 3.</b> Real client, name changed for anonymity. Her full verbatim, unedited:</p>
+<p><br></p>
+<p style="margin-left:36pt"><i>"We're here to talk about mum because one of my greatest regrets in life is I never ask my grandparents and also my father about their family and their childhood and their passions. And I wish with all my heart that I had done that. And so that is my biggest regret in life. And I'm determined for it not to happen again with mommy. And mommy is the only one left to tell these stories. So she is very kindly agreeing to do it and she's been a legend and she's all in and it's brilliant.</i></p><p><br></p><p style="margin-left:36pt"><i>The experience has been amazing from the start to finish. Can't believe everybody's carved out time. Very impressed, everybody. You've done an amazing job at finding photos, finding stories, and really being prepared, which just seems quite unlucky. I loved listening to your voice. I could listen to it for hours. I could listen to the stories for hours. I loved hearing the siblings, the brothers say that I was the worst driver when I put myself as the best driver.</i></p><p><br></p><p style="margin-left:36pt"><i>I laughed out loud a lot. The kids sort of came in and went and sort of listened to snippets and were laughing too. I loved spending time with you mum going through all the photos and the photo albums. That was really special. And I think the whole experience has been fantastic. And the boys, your stories, I just loved hearing all three of our different perspectives on growing up in the same family, which was hilarious."</i></p>
+<p><br></p>
+<p>The email uses the first paragraph, cut only at sentence ends, never reworded: from "one of my greatest regrets" to "mommy is the only one left to tell these stories." Then one line from the end: "I loved hearing all three of our different perspectives on growing up in the same family." Signed "Harriet, on her mum's audio documentary".</p>
+<p><br></p>
+<p><b>No unsubscribing.</b> "A cleaner list sends better" meant this: Gmail and Outlook watch how many readers ignore you, and a large block of never-openers can nudge your emails towards Promotions or spam for everyone. At your list size that risk is small. Keeping them is the right call. If open rates on broadcasts ever slide, look at it again then.</p>
+<h2>5. Clip briefs for the drips (what's needed, and from whom)</h2>
+<p>The Warm drips don't repeat anything from the Drift. Already used in the Drift: Jessica (D2), the siblings montage (D3), Abel and Keith (D4), Sarah (D1, In memory only).</p>
+<p><br></p>
+<table border="1" cellpadding="4"><tr><th><b>Clip</b></th><th><b>Message it has to carry</b></th><th><b>Ideally from</b></th><th><b>Length</b></th></tr><tr><td>A: Closed book</td><td>"He told stuff he'd never told us." A child surprised that a guarded or performing parent opened up to someone outside the family.</td><td>A son or daughter</td><td>30 to 60 secs</td></tr><tr><td>B: Drifted</td><td>What changed between the family afterwards: siblings or parent and child talking properly again. Colin Best's "But now they can, and now they have." is this message from the parent's side.</td><td>A parent, or two siblings</td><td>30 to 60 secs</td></tr><tr><td>C: Story Hunter</td><td>An excerpt from a finished audio documentary, or a child describing hearing it all together for the first time. Abel and Keith (the Smiths) are used in D4, so this needs a different family.</td><td>The documentary itself, or a child</td><td>60 secs</td></tr><tr><td>In memory</td><td>Sarah, in her own words. Live: https://youtu.be/acCqlvpRNJk</td><td>Sarah</td><td>56 secs</td></tr></table>
+<h2>6. The seasonal layer</h2>
+<p>Unchanged. Each calendar moment gets its own page and its own version for each Heat tag: Mothering Sunday, Easter, Father's Day, Grief Awareness Week, Black Friday and Christmas. Plan, build, run, then review a week after it ends, and draft next year's version while the numbers are fresh.</p>
+<h2>7. Data: what we look at, and what we do about it</h2>
+<p><b>Every Monday, 15 minutes.</b> I pull it from Kit and Calendly and give you one table: each drip email's sends, open rate, click rate and bookings, plus how many people sit in each Heat, Type and Who.</p>
+<p><br></p>
+<table border="1" cellpadding="4"><tr><th><b>What we measure</b></th><th><b>Where it comes from</b></th><th><b>If this happens</b></th><th><b>We do this</b></th></tr><tr><td>Open rate per email</td><td>Kit</td><td>Under 40% after 50 sends</td><td>Swap in hook B for the subject</td></tr><tr><td>Click rate per email</td><td>Kit</td><td>Under 3% after 50 sends</td><td>Change the asset or the line before the link</td></tr><tr><td>Bookings per drip</td><td>Calendly UTMs (section 8)</td><td>A Warm variant books nobody after 50 readers</td><td>Rewrite email 3. If it's still zero, split it into its own five-type version</td></tr><tr><td>Objection poll answers</td><td>Obj tags</td><td>One answer is over 40%</td><td>A Saturday broadcast on it, and a line on the matching Lovable page</td></tr><tr><td>Timing poll answers</td><td>Time tags</td><td>Christmas or birthdays lead</td><td>Build an occasion drip for the next date</td></tr><tr><td>Type split</td><td>Type tags</td><td>One type is over a third of the list</td><td>That type gets its own drip first</td></tr><tr><td>Who split</td><td>Who tags</td><td>Mums outnumber dads two to one</td><td>Lead the drips with mum stories and assets</td></tr><tr><td>Heat at re-score</td><td>Heat tags</td><td>Fewer than 1 in 10 move up a heat</td><td>The drip isn't working, rethink the asset, not the wording</td></tr><tr><td>The whole loop</td><td>Bookings over Drift finishers</td><td>Under 6% at 31 Jan 2027 or 50 finishers</td><td>Keep, change or bin, as in doc 2</td></tr><tr><td>Hot list</td><td>Heat: Hot</td><td>Anyone new</td><td>Goes on your hustle list that day</td></tr></table>
+<h2>8. UTMs: do you need them, and what are you missing?</h2>
+<p><b>Kit's click tracking tells you who clicked what inside an email.</b> That's enough to tag people and run the drips, and you don't need UTMs for any of that.</p>
+<p><br></p>
+<p><b>What Kit can't tell you is what happened after the click.</b> That's the job UTMs do. Without them you'd miss three things:</p>
+<p><br></p>
+<ol><li><b>Which email booked the call.</b> Calendly stores the UTMs on every booking. That's the only way to see which email, or which drip, booked each call.</li><li><b>What a page did.</b> Your Lovable pages count visits by source. With UTMs you can tell the people who arrived from D1 apart from your LinkedIn traffic, and see whether the call button on /family/catch-up gets pressed.</li><li><b>Which channel works.</b> The same page gets traffic from email, LinkedIn, PR and podcasts. UTMs split them.</li></ol>
+<p><br></p>
+<p><b>One thing that can mislead you:</b> some work email systems click every link to check it's safe. That can tag someone Hot who never saw the email. If a Hot reader looks wrong (a company address, clicked every link within a second), check them before you chase.</p>
+<p><br></p>
+<p><b>The rule from now on:</b></p>
+<p><br></p>
+<ul><li>Every link to your site or to Calendly carries a UTM: utm_source=kit, utm_medium=email, utm_campaign=welcome / the-drift / drip-hot / drip-warm-closed / broadcast, utm_content=the email and link (d5-call).</li><li>YouTube links don't need one. YouTube doesn't report UTMs, so Kit's click is all you'll get there.</li><li>The Drift already does this. The drips will too.</li></ul>
+<h2>Decisions and change log</h2>
+<p><b>v4, 7 Dec 2026 (your notes on the whiteboard and doc 4):</b></p>
+<p><br></p>
+<ol><li>The drips are now planned segment by segment (section 4). Heat picks the drip, Type picks the Warm variant, Who and Int change the words and asset inside each email. Every email has an objective, a message, an asset and one CTA.</li><li>New: a "Before our call" email for anyone who books, and a routing order so nobody gets two drips at once.</li><li>New: Warm readers who skipped the D1 poll are routed by what they clicked.</li><li>New: the Weekly Family Call template (15 clicks in the old Drift) goes into the Drifted drip, and the Terry Willis jacket story (23 clicks) stands in for Clip C until it exists.</li><li>New section 7: what we look at every Monday and what we do about it.</li><li>New section 8: what UTMs add on top of Kit's click tracking, and the rule for every link.</li><li>The flow map on the whiteboard now shows every drip and the data loop.</li></ol>
+<p><br></p>
+<p><b>v3, 7 Dec 2026:</b></p>
+<p><br></p>
+<ol><li>In memory drip, email 3: Harriet's verbatim (anonymised) replaces Alison Scott-Welsh. Full verbatim kept above, never reworded.</li><li>Assets updated to match doc 2: Jessica in D2, the siblings montage in D3, Abel and Keith in D4, Sarah live on YouTube for D1 and the In memory drip.</li><li>Clip C (Story Hunter) still needs a family other than the Smiths, who are in D4.</li><li>Old tags retire once everyone has moved across. BringThisUp stays, because the new entry automation uses it.</li><li>Flow map added to the artifact, linked in section 0.</li><li>All tags in this doc are now built in Kit (doc 2, section 7). The Obj tags for the objection poll get built with the drips.</li></ol>
+<p><br></p>
+<p><b>v2, 6 Dec 2026:</b></p>
+<p><br></p>
+<ol><li>The loop is built on a 21-day Drift (the Welcome plus six emails).</li><li>Stage tags added: Welcome, Drift, Drip, Listen, Rest. They replace Welcome (Active), In Drift (active) and Drift-ED.</li><li>Heat: Warm is one or more content clicks, so Kit can run it.</li><li>Who tags gained In-laws, Partner and Friend. "Lost" renamed "In memory".</li><li>Int: Closed book removed, replaced by the Type grouping. Int: In memory audio added.</li><li>Podcast-source tags kept: remove subs, marianne, 107Q-retire, 107Q-joblackwell.</li><li>Cold: no unsubscribing. They stay on broadcasts, with occasional bursts.</li><li>The Quiet drip uses Kit conditional content. The Snapshot goes in email 3, with its cost coming off a documentary.</li><li>Clip briefs added. The Warm drips don't reuse Drift clips.</li></ol>
+</body></html>
