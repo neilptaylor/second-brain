@@ -1,6 +1,6 @@
 # Drips: build record (7 Dec 2026)
 
-All eight drips are built in Kit as unpublished drafts. The router and Booked automations are off. Nothing sends until Neil publishes.
+LIVE 7 Dec 2026. All 23 emails published, router and Booked automations on, exit automation change published. The six bold [ASSET] lines were deleted before publishing, so the copy below that still shows them is the pre-publish version. Kit is the master copy.
 
 ## What's in Kit
 
@@ -15,21 +15,26 @@ All eight drips are built in Kit as unpublished drafts. The router and Booked au
 | Quiet | 3002683 | Heat: Quiet |
 | Cold | 3002684 | Heat: Cold |
 
-- **Router:** automation 2400242, "v3 | Drip router (Dec-26)". Trigger Stage: Drip, waits 1 day so the heat tags land, then checks Booked (exit), In memory, Hot, Warm (split by Type, then Int: Siblings, then Stories and films), Quiet, then Cold. Off.
-- **Booked:** automation 2400244. Trigger Heat: Booked, removes them from the router, adds Before our call. Off.
-- **Exit automation 2398542:** the booked check now uses Heat: Booked (26968936), not the old Calendly tag. Saved as a draft on the live automation, so it needs publishing.
+- **Router:** automation 2400242, "v3 | Drip router (Dec-26)". Trigger Stage: Drip, waits 1 day so the heat tags land, then checks Booked (exit), In memory, Hot, Warm (split by Type, then Int: Siblings, then Stories and films), Quiet, then Cold. On.
+- **Booked:** automation 2400244. Trigger Heat: Booked, removes them from the router, adds Before our call. On.
+- **Exit automation 2398542:** the booked check now uses Heat: Booked (26968936), not the old Calendly tag. Published 7 Dec.
 - **Tag renamed:** "Obj: Won't open up" is now "Obj: Will not open up" (26988859). Kit HTML-escapes an apostrophe inside a Liquid condition, so the old name would never match.
-- **Kit can't take someone out of a sequence from an automation.** So every call link in the drips sits inside a Heat: Booked check. A booked reader sees "You're already booked in, so I'll see you on the call" instead.
+- **Kit's MCP can't add a remove-from-sequence step, but the builder UI has one ("Remove from email sequence", new).** For now every call link in the drips sits inside a Heat: Booked check. A booked reader sees "You're already booked in, so I'll see you on the call" instead.
 - **Who snippet:** each email that says {{ who }} sets it at the top from the Who tag. With no tag, it reads "your mum or dad".
 - **Poll answers** go to /my-story with UTMs. A short "thanks, got it" page on Lovable would be a better landing spot.
 - **UTMs:** every site and Calendly link carries one. Logged in the UTM Link Tracker as KC13 to KC62, with Welcome and Drift included. YouTube and the Google Doc template carry no UTM.
 
-## Before publishing
+## Adding the assets later
 
-1. /in-memory must be live (it was 404 on 7 Dec). In memory email 2 links to it.
-2. Swap or delete every bold [ASSET: ...] line: the call video (Before our call, Hot 1), Clip A, Clip B, Clip C, and the Apple Music screenshot.
-3. Send yourself a preview of one email with a Who tag. Check that "your mum" and the other {{ who }} wording shows, not a blank.
-4. Publish the emails, then the Booked automation, then the router. Then publish the exit automation draft.
+Each asset goes back in as a new line (with its link) in the spot named below, in Kit's editor. Republish the email after.
+
+| Asset | Email | Where it goes |
+|---|---|---|
+| 45-sec call video | Before our call 1 (10700650), Hot 1 (10700657) | After "Bring a cuppa." |
+| Clip A: a son or daughter surprised a guarded parent opened up | Closed book 1 (10700660) | After the bold quote "He told stuff he'd never told us." |
+| Clip B: a parent or two siblings on what changed between them | Drifted 1 (10700663) | After Colin's "But now they can, and now they have." |
+| Clip C: 60 secs from a family other than Abel and Keith | Story Hunter 1 (10700666) | Replaces the Terry Willis podcast link |
+| Apple Music chapters screenshot, with the family's OK | Story Hunter 3 (10700668) | After "sitting as an album on their phone next to their music." |
 
 ## The emails
 
