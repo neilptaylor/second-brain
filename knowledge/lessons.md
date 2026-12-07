@@ -819,3 +819,6 @@ A lapsed lead who has said no to recording their parent (Adrian Gregory, Rupert 
 - FINDING (Calendly redirects): the confirmation redirect and the email automations can't be set by API or connector, only in the web app (event type, More options, Confirmation page). Closing the editor pane straight after Save throws an "unsaved changes" box; wait three seconds first.
 - RULE (Calendly automations): an automation that emails clients needs Neil's yes to the exact text before it is saved, same as any send.
 - FINDING (disk): with under 1 GB free, the Google Drive mount times out on every read. Check df before cutting clips.
+
+## 7 Dec 2026: said /clip was Jessica's short, it's Abel and Keith Smith
+- Claude took "Jessica's short is already on /clip" from a scratch drip draft (scratch/kit-welcome-drift-2026-12-06/04-drift-emails-draft.html) and told Neil it as fact. The live /clip page is Abel and Keith Smith. Scratch is never a source of truth. To say what's on a website page, open the live page in a browser first (it's a JS app, so curl shows nothing), or ask Neil.
