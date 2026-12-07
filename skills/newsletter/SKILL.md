@@ -5,6 +5,7 @@ description: "Write newsletter emails for 'Stories That Matter' by Me & My Old M
 
 # Newsletter Skill — Neil Taylor / Me & My Old Man
 ## Version 2.1 — August 2026
+<!-- v2.8, 2026-12-07: Google Docs keep Neil's line spacing, built with scripts/md_to_gdoc_html.py (Neil: the spacing kept disappearing and cost him time). -->
 <!-- v2.7, 2026-12-07: house style. Subject and preview in lower case, no full stop on the preview. Stacked lines for lists and runs of short sentences, a blank line only between beats, "Neil" on its own line (Neil, Kit Drift rebuild). -->
 <!-- v2.6 — 2026-11-23: audience rule. Friday newsletter goes to everyone incl. Seg: In Progress; campaigns exclude Buyer, Won, Seg: In Progress, Seg: In Sales (Neil). -->
 <!-- v2.5 — 2026-11-04: Snapshot copy must read knowledge/voice/VOC_Snapshot.md first (Neil). -->
@@ -12,6 +13,9 @@ description: "Write newsletter emails for 'Stories That Matter' by Me & My Old M
 <!-- v2.3, 2026-09-23: lifted the ban on "snapshot". Snapshot is now a product name, so the word is fine to use. -->
 <!-- v2.2 — 2026-09-22: Replaced hardcoded families/hours figures with a pointer to knowledge/offer/business-stats.md, the new single source of truth (updated by new-client each time a client is won). -->
 <!-- v2.1 — 2026-08-04: added Kit performance data (last 90 days + broadcast history) to ground the go-deeper and subject-line rules in real numbers, not just theory. Formalised the LinkedIn-to-newsletter repurposing move as an explicit step. Folded in the one genuinely useful idea from Lara Acosta's Session 3 (email as an owned, compounding asset) while explicitly rejecting her urgency/FOMO launch-sequence language, which conflicts with Neil's hard rules. -->
+
+
+**Google Docs keep the line spacing.** Build any Doc of this copy with `python3 scripts/md_to_gdoc_html.py`, never one `<p>` per line. Stacked lines stay stacked, a blank line between beats becomes an empty paragraph. Export the Doc as plain text and check the gaps before sharing it. Same spacing goes into Kit: a stacked run is one paragraph with line breaks, each beat its own paragraph.
 
 ---
 

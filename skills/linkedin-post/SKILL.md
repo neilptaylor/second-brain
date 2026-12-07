@@ -5,6 +5,7 @@ description: "Write LinkedIn posts in Neil Taylor's voice for Me & My Old Man. U
 
 # LinkedIn Post Skill — Neil Taylor / Me & My Old Man
 ## Version 4.3 — 23 October 2026 (link in first comment, 5 posts a week, Snapshot is for the middle)
+<!-- v4.7, 2026-12-07: Google Docs keep Neil's line spacing, built with scripts/md_to_gdoc_html.py (Neil: the spacing kept disappearing and cost him time). -->
 <!-- v4.6 — 2026-11-16: added v4.3 overrides 11 (taster-then-the-rest first comment, Pain Points/Drift only, no subscriber count under 1,000) and 12 (one tracked UTM link per post). -->
 <!-- v4.5 — 2026-11-04: Snapshot copy must read knowledge/voice/VOC_Snapshot.md first (Neil). -->
 <!-- v4.4 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
@@ -37,6 +38,9 @@ description: "Write LinkedIn posts in Neil Taylor's voice for Me & My Old Man. U
 <!-- v2.4 — 2026-08-31: rebuilt the strategy stack against North Star v2 and Chris Donnelly's Lead Generation Blueprint. One tag per post (Pillar sets a default Job); every post carries a real funnel CTA and at least one comment-trigger lead-gen post per week; lead-magnet ladder; added the repurpose checklist. Pillar + Job are now Notion select properties on "The Content" database. -->
 <!-- v2.3 — 2026-08-04: folded in the one genuinely useful piece of Lara Acosta's Session 3 (email/lead magnets) framework — the 5 P's post structure (Problem/Pain/Possibility/Proof/Pitch) as the recommended shape for Lead Magnet posts (post type 7), and the hard rule that a lead magnet is never posted openly, always gated behind an email opt-in. Rejected the rest of her Session 3 material (urgency/FOMO launch-sequence language) as incompatible with Neil's hard rules — see newsletter skill v2.1 for the fuller writeup. -->
 <!-- v2.2 — 2026-07-23: folded in the North Star model (SMPV → you're the engine → 5Ps → one job → 3/week). Corrected cadence from 5/week to 3/week and the content ratio from framework-led to personal-led, after the Jul 2025–Jul 2026 analytics showed personal "I" posts are the engine and frameworks underperform. Added the job layer (Trust/Reach/Convert/Lead-gen) and objection-mining. -->
+
+
+**Google Docs keep the line spacing.** Build any Doc of this copy with `python3 scripts/md_to_gdoc_html.py`, never one `<p>` per line. Stacked lines stay stacked, a blank line between beats becomes an empty paragraph. Export the Doc as plain text and check the gaps before sharing it. Same spacing goes into Kit: a stacked run is one paragraph with line breaks, each beat its own paragraph.
 
 ---
 

@@ -23,6 +23,7 @@ Style, applies everywhere including plain chat replies:
 - Never name sales gurus or frameworks in client-facing drafts. Use the thinking, drop the label.
 - Say "passed" or "passed away", never "died" or "dead". Say "craft", never "cut", for what Neil does to a recording. Neil's own wording only, never alter a client's verbatim quote.
 - Google Docs are built as HTML (`<h1>`/`<h2>` for Title/Heading, `<b>` for bold, `<ul><li>` for lists), never as markdown text uploaded as plain text. Drive's plain-text upload renders `#` and `**` as literal characters on the page instead of formatting.
+- Line spacing survives into Google Docs, every time. Drive's HTML import gives each `<p>` zero space, so a blank line in the draft vanishes and the copy reads as one stacked block. Build every Doc with `python3 scripts/md_to_gdoc_html.py file.md`: a single line break stays stacked, a blank line becomes an empty paragraph (a visible gap). Then export the new Doc as plain text and check the gaps are there before sending Neil the link. Neil's spacing is part of his writing style, never flatten it (7 Dec 2026).
 
 Facts:
 
@@ -106,6 +107,7 @@ The brain describes these, it does not contain them. See `knowledge/systems-map.
 - Google Drive `Mega Claude Cowork/` — client folders, proposals, templates, transcripts. Read-only unless Neil says otherwise. Anything new Claude writes there goes in `Claude Outputs/`.
 - Cost Model V10 sheet `1vN5YckOTYgne0yppRkfm2jYBjPp1ff6ug8gWntLeS8k` — margin-check every agreed price against it.
 - Fathom, Gmail, Calendly, Riverside — call recordings, mail, bookings, audio.
+- YouTube channel https://www.youtube.com/@neilptaylor — Neil's channel. Unlisted uploads live here, used for videos embedded in Google Forms (Forms only accepts YouTube). Snapshot prep video: https://youtu.be/BaT3ZV19kyQ (1 Dec 2026).
 
 If a connector for one of these is not authorised in the session, say so rather than guessing at the data.
 
