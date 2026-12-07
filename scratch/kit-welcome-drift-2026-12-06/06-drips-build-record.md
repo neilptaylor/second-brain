@@ -24,6 +24,13 @@ LIVE 7 Dec 2026. All 23 emails published, router and Booked automations on, exit
 - **Poll answers** go to /my-story with UTMs. A short "thanks, got it" page on Lovable would be a better landing spot.
 - **UTMs:** every site and Calendly link carries one. Logged in the UTM Link Tracker as KC13 to KC62, with Welcome and Drift included. YouTube and the Google Doc template carry no UTM.
 
+## Clips (7 Dec)
+
+- Clip B live in Drifted 1: Nicola, Geoff and dad at the pub, https://youtu.be/paRRrLVt7FY (tag Int: Stories and films).
+- Clip C live in Story Hunter 1: the Josephides olive story, https://youtube.com/shorts/DC4i57_t1mA (tag Int: Hear the work). Replaced the Terry Willis link. Preview text now "eight hours, and one they'd never heard".
+- Clip A cut, waiting for its YouTube link: Geoff to his dad, "I felt like you really warmed up, dad", 21s, from the Griffiths wrap up (Families/Griffiths/06 Extras/Geoff testimonial.mp4, 1:18.7 to 1:40.1, Neil's panel cropped out). Goes in Closed book 1 after "He told stuff he'd never told us."
+- All three cuts: Drive, Claude Outputs/Drip clips 2026-12-07.
+
 ## Adding the assets later
 
 Each asset goes back in as a new line (with its link) in the spot named below, in Kit's editor. Republish the email after.
