@@ -16,13 +16,15 @@ The UTM tags still record who clicked. Pick the clip that matches the person you
 |---|---|---|---|---|---|
 | (default) `dad-son` | Standing the Test of Time | Abel and Keith Smith | Sons, rugby mates, default | Drive `1EdXifkfXSlKDQ8IbKdwq71LvdEUhoNTl` | Live already |
 | `mum` | I Ran Out of Hypnotics | Tillett | Anyone talking about their mum | YouTube unlisted `9V5dj7xngOE` (uploaded 7 Dec) | Approved by Neil 7 Dec |
-| `hard-past` | The olive story nobody had heard (Clip C) | Josephides | A parent with a hard childhood, Cypriot or Greek families | YouTube unlisted, ID tbc | Neil, 7 Dec: fine to use anything |
-
+| `dad-softened` | Geoff on his dad warming up (Clip A, 22s) | Griffiths | Anyone whose dad won't open up | YouTube unlisted `sB8-gZfzMz4` | Neil, 7 Dec: everyone he has supplied has consented |
+| `dad-daughter` | Nicola on Geoff and their dad at the pub (Clip B, 17s, landscape) | Griffiths | Daughters, families with several kids | YouTube unlisted `L__0ITm9m5g` | Neil, 7 Dec: everyone he has supplied has consented |
 | `sarah` | Sarah, in her own words (1 min) | In memory | Kit Drift D1 P.S., "Who: In memory" tag | YouTube `acCqlvpRNJk` | Neil, 7 Dec: everyone he has supplied has consented |
 | `jessica` | Jessica on the family trips (1 min 40) | Ronen's family | Kit Drift D2 | YouTube `U7cG2oH5e6k` | Neil, 7 Dec: everyone he has supplied has consented |
 | `siblings` | Siblings Montage (1 min) | Several families | Kit Drift D3 | YouTube `8ZlRqI6IfYw` | Neil, 7 Dec: everyone he has supplied has consented |
 
 The `c` parameter went live 7 Dec 2026 (Lovable commit 7dc7c09). Kit Drift D4 uses plain `/clip` (Abel and Keith).
+
+Rows `mum`, `dad-softened`, `dad-daughter` are briefed to Lovable, not yet live: [brief](https://docs.google.com/document/d/1d11heTpajDP6xXqsNO1HlzRl7dGKA9CingmK-RUyYpI/edit). Griffiths audio is quiet (about -22 LUFS) but clean.
 
 ## Not in use
 
@@ -32,9 +34,7 @@ The `c` parameter went live 7 Dec 2026 (Lovable commit 7dc7c09). Kit Drift D4 us
 
 ## Next candidates (need Neil's consent yes first)
 
-- `dad-softened`: Griffiths Clip A, Geoff on his dad warming up.
-- `dad-daughter`: Griffiths Clip B, Nicola on Geoff and their dad at the pub.
-- `siblings`: Siblings Montage.
+- `hard-past`: Josephides olive story. On YouTube unlisted as "Josephides - the (hilarious) story no had heard". Parked by Neil 7 Dec.
 - `what-point`: not made yet, from Keith Smith's recordings.
 - Nationalities (Welsh, South African, American): Neil to name families.
 
