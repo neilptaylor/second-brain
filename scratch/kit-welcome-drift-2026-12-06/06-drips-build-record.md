@@ -37,7 +37,31 @@ LIVE 7 Dec 2026. All 23 emails published, router and Booked automations on, exit
 - Kit only tags. Booked automation 2400244 now runs: Heat: Booked, exit the router (2400242), end. The "before we talk" email (10700650) no longer sends.
 - Every live call type redirects to https://meandmyoldman.co.uk/booked with event details passed, which tags Heat: Booked via the kit-booked function: 45min and 30min Making It Happen, 1hr Discovery, 1hr Family Story Discovery, 1hr Family Discovery, 30min and 20min Family Story Discovery, 45min Warm Intros. Warm Intros lost its custom confirmation links (website, Instagram, LinkedIn) as a result; they're still saved in Calendly, just not shown.
 - A call booked through the Calendly connector (create_invitee) doesn't tag. Book through the booking page instead.
-- Making It Happen email 1 (1hr after booking, Vaughan clip, Drive 1k8h-RMfO5gqdv9yO8l6S5ZUHk4tRXl6s) drafted, not saved: waiting on Neil's yes to the exact text. Email 2 (24hr before) still to draft.
+- Making It Happen email 1 (1hr after booking) now uses Neil's parent testimonial montage, unlisted on YouTube 8 Dec: https://youtu.be/Ig9vummnpmE (4:09, speech ends about 2:05). Replaces the Vaughan Drive clip. Drafted, not saved in Calendly: waiting on Neil's yes to the exact text. Email 2 (24hr before) still to draft, needs a clip not used in the montage or the discovery emails.
+
+### Making It Happen email 1, draft (8 Dec)
+
+Subject: will they want to do it?
+
+Hi {{invitee_first_name}},
+
+Thanks for booking in.
+
+By this stage most people have one question left, and it's rarely about dates or money. It's "Will Mum or Dad actually want to do it?"
+
+So rather than me answering that, here are some parents who've done it. Four minutes. Best with a cuppa.
+
+Watch here: https://youtu.be/Ig9vummnpmE
+
+One of them says "I wouldn't have talked about all this stuff if you hadn't been provoking me." Another went home and started asking their own mum questions. She's 94. That's how they found out their dad sold a coat in the coldest winter on record to pay for her to give birth.
+
+Nobody in that clip was sure at the start either.
+
+See you on {{event_date}}.
+
+Neil
+
+P.S. If a brother or sister should be on the call too, just forward them the invite. It's much easier when everyone hears it first hand.
 
 ## Adding the assets later
 
