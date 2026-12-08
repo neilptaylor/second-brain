@@ -55,8 +55,6 @@ Watch here: https://youtu.be/Ig9vummnpmE
 
 One of them says "I wouldn't have talked about all this stuff if you hadn't been provoking me." Another went home and started asking their own mum questions. She's 94. That's how they found out their dad sold a coat in the coldest winter on record to pay for her to give birth.
 
-Nobody in that clip was sure at the start either.
-
 See you on {{event_date}}.
 
 Neil
