@@ -2,6 +2,8 @@
 name: email
 description: Universal email-writing gate for Me & My Old Man. Use this whenever Neil asks to write, draft, reply to, or send any email — a Gmail draft, a reply to a fan/prospect, a catch-up with a friend, an editor briefing/handoff, or a press/PR pitch. Loads EMAIL_VOICE_Neil_Taylor.md, identifies which of the four email sub-tones applies, and drafts in Gmail. Distinct from follow-up (which is specifically for chasing/re-engaging sales prospects) — this is the entry point for ANY email, sales-related or not.
 ---
+<!-- 9 Dec 2026: any Kit draft is built with content_tree native blocks (get_sequence_email_schema first), never raw HTML, so Neil can edit it. Hyperlink natural words, no bare URLs. -->
+<!-- v1.3 — 2026-11-06: outreach and chase emails get their follow-up drafted in the same turn (Neil). -->
 <!-- v1.2 — 2026-11-04: Snapshot copy must read knowledge/voice/VOC_Snapshot.md first (Neil). -->
 <!-- v1.1 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
 <!-- v1.0 — 2026-09-23: created. First skill to own knowledge/voice/EMAIL_VOICE_Neil_Taylor.md, built same day from three fan-reply drafts plus a scan of the prior week's sent mail. -->
@@ -30,6 +32,8 @@ If the email is a sales follow-up/chase to a lapsed or active prospect specifica
 ## Step 3: Draft in Gmail, never send
 
 Create the draft via the Gmail connector. Never send on Neil's behalf, per the standing rule that drafts for clients (and everyone else) are drafts until Neil says yes to the exact text.
+
+If the email asks for a reply or a decision, also draft the follow-up now, written as if there was no reply, as a second Gmail draft in the same thread. Name its send date (use the delay set in `hustle`'s `sales.md` or the campaign plan) and give it one new thing, never the first message again. Neil sends the first and keeps the follow-up in drafts. Not needed for replies, thank-yous or editor handoffs.
 
 ## Step 4: The mechanical last step, every single time
 

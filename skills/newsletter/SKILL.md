@@ -2,6 +2,7 @@
 name: newsletter
 description: "Write newsletter emails for 'Stories That Matter' by Me & My Old Man. Use this skill whenever the user asks to write, draft, plan, or create newsletter content, email sequences, email waves, subscriber emails, or any email marketing content for the Me & My Old Man brand. Also use when the user mentions 'Stories That Matter', 'wave planning', 'email series', 'subscriber nurture', or asks to write emails that build trust with family-story audiences. Trigger even if the user just says 'write the next email' or 'plan the next wave' without explicitly mentioning newsletters."
 ---
+<!-- 9 Dec 2026: any Kit draft is built with content_tree native blocks (get_sequence_email_schema first), never raw HTML, so Neil can edit it. Hyperlink natural words, no bare URLs. -->
 
 # Newsletter Skill — Neil Taylor / Me & My Old Man
 ## Version 2.1 — August 2026
