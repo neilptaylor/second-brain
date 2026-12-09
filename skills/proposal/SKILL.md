@@ -2,6 +2,7 @@
 name: proposal
 description: Generates a personalised Me & My Old Man sales proposal HTML file for a named prospective client. ALWAYS use this skill when Neil types /proposal followed by any client name, or asks to "create a proposal for", "write a proposal for", "build a deck for", or "generate a proposal for" any person. The skill reads the client's Fathom sales call transcript from Google Drive, the current offer ladder (options A to D, see knowledge/offer/pricing.md), and the latest testimonials, then produces a complete branded 6–12 slide HTML deck in the MMOM light design system. One command → finished proposal file, ready to open in browser and print to PDF.
 ---
+<!-- v4.6 — 2026-12-09: Ollie V2→V3 fixes, plus version filing rule. -->
 <!-- v4.5 — 2026-12-09: Hero Story deck rules from Ollie McLaren V1→V2 (Neil). -->
 <!-- v1.8 — 2026-11-30: Step 5 sets the deal to Proposal with its value in Supabase once sent, follow-up via hustle (sales funnel tracking). -->
 <!-- v1.7 — 2026-11-04: Snapshot copy must read knowledge/voice/VOC_Snapshot.md first (Neil). -->
@@ -102,6 +103,10 @@ Template: `20261209 Ollie McLaren/20261209 Ollie McLaren Proposal V2 Hero Story.
 - **Bonus slide:** one big clickable, playable thumbnail (plays in place in the deck), the offer in large type, one line on what they are, the deadline. No tile grid, no repeated summary line.
 - **Next steps (Hero Story):** make the payment; kick-off email with the children's reflection guides; 30 minute meet and greet and tech check with the parent; book the sessions. Close with "Four weeks later, you have his life story." Never the "12 weeks / 12 years" line.
 - Grandchildren column reads "For [name] & the next generation".
+- **"Your input" slide:** the children sit side by side in small circles, nothing overlapping the stage bar. Say exactly what they do: "read the reflection guide and answer 15 questions".
+- **Snapshot bonus slide:** headline "Christmas offer: a Snapshot for you", "Book by 23 December" beside it. Body text small; the waveform line says "3 waveform mementos", never the questions.
+- **Pay-today bonus:** the deck is shared on screen on the call, so say "Pay today", never a weekday or date. Text on the left, a smaller sharp thumbnail on the right. Say "5 waveform mementos" once, in the title.
+- **Every new version:** move the previous HTML and PDF into the client's `Old/` folder, renamed "(superseded)". Log each round of Neil's deck notes here as rules, as you go.
 
 ## Rules from the Raf Gomes V3 (2026-10-30)
 
