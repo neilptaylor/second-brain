@@ -1,0 +1,4 @@
+cal="samulph bilyeuhuffman fennell lisa.oyler jhagensick neil@ liam.speake efinley17 david.tennant katy.evans fernando szr@".split()
+xmas="reena susu bgettemeier christinesedibleart bilyeuhuffman lisa.oyler jhagensick richardabeard lesley.marsh mhmarine1 liam.speake Serenamariani david.tennant katy.evans fernando szr@".split()
+snap="samulph emfletcher neil@ efinley17 smillard lauraloobs ltsmcmullan ben.noifeld jane_frith heidi_joh".split()
+stories="akschr ann.saddleback darcejm brookefrerking missy.kenney cmartin0459 milkcyclone carrkthrn heather.voight fennell lisa.oyler triciapow46 greg@ ohbp2002 tvsisto jhagensick jodiemail3 emfletcher richardabeard keith.smith mhmarine1 liam.speake h.brierley smillard cathinuk ltsmcmullan ben.noifeld geoffgriffiths david.tennant katy.evans vishal@ fernando gilliandtaylor7 natasha.walkden suscrimshaw zoe.gardener heidi_joh szr@".split()
