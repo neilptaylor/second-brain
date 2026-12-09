@@ -2,6 +2,7 @@
 name: proposal
 description: Generates a personalised Me & My Old Man sales proposal HTML file for a named prospective client. ALWAYS use this skill when Neil types /proposal followed by any client name, or asks to "create a proposal for", "write a proposal for", "build a deck for", or "generate a proposal for" any person. The skill reads the client's Fathom sales call transcript from Google Drive, the current offer ladder (options A to D, see knowledge/offer/pricing.md), and the latest testimonials, then produces a complete branded 6–12 slide HTML deck in the MMOM light design system. One command → finished proposal file, ready to open in browser and print to PDF.
 ---
+<!-- v4.5 — 2026-12-09: Hero Story deck rules from Ollie McLaren V1→V2 (Neil). -->
 <!-- v1.8 — 2026-11-30: Step 5 sets the deal to Proposal with its value in Supabase once sent, follow-up via hustle (sales funnel tracking). -->
 <!-- v1.7 — 2026-11-04: Snapshot copy must read knowledge/voice/VOC_Snapshot.md first (Neil). -->
 <!-- v1.6 — 2026-11-02: added the track-record numbers rule (families, hours, countries come from the tracker, never memory). -->
@@ -87,6 +88,20 @@ Slides:
 - **Why slide tone:** celebration and connection now, never "while they're still here". Two-line bullets get the dot centred vertically and even padding above and below the rule.
 - **Mementos slide:** each tile carries its count and type above it ("1 montage", "3 waveform"), so nobody has to guess which example is which. No unlabelled extra tiles.
 - **PDF:** print each slide as a 1920x1080 flex column, render every page to an image and check it before sending; check the HTML's div tags balance per slide, or later slides run together.
+
+## Hero Story decks (Ollie McLaren V2, 9 Dec 2026)
+
+Template: `20261209 Ollie McLaren/20261209 Ollie McLaren Proposal V2 Hero Story.html`.
+
+- **No child is interviewed on Hero Story.** Never write "you and I talk first" or suggest the buyer is recorded. After the reflection guides slide, add a "Your input" slide: reflection guides → the children as figures → "Shared with me. Not recorded." → the core.
+- **Session length on the reflection guides slide:** "Dad leads. If he wanders, I bring us back to where he was and we carry on." Six hours is the minimum, backed by the hours recorded (tracker, rounded). If energy dips in session one, switch to shorter sessions (e.g. 4 x 1.5 hours).
+- **Drop the "Handling it with care" slide.** "Hear it for yourself" goes in an appendix after the closing quote.
+- **"What you get" shows the finished album:** a screenshot of a real audio documentary in Apple Music beside the tiles, so they can see it. Album artwork is always included.
+- **Price slide always, with the price and a Pay now button** linking the Xero payment link. "Hold back the price" means Neil shows it on the call, not that the slide goes. Never "We'll go through it together" or "All in".
+- **Order after the price:** price (Neil asks how it lands) → Snapshot bonus → book-today bonus → card → guarantee → next steps.
+- **Bonus slide:** one big clickable, playable thumbnail (plays in place in the deck), the offer in large type, one line on what they are, the deadline. No tile grid, no repeated summary line.
+- **Next steps (Hero Story):** make the payment; kick-off email with the children's reflection guides; 30 minute meet and greet and tech check with the parent; book the sessions. Close with "Four weeks later, you have his life story." Never the "12 weeks / 12 years" line.
+- Grandchildren column reads "For [name] & the next generation".
 
 ## Rules from the Raf Gomes V3 (2026-10-30)
 
